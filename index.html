@@ -13,13 +13,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=11">
-  <link rel="stylesheet" href="theme.css?v=11">
-  <link rel="stylesheet" href="interactif.css?v=11">
-  <script src="script.js?v=11" defer></script>
-  <script src="theme.js?v=11" defer></script>
-  <script src="carte.js?v=11" defer></script>
-  <script src="interactif.js?v=11" defer></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="theme.css?v=12">
+  <link rel="stylesheet" href="interactif.css?v=12">
+  <script src="script.js?v=12" defer></script>
+  <script src="theme.js?v=12" defer></script>
+  <script src="carte.js?v=12" defer></script>
+  <script src="interactif.js?v=12" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -224,8 +224,8 @@
         <div>
           <h3>Un réseau en zones, où rien ne passe par défaut</h3>
           <p>Le pare-feu pfSense sépare Internet, les postes internes et les serveurs exposés (la DMZ). Un serveur compromis ne donne pas accès au reste.</p>
-          <p>J'y ai ajouté la détection d'intrusion, le blocage d'adresses par pays et la supervision du trafic.</p>
-          <p class="outils">pfSense, Suricata, pfBlockerNG, ntopng, OpenVPN, VirtualBox</p>
+          <p>J'y ai ajouté la détection d'intrusion, des listes d'adresses et de domaines à bloquer et la supervision du trafic.</p>
+          <p class="outils">pfSense, Suricata, pfBlockerNG, ntopng, VirtualBox</p>
           <a class="rapport" href="documents/Rapport%20PfSense.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 8 pages)</a>
         </div>
       </article>
@@ -235,7 +235,7 @@
           <p class="date">Septembre 2024 à février 2025</p>
           <h3>Prouver qui l'on est avant d'entrer sur le réseau</h3>
           <p>Projet mené pour un réseau d'entreprise sur plusieurs sites. Chaque personne se connecte avec un certificat, puis est placée dans la zone qui correspond à son rôle.</p>
-          <p>Un chercheur extérieur n'arrive donc jamais dans le réseau interne. Les échanges entre sites sont chiffrés.</p>
+          <p>L'objectif : qu'un chercheur extérieur n'arrive jamais dans le réseau interne, et que les échanges entre sites soient chiffrés.</p>
           <p class="outils">FreeDiameter, LDAP, OpenSSL, 802.1X, VLAN dynamiques, IPsec</p>
           <a class="rapport" href="documents/Rapport%20BE.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
