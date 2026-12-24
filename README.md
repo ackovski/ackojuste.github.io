@@ -5,7 +5,7 @@ Site statique publié par GitHub Pages, sans étape de construction ni ressource
 - `index.html` : tout le contenu (textes, dates, liens). C'est le fichier à modifier pour une mise à jour courante.
 - `theme.css` : couleurs et tuiles. Les couleurs principales sont sur la première ligne `:root`.
 - `style.css` : mise en page de base.
-- `interactif.js` et `interactif.css` : réseau à protéger, carte du parcours, compétences prouvées. Une nouvelle expérience ou compétence s'ajoute aussi dans `PREUVES` et `COMPETENCES`.
+- `interactif.js` et `interactif.css` : intrus à trouver, réseau à protéger, carte du parcours, compétences prouvées. Une nouvelle expérience ou compétence s'ajoute aussi dans `PREUVES` et `COMPETENCES`.
 - `carte.js` : fond de carte (Natural Earth, domaine public).
 - `theme.js` : réseau animé et avancement de la migration.
 - `script.js` : animations, tri d'alertes et schémas des projets. Sans JavaScript, la page reste lisible.
