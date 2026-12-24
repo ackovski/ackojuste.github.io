@@ -4,6 +4,68 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ---------- L'intrus caché derrière le nom ----------
+   La souris ou le doigt éclaire le réseau. L'intrus est le point rouge. */
+{
+const toile = $('#toile'), x = toile.getContext('2d'), tuile = toile.parentElement, dit = $('#indice-texte'), bouton = $('#montrer');
+let L, H, points = [], traits = [], intrus, trouve = false, seul = true, visible = false, demande = 0;
+let lampe = { x: -999, y: -999 };
+const tirage = () => { let s = 7; return () => (s = s * 16807 % 2147483647) / 2147483647; }; // toujours le même réseau
+function placer() {
+  const d = Math.min(devicePixelRatio || 1, 2), h = tirage();
+  L = tuile.clientWidth; H = tuile.clientHeight;
+  toile.width = L * d; toile.height = H * d; x.setTransform(d, 0, 0, d, 0, 0);
+  const pas = L < 700 ? 60 : 74;
+  points = []; traits = [];
+  for (let j = 0; j * pas < H + pas; j++) for (let i = 0; i * pas < L + pas; i++) points.push({ x: (i + (h() - .5) * .75) * pas, y: (j + (h() - .5) * .75) * pas });
+  // L'intrus se place à droite des boutons, là où il n'y a pas de texte
+  const actions = $('.intro .actions'), cx = L * .84, cy = L < 500 ? actions.offsetTop + actions.offsetHeight - 24 : H - 70, loin = p => Math.hypot(p.x - cx, p.y - cy);
+  intrus = points.reduce((a, b) => loin(a) < loin(b) ? a : b); intrus.x = cx; intrus.y = cy;
+  points.forEach((a, i) => { for (const b of points.slice(i + 1)) if (Math.hypot(a.x - b.x, a.y - b.y) < pas * 1.3) traits.push([a, b, h()]); });
+}
+function peindre(t) {
+  const rayon = L < 700 ? 130 : 190, eclat = (a, b) => Math.max(0, 1 - Math.hypot(a - lampe.x, b - lampe.y) / rayon);
+  x.clearRect(0, 0, L, H);
+  for (const [a, b, k] of traits) {
+    const v = eclat((a.x + b.x) / 2, (a.y + b.y) / 2);
+    x.strokeStyle = `rgba(76,96,119,${.08 + v * .34})`; x.lineWidth = 1 + v * .5;
+    x.beginPath(); x.moveTo(a.x, a.y); x.lineTo(b.x, b.y); x.stroke();
+    if (v > .12 && !calme) { const q = (t / 1500 + k) % 1; x.fillStyle = `rgba(38,50,63,${v * .7})`; x.beginPath(); x.arc(a.x + (b.x - a.x) * q, a.y + (b.y - a.y) * q, 2, 0, 7); x.fill(); }
+  }
+  for (const p of points) {
+    const v = eclat(p.x, p.y), rouge = p === intrus && (trouve || (!seul && v > .5));
+    x.fillStyle = rouge ? '#b5484f' : `rgba(76,96,119,${.16 + v * .6})`;
+    x.beginPath(); x.arc(p.x, p.y, rouge ? 8 : 2 + v * 3, 0, 7); x.fill();
+    if (rouge) { x.strokeStyle = 'rgba(181,72,79,.55)'; x.lineWidth = 2; x.beginPath(); x.arc(p.x, p.y, 14 + (calme ? 3 : Math.sin(t / 260) * 4), 0, 7); x.stroke(); }
+  }
+}
+function boucle(t) {
+  demande = 0;
+  if (!visible) return;
+  if (seul && !calme) lampe = { x: L * (.72 + .2 * Math.cos(t / 2300)), y: H * (.3 + .2 * Math.sin(t / 1700)) };
+  peindre(t);
+  if (!calme) demande = requestAnimationFrame(boucle);
+}
+const relancer = () => { demande ||= requestAnimationFrame(boucle); };
+function annoncer() {
+  dit.textContent = trouve ? 'Trouvé. Repérer ce qui ne se comporte pas comme le reste, c\'est mon métier.' : 'Un intrus se cache dans ce réseau. Passez la souris ou le doigt pour le trouver.';
+  bouton.textContent = trouve ? 'Recommencer' : 'Montrer l\'intrus';
+}
+function eclairer(e) {
+  if (e.target.closest('a, button')) return;
+  const r = tuile.getBoundingClientRect();
+  seul = false; lampe = { x: e.clientX - r.left, y: e.clientY - r.top };
+  if (!trouve && Math.hypot(intrus.x - lampe.x, intrus.y - lampe.y) < 34) { trouve = true; annoncer(); }
+  relancer();
+}
+tuile.addEventListener('pointermove', eclairer);
+tuile.addEventListener('pointerdown', eclairer);
+bouton.addEventListener('click', () => { trouve = !trouve; seul = !trouve; lampe = trouve ? { x: intrus.x, y: intrus.y } : { x: -999, y: -999 }; annoncer(); relancer(); });
+annoncer(); $('#indice').hidden = false;
+new ResizeObserver(() => { placer(); if (trouve) lampe = { x: intrus.x, y: intrus.y }; relancer(); }).observe(tuile);
+new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; relancer(); }).observe(tuile);
+}
+
 /* ---------- 1. Le réseau à protéger ----------
    Chemin d'une attaque : [de, vers, protection qui l'arrête] */
 {
