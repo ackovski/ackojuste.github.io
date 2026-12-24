@@ -4,7 +4,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* ---------- L'intrus caché derrière le nom ----------
+/* ---------- L'intrus caché derrière le réseau animé ----------
    La souris ou le doigt éclaire le réseau. L'intrus est le point rouge. */
 {
 const toile = $('#toile'), x = toile.getContext('2d'), tuile = toile.parentElement, dit = $('#indice-texte'), bouton = $('#montrer');
@@ -18,8 +18,9 @@ function placer() {
   const pas = L < 700 ? 60 : 74;
   points = []; traits = [];
   for (let j = 0; j * pas < H + pas; j++) for (let i = 0; i * pas < L + pas; i++) points.push({ x: (i + (h() - .5) * .75) * pas, y: (j + (h() - .5) * .75) * pas });
-  // L'intrus se place à droite des boutons, là où il n'y a pas de texte
-  const actions = $('.intro .actions'), cx = L * .84, cy = L < 500 ? actions.offsetTop + actions.offsetHeight - 24 : H - 70, loin = p => Math.hypot(p.x - cx, p.y - cy);
+  // L'intrus se place au point (345, 300) du schéma : un vide entre Serveurs, Messagerie et Pare-feu
+  const t = tuile.getBoundingClientRect(), c = $('svg', tuile).getBoundingClientRect();
+  const cx = c.left - t.left + c.width * 345 / 520, cy = c.top - t.top + c.height * 300 / 420, loin = p => Math.hypot(p.x - cx, p.y - cy);
   intrus = points.reduce((a, b) => loin(a) < loin(b) ? a : b); intrus.x = cx; intrus.y = cy;
   points.forEach((a, i) => { for (const b of points.slice(i + 1)) if (Math.hypot(a.x - b.x, a.y - b.y) < pas * 1.3) traits.push([a, b, h()]); });
 }
@@ -42,7 +43,7 @@ function peindre(t) {
 function boucle(t) {
   demande = 0;
   if (!visible) return;
-  if (seul && !calme) lampe = { x: L * (.72 + .2 * Math.cos(t / 2300)), y: H * (.3 + .2 * Math.sin(t / 1700)) };
+  if (seul && !calme) lampe = { x: L * (.5 + .34 * Math.cos(t / 2300)), y: H * (.42 + .3 * Math.sin(t / 1700)) };
   peindre(t);
   if (!calme) demande = requestAnimationFrame(boucle);
 }
