@@ -67,6 +67,56 @@ new ResizeObserver(() => { placer(); if (trouve) lampe = { x: intrus.x, y: intru
 new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; relancer(); }).observe(tuile);
 }
 
+/* ---------- La migration : 20 sites rejoignent le nouvel EDR ---------- */
+{
+const SITES = [48, 32, 24, 40, 32, 24, 32, 16, 48, 32, 32, 24, 40, 16, 32, 24, 32, 40, 24, 16]; // postes par site, répartition illustrative
+const DUREE = 13000, X = 320, Y = 230, borne = v => Math.min(1, Math.max(0, v)), doux = v => v * v * (3 - 2 * v);
+const zone = $('#migration'), rejouer = $('#rejouer');
+// Par groupe de cinq : deux sites sur l'ellipse intérieure (8 places), trois sur l'extérieure (12 places)
+const sites = SITES.map((n, i) => {
+  const g = Math.floor(i / 5), k = i % 5, dedans = k < 2;
+  const angle = dedans ? (g * 2 + k + .5) / 8 * 2 * Math.PI : (g * 3 + k - 2) / 12 * 2 * Math.PI;
+  return { n, x: X + (dedans ? 158 : 286) * Math.cos(angle), y: Y + (dedans ? 112 : 200) * Math.sin(angle), r: 14 + n * .22 };
+});
+zone.innerHTML = '<svg viewBox="0 0 640 460">' + sites.map(o => `<line class="m-fil" x1="${X}" y1="${Y}" x2="${o.x}" y2="${o.y}"/>`).join('')
+  + sites.map(o => `<g class="m-site"><circle class="m-fond" cx="${o.x}" cy="${o.y}" r="${o.r}"/><circle class="m-anneau" pathLength="1" cx="${o.x}" cy="${o.y}" r="${o.r}"/><text x="${o.x}" y="${o.y}">${o.n}</text></g>`).join('')
+  + `<circle class="m-paquet" r="6"/><rect class="m-coeur" x="${X - 66}" y="${Y - 34}" width="132" height="68" rx="14"/><text class="m-clair" x="${X}" y="${Y - 11}">Nouvel EDR</text><text class="m-clair" id="m-total" x="${X}" y="${Y + 13}"></text></svg>`;
+const fils = $$('.m-fil', zone), ronds = $$('.m-site', zone), anneaux = $$('.m-anneau', zone), paquet = $('.m-paquet', zone), total = $('#m-total');
+// p : avancement de la migration, de 0 à 1
+function peindre(p) {
+  let faits = 0;
+  paquet.style.display = 'none';
+  sites.forEach((o, i) => {
+    const v = borne(p * SITES.length - i), aller = borne(v / .35), plein = borne((v - .35) / .6);
+    faits += plein === 1;
+    fils[i].classList.toggle('ok', aller === 1);
+    ronds[i].classList.toggle('ok', plein === 1);
+    anneaux[i].style.strokeDashoffset = 1 - plein;
+    anneaux[i].style.visibility = plein ? '' : 'hidden';
+    if (aller > 0 && aller < 1) {
+      paquet.style.display = '';
+      paquet.setAttribute('cx', X + (o.x - X) * doux(aller));
+      paquet.setAttribute('cy', Y + (o.y - Y) * doux(aller));
+    }
+  });
+  total.textContent = `${faits} site${faits > 1 ? 's' : ''} sur ${SITES.length}`;
+}
+let p = calme ? 1 : 0, avant = 0, demande = 0, visible = false;
+function pas(t) {
+  demande = 0;
+  if (!visible || p >= 1) return;
+  p = Math.min(1, p + Math.min(60, t - (avant || t)) / DUREE);
+  avant = t;
+  peindre(p);
+  demande = requestAnimationFrame(pas);
+}
+const lancer = () => { avant = 0; demande ||= requestAnimationFrame(pas); };
+rejouer.hidden = calme;
+rejouer.addEventListener('click', () => { p = 0; lancer(); });
+new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; if (visible) lancer(); }, { threshold: .3 }).observe(zone);
+peindre(p);
+}
+
 /* ---------- 1. Le réseau à protéger ----------
    Chemin d'une attaque : [de, vers, protection qui l'arrête] */
 {

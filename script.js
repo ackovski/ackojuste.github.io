@@ -4,27 +4,6 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- Ouverture : la migration, site par site ---------- */
-const TAILLES = [48, 32, 24, 40, 32, 24, 32, 16, 48, 32, 32, 24, 40, 16, 32, 24, 32, 40, 24, 16]; // 20 sites, 608 postes
-const sites = $('#sites');
-sites.innerHTML = TAILLES.map(n => `<div class="site">${'<i></i>'.repeat(n)}</div>`).join('');
-let minuteries = [];
-function migrer() {
-  minuteries.forEach(clearTimeout); minuteries = [];
-  const groupes = $$('.site', sites);
-  groupes.forEach(g => { g.classList.remove('encours'); $$('i', g).forEach(c => c.classList.toggle('fait', calme.matches)); });
-  if (calme.matches) return;
-  groupes.forEach((g, s) => {
-    const debut = 700 + s * 230;
-    minuteries.push(setTimeout(() => g.classList.add('encours'), debut - 260));
-    $$('i', g).forEach((c, k) => minuteries.push(setTimeout(() => c.classList.add('fait'), debut + k * 16)));
-  });
-}
-const rejouer = $('#rejouer');
-rejouer.hidden = calme.matches;
-rejouer.addEventListener('click', migrer);
-migrer();
-
 /* ---------- L'alerte suivie au défilement ---------- */
 const ETATS = ['Alerte', 'Incident confirmé', 'Poste isolé', 'Nettoyage', 'Sous contrôle'];
 const alerte = $('#alerte'), piste = $('#piste'), ecran = $('#console'), etapes = $$('#etapes li');
