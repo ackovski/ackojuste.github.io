@@ -191,8 +191,8 @@
 <!-- Projets avec rapport. Pour en ajouter un : copier un <article>, et son schéma dans script.js -->
 <section class="projets" id="projets" aria-labelledby="t-projets">
   <div class="large">
-    <h2 id="t-projets">Quatre projets, quatre rapports à lire</h2>
-    <p class="chapeau">Montés en laboratoire, testés, puis documentés. Chaque schéma montre ce qui circule et ce qui est bloqué.</p>
+    <h2 id="t-projets">Cinq projets, du pare-feu au comité de direction</h2>
+    <p class="chapeau">Quatre montages techniques, avec leur rapport à lire, et une étude de gouvernance. Chaque schéma montre ce qui circule et ce qui est bloqué.</p>
     <div class="onglets" id="onglets"></div>
     <div class="fiches">
       <article class="fiche" id="p-ids" data-onglet="Détecter une attaque">
@@ -233,6 +233,15 @@
           <p>Je l'ai ensuite relié à Zabbix : quand un équipement tombe en panne, le ticket se crée tout seul.</p>
           <p class="outils">GLPI, Zabbix, Apache, MariaDB, PHP, OpenSSL</p>
           <a class="rapport" href="documents/RapportGLPI.pdf" target="_blank" rel="noopener">Lire le rapport GLPI (PDF, 11 pages)</a>
+        </div>
+      </article>
+      <article class="fiche" id="p-rssi" data-onglet="Gouverner la sécurité">
+        <div class="schema" data-schema="rssi"></div>
+        <div>
+          <h3>Donner au RSSI le pouvoir de décider</h3>
+          <p>Étude de cas menée à quatre à l'EFREI : après une cyberattaque, Smart6T, une entreprise fictive de transport, doit revoir sa sécurité. Son responsable, le RSSI, porte le risque mais n'a pas de siège là où l'on décide.</p>
+          <p>Notre feuille de route classe les actifs à protéger, rattache le RSSI à la Présidente et crée cinq pôles, sans budget nouveau. À la soutenance, j'ai présenté nos demandes et l'arbitrage sur la reconnaissance faciale : l'activer seulement sous conditions.</p>
+          <p class="outils">Gouvernance, analyse de risque, méthode Delphi, NIS2, organisation du SOC, arbitrage éthique</p>
         </div>
       </article>
     </div>
