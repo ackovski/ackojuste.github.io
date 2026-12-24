@@ -1,6 +1,6 @@
 /* Les trois parties interactives : réseau à protéger, carte du parcours, compétences prouvées. */
 /* Ouverture */
-.intro { grid-column: 1 / 9; } .maintenant { grid-column: 9 / 13; } .maintenant p { font-size: 23px; line-height: 1.4; }
+.maintenant { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px 40px; } .maintenant h2, .maintenant span { flex: none; } .maintenant p { flex: 1; }
 .defi { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 7fr; background: #fff; border-radius: 24px; overflow: hidden; }
 .defi[hidden] { display: none; }
 .defi-cote { padding: clamp(24px, 3.4vw, 44px); background: #f4f6f8; } .defi-cote > p { margin: 10px 0 20px; } .defi-cote > .note { margin: 16px 0 0; }
@@ -60,6 +60,7 @@
   .ville + .ville { margin-top: 64px; } .ville article { padding: 22px 20px; }
 }
 @media (max-width: 720px) {
+  .maintenant { flex-direction: column; align-items: flex-start; }
   .globe { top: 98px; } .ville { scroll-margin-top: calc(30vh + 20px); }
   /* Le résultat passe juste au-dessus des réglages, pour rester visible quand on les touche */
   .defi { display: flex; flex-direction: column; padding: 24px 20px; } .defi-cote { display: contents; } .defi-scene { order: 1; padding: 0; } .defi fieldset { order: 2; } .defi-cote > .note { order: 3; } .defi fieldset, .defi fieldset + fieldset { margin-top: 20px; }
