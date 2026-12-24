@@ -132,6 +132,10 @@ const SCHEMAS = {
     zones: [['Équipements surveillés', 14, 176, 236, 130]],
     boites: [['a', 'Serveur', 72, 236, 88], ['b', 'Réseau', 186, 236, 84, 'mal'], ['z', 'Zabbix', 128, 92, 88, 'cle'], ['g', 'GLPI', 316, 92, 80, 'cle'], ['t', 'Technicien', 322, 236, 108]],
     liens: [['a', 'z', ''], ['b', 'z', 'mal'], ['z', 'g', ''], ['g', 't', '']] },
+  rssi: { titre: 'Le RSSI ne passe plus par la DSI : il est rattaché à la Présidente et pilote le centre cyber de Lyon, avec deux relais à Barcelone et Rotterdam',
+    zones: [['Centre cyber et relais', 14, 188, 372, 118]],
+    boites: [['p', 'Présidente', 130, 46, 104], ['d', 'DSI', 316, 128, 64], ['r', 'RSSI', 130, 128, 78, 'cle'], ['l', 'Lyon', 200, 234, 72, 'cle'], ['b', 'Barcelone', 74, 234, 92], ['o', 'Rotterdam', 324, 234, 96]],
+    liens: [['r', 'p', ''], ['r', 'd', 'non'], ['r', 'l', ''], ['l', 'b', ''], ['l', 'o', '']] },
 };
 function dessiner(cle) {
   const s = SCHEMAS[cle], pos = Object.fromEntries(s.boites.map(b => [b[0], b]));
