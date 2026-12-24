@@ -44,11 +44,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .intro .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; }
 .ouverture .lien { color: #fff; padding: 12px 0; font-weight: 600; }
 .ouverture :focus-visible { outline-color: #fff; }
-.sites { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px 20px; }
-.site { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; align-content: end; }
-.site i { aspect-ratio: 1; background: #0b4f8a; transition: background-color .45s, transform .45s; }
-.site i.fait { background: #fff; }
-.site.encours i:not(.fait) { background: #0b1020; }
 .parc figcaption { margin-top: 30px; }
 .parc .note { margin-top: 10px; }
 .parc button { border: 0; background: none; padding: 6px 0; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
@@ -206,7 +201,6 @@ footer a { color: #fff; padding: 12px 0; }
   .entete .bouton { margin-left: auto; }
   html { scroll-padding-top: 116px; }
   .alerte.anime .colle { top: 105px; height: calc(100svh - 105px); }
-  .sites { gap: 14px; } .site { gap: 2px; }
   .cas { padding: 24px 20px; }
   .alerte.anime h2 { font-size: 28px; }
   .console-haut span { display: none; }

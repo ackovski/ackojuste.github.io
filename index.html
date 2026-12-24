@@ -13,13 +13,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="theme.css">
-  <link rel="stylesheet" href="interactif.css">
-  <script src="script.js" defer></script>
-  <script src="theme.js" defer></script>
-  <script src="carte.js" defer></script>
-  <script src="interactif.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="theme.css?v=10">
+  <link rel="stylesheet" href="interactif.css?v=10">
+  <script src="script.js?v=10" defer></script>
+  <script src="theme.js?v=10" defer></script>
+  <script src="carte.js?v=10" defer></script>
+  <script src="interactif.js?v=10" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -69,10 +69,10 @@
       </div>
     </div>
     <figure class="parc">
-      <div class="ecran"><div class="sites" id="sites" aria-hidden="true"></div><p class="taux" id="taux" aria-hidden="true"></p></div>
+      <div class="ecran" id="migration" aria-hidden="true"></div>
       <figcaption>
         <p><strong>Plus de 600 postes, 20 sites, un nouvel EDR.</strong> C'est le projet qui m'a le plus appris : de l'audit de départ à la reprise de l'administration en interne.</p>
-        <p class="note">L'EDR est le logiciel qui surveille chaque ordinateur et bloque les attaques. Un carré représente un poste, leur répartition est illustrative. <button type="button" id="rejouer" hidden>Rejouer la migration</button></p>
+        <p class="note">L'EDR est le logiciel qui surveille chaque ordinateur et bloque les attaques. La répartition des postes par site est illustrative. <button type="button" id="rejouer" hidden>Rejouer la migration</button></p>
       </figcaption>
     </figure>
   </div>

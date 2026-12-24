@@ -1,3 +1,12 @@
+/* La migration, site par site */
+#migration svg { display: block; width: 100%; height: auto; }
+#migration text { font: 600 15px Lexend, sans-serif; fill: var(--nuit); text-anchor: middle; dominant-baseline: central; }
+.m-fil { stroke: #dfe4ea; stroke-width: 2; } .m-fil.ok { stroke: #98a5b3; }
+.m-fond { fill: #f4f6f8; stroke: #d5dbe2; stroke-width: 4; } .m-site.ok .m-fond { fill: #4c6077; }
+.m-anneau { fill: none; stroke: #4c6077; stroke-width: 4; stroke-dasharray: 1 1; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
+#migration .m-site.ok text, #migration .m-clair { fill: #fff; } .m-paquet, .m-coeur { fill: var(--jaune); }
+@media (max-width: 900px) { #migration text { font-size: 19px; } #migration .m-clair { font-size: 16px; } }
+
 /* Les trois parties interactives : réseau à protéger, carte du parcours, compétences prouvées. */
 /* Ouverture */
 #toile { position: absolute; inset: 0; width: 100%; height: 100%; }
