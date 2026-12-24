@@ -15,8 +15,11 @@
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="interactif.css">
   <script src="script.js" defer></script>
   <script src="theme.js" defer></script>
+  <script src="carte.js" defer></script>
+  <script src="interactif.js" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -36,7 +39,7 @@
 
 <main id="contenu">
 
-<!-- Ouverture : la migration EDR, un carré par poste -->
+<!-- Ouverture : présentation, réseau à protéger (interactif.js), migration EDR (un carré par poste) -->
 <section class="ouverture" id="haut">
   <div class="large">
     <div class="intro"><svg class="ondes" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C300 10 500 190 760 90S1180 20 1400 120"/><path d="M0 90C300 44 500 212 760 119S1180 51 1400 148"/><path d="M0 120C300 78 500 234 760 148S1180 82 1400 176"/><path d="M0 150C300 112 500 256 760 177S1180 113 1400 204"/><path d="M0 180C300 146 500 278 760 206S1180 144 1400 232"/><path d="M0 210C300 180 500 300 760 235S1180 175 1400 260"/><path d="M0 240C300 214 500 322 760 264S1180 206 1400 288"/><path d="M0 270C300 248 500 344 760 293S1180 237 1400 316"/><path d="M0 300C300 282 500 366 760 322S1180 268 1400 344"/><path d="M0 330C300 316 500 388 760 351S1180 299 1400 372"/><path d="M0 360C300 350 500 410 760 380S1180 330 1400 400"/><path d="M0 390C300 384 500 432 760 409S1180 361 1400 428"/><path d="M0 420C300 418 500 454 760 438S1180 392 1400 456"/><path d="M0 450C300 452 500 476 760 467S1180 423 1400 484"/><path d="M0 480C300 486 500 498 760 496S1180 454 1400 512"/></svg>
@@ -47,16 +50,24 @@
       <p class="actions"><a class="bouton clair" href="#parcours">Voir mon parcours</a><a class="lien" href="#contact">Me contacter</a></p>
     </div>
     <figure class="tuile reseau" id="reseau" data-temps="0"><svg viewBox="0 0 520 420" aria-hidden="true"><line class="fil" x1="90" y1="70" x2="262" y2="190"/><line class="flux" pathLength="1" x1="90" y1="70" x2="262" y2="190"/><line class="fil" x1="90" y1="70" x2="430" y2="48"/><line class="flux" pathLength="1" x1="90" y1="70" x2="430" y2="48"/><line class="fil" x1="430" y1="48" x2="262" y2="190"/><line class="flux" pathLength="1" x1="430" y1="48" x2="262" y2="190"/><line class="fil" x1="262" y1="190" x2="462" y2="236"/><line class="flux" pathLength="1" x1="262" y1="190" x2="462" y2="236"/><line class="fil coupe" x1="64" y1="290" x2="262" y2="190"/><line class="flux coupe" pathLength="1" x1="64" y1="290" x2="262" y2="190"/><line class="fil" x1="262" y1="190" x2="230" y2="372"/><line class="flux" pathLength="1" x1="262" y1="190" x2="230" y2="372"/><line class="fil" x1="462" y1="236" x2="420" y2="372"/><line class="flux" pathLength="1" x1="462" y1="236" x2="420" y2="372"/><line class="fil" x1="230" y1="372" x2="420" y2="372"/><line class="flux" pathLength="1" x1="230" y1="372" x2="420" y2="372"/><g class="noeud"><circle class="halo" cx="90" cy="70" r="17"/><circle class="point" cx="90" cy="70" r="8"/><text x="90" y="107">Postes</text></g><g class="noeud"><circle class="halo" cx="430" cy="48" r="17"/><circle class="point" cx="430" cy="48" r="8"/><text x="430" y="85">Identités</text></g><g class="noeud"><circle class="halo" cx="262" cy="190" r="17"/><circle class="point" cx="262" cy="190" r="8"/><text x="262" y="227">Serveurs</text></g><g class="noeud"><circle class="halo" cx="462" cy="236" r="17"/><circle class="point" cx="462" cy="236" r="8"/><text x="462" y="273">Messagerie</text></g><g class="noeud suspect"><circle class="halo" cx="64" cy="290" r="17"/><circle class="point" cx="64" cy="290" r="8"/><text x="64" y="327">Wi-Fi invité</text></g><g class="noeud"><circle class="halo" cx="230" cy="372" r="17"/><circle class="point" cx="230" cy="372" r="8"/><text x="230" y="409">Sauvegarde</text></g><g class="noeud"><circle class="halo" cx="420" cy="372" r="17"/><circle class="point" cx="420" cy="372" r="8"/><text x="420" y="409">Pare-feu</text></g></svg><figcaption><p id="legende">Un point du réseau se comporte mal : je le repère, je l'isole, je le remets en service.</p></figcaption></figure>
-    <div class="tuile trajet">
-      <h2>Bangui, Brest, Paris</h2>
-      <svg viewBox="0 0 400 120" aria-hidden="true"><path id="route" class="route" d="M30 92C110 92 110 40 200 40S300 72 370 26"/><path class="route faite" pathLength="1" d="M30 92C110 92 110 40 200 40S300 72 370 26"/><circle cx="30" cy="92" r="9"/><circle cx="200" cy="40" r="9"/><circle cx="370" cy="26" r="9"/></svg>
-      <p>Administrateur réseaux, data analyst, puis analyste en cybersécurité.</p>
-    </div>
-    <a class="tuile maintenant" href="#parcours">
+    <a class="tuile maintenant" href="#paris">
       <h2>En ce moment</h2>
       <p>Apprenti ingénieur cybersécurité chez Vertical Sea, en Mastère Spécialisé à l'EFREI.</p>
       <span>Voir le détail</span>
     </a>
+    <div class="defi" id="defi" hidden>
+      <div class="defi-cote">
+        <h2>Protégez ce réseau</h2>
+        <p>Lancez une attaque, puis activez des protections pour l'arrêter.</p>
+        <fieldset id="attaques"><legend>L'attaque</legend></fieldset>
+        <fieldset id="protections"><legend>Les protections</legend></fieldset>
+        <p class="note">Réseau et attaques fictifs, volontairement simplifiés.</p>
+      </div>
+      <div class="defi-scene">
+        <svg id="simu" role="img" aria-label="Réseau d'entreprise fictif : Internet, un poste, un compte Microsoft 365, un serveur web, l'annuaire, les fichiers et les sauvegardes"></svg>
+        <div class="bilan" aria-live="polite"><strong id="bilan"></strong><p id="bilan-detail"></p></div>
+      </div>
+    </div>
     <figure class="parc">
       <div class="ecran"><div class="sites" id="sites" aria-hidden="true"></div><p class="taux" id="taux" aria-hidden="true"></p></div>
       <figcaption>
@@ -120,39 +131,37 @@
     <h2 id="t-parcours">De Bangui à Paris</h2>
     <p class="chapeau">J'ai été administrateur systèmes et réseaux, puis data analyst chez Médecins Sans Frontières, avant de me consacrer à la cybersécurité. J'y ai appris à expliquer des sujets techniques à des gens dont ce n'est pas le métier.</p>
 
-    <div class="ville">
-      <h3>Paris</h3>
+    <div class="voyage">
+    <div class="globe" id="globe" aria-hidden="true" hidden><svg id="carte"></svg></div>
+    <div class="villes">
+    <div class="ville" data-ville="bangui">
+      <h3>Bangui</h3>
       <div>
-        <article class="actuel">
-          <p class="date">Septembre 2026 à aujourd'hui</p>
-          <h4>Apprenti ingénieur cybersécurité, Vertical Sea</h4>
-          <ul>
-            <li>Analyse des alertes EDR et SIEM, investigation et suivi des incidents</li>
-            <li>Audits techniques, scans de vulnérabilités et suivi des corrections</li>
-            <li>Administration des pare-feux et de la protection des postes</li>
-            <li>Contribution à la politique de sécurité, à l'analyse de risques et aux plans de continuité</li>
-            <li>Veille sur les menaces et sensibilisation des utilisateurs</li>
-          </ul>
-        </article>
-        <article class="actuel etude">
-          <p class="date">Octobre 2026 à octobre 2027</p>
-          <h4>Mastère Spécialisé® Expert en cybersécurité, EFREI</h4>
-          <p>Gouvernance et conformité (ISO 27001, NIS2, RGPD, DORA), sécurité du cloud, pentest, réponse à incident, sécurité des modèles d'IA et gestion de crise.</p>
+        <article class="etude">
+          <p class="date">2016 à 2019</p>
+          <h4>Licence professionnelle Réseaux informatiques et télécommunications, Université de Bangui</h4>
         </article>
         <article>
-          <p class="date">Mars à septembre 2026</p>
-          <h4>Stagiaire cybersécurité, Vertical Sea</h4>
+          <p class="date">Juin 2020 à mars 2021</p>
+          <h4>Administrateur systèmes, réseaux et sécurité, Autorité nationale des élections</h4>
           <ul>
-            <li>Migration de l'EDR sur plus de 600 postes et 20 sites</li>
-            <li>Analyse des alertes, investigation et remédiation des incidents</li>
-            <li>Sécurisation de Microsoft 365 : identités, rôles, double authentification et accès conditionnel</li>
-            <li>Durcissement des systèmes et rédaction de procédures</li>
+            <li>Administration des serveurs et des équipements réseau</li>
+            <li>Traitement des incidents, contrôles d'accès et suivi des règles de sécurité</li>
+          </ul>
+        </article>
+        <article>
+          <p class="date">Avril 2021 à septembre 2022</p>
+          <h4>Data analyst, Médecins Sans Frontières Belgique</h4>
+          <ul>
+            <li>Contrôle et normalisation des données collectées</li>
+            <li>Tableaux de bord sous Power BI, Tableau et Excel</li>
+            <li>Présentation des résultats à des publics non techniques</li>
           </ul>
         </article>
       </div>
     </div>
 
-    <div class="ville">
+    <div class="ville" data-ville="brest">
       <h3>Brest</h3>
       <div>
         <article class="etude">
@@ -172,31 +181,38 @@
       </div>
     </div>
 
-    <div class="ville">
-      <h3>Bangui</h3>
+    <div class="ville" id="paris" data-ville="paris">
+      <h3>Paris</h3>
       <div>
         <article>
-          <p class="date">Avril 2021 à septembre 2022</p>
-          <h4>Data analyst, Médecins Sans Frontières Belgique</h4>
+          <p class="date">Mars à septembre 2026</p>
+          <h4>Stagiaire cybersécurité, Vertical Sea</h4>
           <ul>
-            <li>Contrôle et normalisation des données collectées</li>
-            <li>Tableaux de bord sous Power BI, Tableau et Excel</li>
-            <li>Présentation des résultats à des publics non techniques</li>
+            <li>Migration de l'EDR sur plus de 600 postes et 20 sites</li>
+            <li>Analyse des alertes, investigation et remédiation des incidents</li>
+            <li>Sécurisation de Microsoft 365 : identités, rôles, double authentification et accès conditionnel</li>
+            <li>Durcissement des systèmes et rédaction de procédures</li>
           </ul>
         </article>
-        <article>
-          <p class="date">Juin 2020 à mars 2021</p>
-          <h4>Administrateur systèmes, réseaux et sécurité, Autorité nationale des élections</h4>
+        <article class="actuel">
+          <p class="date">Septembre 2026 à aujourd'hui</p>
+          <h4>Apprenti ingénieur cybersécurité, Vertical Sea</h4>
           <ul>
-            <li>Administration des serveurs et des équipements réseau</li>
-            <li>Traitement des incidents, contrôles d'accès et suivi des règles de sécurité</li>
+            <li>Analyse des alertes EDR et SIEM, investigation et suivi des incidents</li>
+            <li>Audits techniques, scans de vulnérabilités et suivi des corrections</li>
+            <li>Administration des pare-feux et de la protection des postes</li>
+            <li>Contribution à la politique de sécurité, à l'analyse de risques et aux plans de continuité</li>
+            <li>Veille sur les menaces et sensibilisation des utilisateurs</li>
           </ul>
         </article>
-        <article class="etude">
-          <p class="date">2016 à 2019</p>
-          <h4>Licence professionnelle Réseaux informatiques et télécommunications, Université de Bangui</h4>
+        <article class="actuel etude">
+          <p class="date">Octobre 2026 à octobre 2027</p>
+          <h4>Mastère Spécialisé® Expert en cybersécurité, EFREI</h4>
+          <p>Gouvernance et conformité (ISO 27001, NIS2, RGPD, DORA), sécurité du cloud, pentest, réponse à incident, sécurité des modèles d'IA et gestion de crise.</p>
         </article>
       </div>
+    </div>
+    </div>
     </div>
   </div>
 </section>
@@ -276,7 +292,14 @@
 <section class="competences" id="competences" aria-labelledby="t-comp">
   <div class="large">
     <h2 id="t-comp">Ce que je sais faire</h2>
-    <dl class="liste">
+    <!-- Avec script, cette liste devient un choix de compétences et ce qui les prouve (PREUVES dans interactif.js) -->
+    <div class="preuves" id="preuves" hidden>
+      <p class="chapeau">Choisissez une compétence, voyez où je l'ai pratiquée.</p>
+      <div class="puces" id="puces" role="group" aria-label="Compétences"></div>
+      <p class="compte" id="compte" aria-live="polite"></p>
+      <ul class="mur" id="mur"></ul>
+    </div>
+    <dl class="liste" id="liste">
       <div><dt>Détecter et répondre</dt><dd>EDR, SIEM Wazuh, Suricata, Wireshark, MITRE ATT&amp;CK, investigation sur Windows et Linux</dd></div>
       <div><dt>Gérer les vulnérabilités</dt><dd>Nessus, Nmap, Burp Suite, méthode OWASP, audits de configuration, suivi des corrections</dd></div>
       <div><dt>Protéger les identités</dt><dd>Microsoft 365, Entra ID, Intune, Active Directory, double authentification, accès conditionnel, certificats</dd></div>
@@ -285,6 +308,7 @@
       <div><dt>Automatiser et mesurer</dt><dd>Python, Bash, Ansible, Docker, SQL, Power BI</dd></div>
       <div><dt>Langues</dt><dd>Français, anglais (CLES B2), espagnol</dd></div>
     </dl>
+    <p class="langues" id="langues" hidden><strong>Langues :</strong> français, anglais (CLES B2), espagnol</p>
     <p class="suite">Je me spécialise aujourd'hui dans la sécurité des infrastructures et du cloud.</p>
   </div>
 </section>
