@@ -117,6 +117,96 @@ new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; if (visible) 
 peindre(p);
 }
 
+/* ---------- Une alerte parmi des centaines d'événements ----------
+   Console de surveillance fictive : journal en direct, enquête, isolement, nettoyage, règle. */
+{
+const zone = $('#alerte'), soc = $('#soc'), etapes = $$('#etapes li'), rejouer = $('#rejouer-alerte');
+const DUREE = 26000, RANG = 34, PIEGE = 30, borne = v => Math.min(1, Math.max(0, v)), doux = v => v * v * (3 - 2 * v);
+const JOURNAL = [['POSTE-017', 'msedge.exe', 'Page web ouverte'], ['SRV-FIC-01', 'système', 'Fichier lu'], ['POSTE-203', 'outlook.exe', 'Courriel reçu'], ['SRV-AD-01', 'système', 'Session ouverte'], ['POSTE-088', 'excel.exe', 'Document enregistré'], ['POSTE-131', 'explorer.exe', 'Dossier ouvert'], ['SRV-WEB-02', 'système', 'Connexion web'], ['POSTE-076', 'spoolsv.exe', 'Impression lancée'], ['POSTE-054', 'explorer.exe', 'Clé USB retirée'], ['SRV-AD-01', 'système', 'Session fermée'], ['POSTE-162', 'msedge.exe', 'Fichier téléchargé']];
+// Techniques du référentiel MITRE ATT&CK
+const ARBRE = [['outlook.exe', 'Pièce jointe ouverte', 'T1566.001'], ['winword.exe', 'facture_mars.docm', 'T1204.002'], ['powershell.exe', '-w hidden -enc SQBFAFgA…', 'T1059.001'], ['Connexion sortante', '203.0.113.24, port 443', 'T1071.001']];
+const ACTIONS = ['Fermer les sessions du compte', 'Supprimer facture_mars.docm', 'Changer le mot de passe', 'Vérifier les autres postes'];
+const ligne = i => {
+  const piege = i === PIEGE, [poste, prog, fait] = piege ? ['POSTE-042', 'powershell.exe', 'Commande masquée'] : i === PIEGE - 3 ? ['POSTE-042', 'winword.exe', 'Document ouvert'] : JOURNAL[i * 7 % JOURNAL.length];
+  const s = 4 + (i - PIEGE) * 2, h = new Date(Date.UTC(2026, 0, 1, 9, 12, s)).toISOString().slice(11, 19);
+  return `<li${piege ? ' class="piege"' : ''}><span>${h}</span><b>${poste}</b><span class="prog">${prog}</span><span>${fait}</span><em>${piege ? 'Élevée' : 'Info'}</em></li>`;
+};
+soc.innerHTML = `<div class="soc-haut"><b>Événements en direct</b><span id="soc-total"></span></div><div class="soc-barres">${'<i></i>'.repeat(44)}</div>
+<div class="soc-corps"><ol class="soc-flux">${Array.from({ length: PIEGE + 14 }, (_, k) => ligne(PIEGE + 13 - k)).join('')}</ol>
+<div class="soc-fiche"><div class="soc-titre"><div><b>POSTE-042</b><span>Comptabilité, 09:12</span></div><em id="soc-etat"></em></div>
+<div class="soc-vue"><ul class="soc-arbre">${ARBRE.map(([a, b, t]) => `<li><div><b>${a}</b><span>${b}</span></div><small>${t}</small></li>`).join('')}</ul><div class="soc-pied"><span id="soc-dit"></span><button type="button" tabindex="-1" id="soc-isoler">Isoler le poste</button></div></div>
+<div class="soc-vue"><ul class="soc-actions">${ACTIONS.map(a => `<li><i></i><span>${a}</span><small></small></li>`).join('')}</ul></div>
+<div class="soc-vue"><dl class="soc-regle"><dt>Quand</dt><dd><code>winword.exe</code> lance <code>powershell.exe</code></dd><dt>Alors</dt><dd><s>Signaler</s> <strong>Bloquer et signaler</strong></dd><dt>Essai sur 30 jours</dt><dd id="soc-essai"></dd></dl><div class="soc-pied"><span id="soc-note"></span><button type="button" tabindex="-1" id="soc-garder">Enregistrer la règle</button></div></div></div></div>
+<svg class="soc-souris" viewBox="0 0 20 24"><path d="M2 1v18l5-4 3 7 3-1-3-7h7z"/></svg>`;
+soc.querySelectorAll('button').forEach(b => { b.disabled = true; });
+const flux = $('.soc-flux', soc), lignes = $$('li', flux), piege = $('.piege', flux), barres = $$('.soc-barres i', soc), fiche = $('.soc-fiche', soc), vues = $$('.soc-vue', soc), noeuds = $$('.soc-arbre li', soc), actions = $$('.soc-actions li', soc), souris = $('.soc-souris', soc), etat = $('#soc-etat'), total = $('#soc-total'), isoler = $('#soc-isoler'), garder = $('#soc-garder');
+const texte = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+let p = calme ? .56 : 0, ici = -1, avant = 0, demande = 0, visible = false; // mouvement réduit : image fixe, poste isolé
+// La souris va du point de départ au bouton, puis clique
+function cliquer(bouton, v) {
+  souris.style.opacity = v > 0 && v < 1 ? 1 : 0;
+  bouton.classList.toggle('appui', v > .72 && v < .86);
+  if (!(v > 0 && v < 1)) return;
+  const a = soc.getBoundingClientRect(), b = bouton.getBoundingClientRect(), t = doux(borne(v / .65));
+  const x = a.width * .45, y = a.height * .45;
+  souris.style.transform = `translate(${x + (b.left - a.left + b.width * .6 - x) * t}px, ${y + (b.top - a.top + b.height * .5 - y) * t}px)`;
+}
+// p : avancement de 0 à 1, une étape par cinquième
+function peindre() {
+  const e = Math.min(4, Math.floor(p * 5 + 1e-9)), q = borne(p * 5 - e);
+  if (e !== ici) { ici = e; etapes.forEach((li, i) => li.classList.toggle('ici', i === e)); }
+  // Le journal défile, ralentit, et l'alerte arrive
+  const lu = e ? PIEGE + 1 : (PIEGE + 1) * (1 - (1 - borne(q / .62)) ** 1.6);
+  flux.style.transform = `translateY(${(lu - lignes.length) * RANG}px)`;
+  piege.classList.toggle('vu', e > 0 || q > .62);
+  texte(total, `${(18412 + Math.floor(p * 2600)).toLocaleString('fr-FR')} ce matin`);
+  barres.forEach((b, i) => { const k = i + Math.floor(p * 60); b.style.height = `${28 + 34 * Math.abs(Math.sin(k * 1.7) + Math.sin(k * .53)) / 2 + (k % 5) * 5}%`; b.classList.toggle('rouge', (e > 0 || q > .62) && k === 57); });
+  fiche.classList.toggle('ouverte', e > 0);
+  vues.forEach((v, i) => v.classList.toggle('vue', i === (e < 3 ? 0 : e - 2)));
+  // L'enquête remonte de la commande au courriel, puis descend vers la connexion
+  const ordre = [.5, .3, .08, .7];
+  noeuds.forEach((n, i) => { n.classList.toggle('vu', e > 1 || (e === 1 && q > ordre[i])); });
+  const isole = e > 2 || (e === 2 && q > .5);
+  soc.classList.toggle('isole', isole);
+  texte($('#soc-dit'), isole ? 'Coupé du réseau à 09:18' : e === 1 && q < .7 ? 'Recherche en cours' : 'Le document a lancé la commande');
+  texte(isoler, isole ? 'Poste isolé' : 'Isoler le poste'); isoler.classList.toggle('fait', isole);
+  texte(etat, e === 4 ? 'Clos' : e === 3 ? 'Nettoyage' : isole ? 'Isolé' : e === 1 && q < .7 ? 'Élevée' : 'Incident confirmé'); etat.className = isole ? 'calme' : '';
+  actions.forEach((a, i) => {
+    const v = e > 3 ? 1 : e < 3 ? 0 : borne((q - .06 - i * .17) / (i === 3 ? .3 : .15));
+    a.classList.toggle('cours', v > 0 && v < 1); a.classList.toggle('fait', v === 1);
+    texte($('small', a), i === 3 && v ? `${Math.round(v * 607)} sur 607` : v === 1 ? 'Fait' : '');
+  });
+  const garde = e === 4 && q > .72;
+  soc.classList.toggle('regle', e === 4 && q > .16);
+  texte($('#soc-essai'), e === 4 && q > .34 ? '1 cas retrouvé, aucune fausse alerte' : 'En cours');
+  texte($('#soc-note'), garde ? 'Règle active à 11:05' : 'Modification non enregistrée');
+  texte(garder, garde ? 'Enregistrée' : 'Enregistrer la règle'); garder.classList.toggle('fait', garde);
+  cliquer(e === 4 ? garder : isoler, e === 2 ? q / .58 : e === 4 ? (q - .4) / .42 : 0);
+}
+function pas(t) {
+  demande = 0;
+  if (!visible || p >= 1) return;
+  p = Math.min(1, p + Math.min(60, t - (avant || t)) / DUREE);
+  avant = t;
+  peindre();
+  demande = requestAnimationFrame(pas);
+}
+const lancer = () => { avant = 0; if (!calme) demande ||= requestAnimationFrame(pas); };
+const aller = v => { p = v; peindre(); lancer(); };
+if (!calme) {
+  zone.classList.add('vivante');
+  etapes.forEach((li, i) => {
+    const b = document.createElement('button'), t = $('h3', li);
+    b.type = 'button'; b.textContent = t.textContent; t.replaceChildren(b);
+    b.addEventListener('click', () => aller(i / 5));
+  });
+  rejouer.hidden = false;
+  rejouer.addEventListener('click', () => aller(0));
+}
+new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; if (visible) lancer(); }, { threshold: .3 }).observe(soc);
+peindre();
+}
+
 /* ---------- 1. Le réseau à protéger ----------
    Chemin d'une attaque : [de, vers, protection qui l'arrête] */
 {

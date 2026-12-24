@@ -13,13 +13,13 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=10">
-  <link rel="stylesheet" href="theme.css?v=10">
-  <link rel="stylesheet" href="interactif.css?v=10">
-  <script src="script.js?v=10" defer></script>
-  <script src="theme.js?v=10" defer></script>
-  <script src="carte.js?v=10" defer></script>
-  <script src="interactif.js?v=10" defer></script>
+  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="theme.css?v=11">
+  <link rel="stylesheet" href="interactif.css?v=11">
+  <script src="script.js?v=11" defer></script>
+  <script src="theme.js?v=11" defer></script>
+  <script src="carte.js?v=11" defer></script>
+  <script src="interactif.js?v=11" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -78,38 +78,22 @@
   </div>
 </section>
 
-<!-- Une alerte suivie au défilement -->
+<!-- Une alerte parmi des centaines d'événements -->
 <section class="alerte" id="alerte" aria-labelledby="t-alerte">
-  <div class="piste" id="piste">
-    <div class="colle"><div class="large">
-      <div class="recit">
-        <h2 id="t-alerte">Ce que je fais quand une alerte tombe</h2>
-        <ol id="etapes">
-          <li><h3>L'alerte arrive</h3><p>Un poste de la comptabilité se comporte de façon inhabituelle. L'EDR le signale.</p></li>
-          <li><h3>Je cherche ce qui s'est passé</h3><p>Je remonte la chaîne : quel programme a lancé quoi, et vers où il communique.</p></li>
-          <li><h3>J'isole le poste</h3><p>Il est coupé du réseau. L'attaque s'arrête là, et les autres continuent de travailler.</p></li>
-          <li><h3>Je nettoie</h3><p>Fichier supprimé, sessions fermées, mot de passe changé, puis vérification des autres postes.</p></li>
-          <li><h3>J'améliore la détection</h3><p>La règle est affinée et la procédure mise à jour, pour aller plus vite la prochaine fois.</p></li>
-        </ol>
-        <p class="note">Exemple fictif.</p>
-      </div>
-      <div class="console" id="console" data-etape="4" aria-hidden="true">
-        <div class="console-haut"><b>POSTE-042</b><span>Comptabilité</span><em id="etat">Sous contrôle</em></div>
-        <ul class="arbre">
-          <li><b>outlook.exe</b><span>Courriel ouvert</span></li>
-          <li><b>winword.exe</b><span>facture_mars.docm</span></li>
-          <li class="mal"><b>powershell.exe</b><span>Commande masquée</span></li>
-          <li class="mal reseau"><b>Connexion sortante</b><span>203.0.113.24</span></li>
-        </ul>
-        <div class="journal">
-          <p data-des="0">09:12 Comportement suspect détecté</p>
-          <p data-des="1">09:16 Vrai incident confirmé</p>
-          <p data-des="2">09:18 Poste isolé du réseau</p>
-          <p data-des="3">09:41 Fichier supprimé, sessions fermées</p>
-          <p data-des="4">11:05 Règle affinée, procédure mise à jour</p>
-        </div>
-      </div>
-    </div></div>
+  <div class="large">
+    <div class="recit">
+      <h2 id="t-alerte">Ce que je fais quand une alerte tombe</h2>
+      <ol id="etapes">
+        <li><h3>L'alerte arrive</h3><p>Un poste de la comptabilité se comporte de façon inhabituelle. L'EDR le signale.</p></li>
+        <li><h3>Je cherche ce qui s'est passé</h3><p>Je remonte la chaîne : quel programme a lancé quoi, et vers où il communique.</p></li>
+        <li><h3>J'isole le poste</h3><p>Il est coupé du réseau. L'attaque s'arrête là, et les autres continuent de travailler.</p></li>
+        <li><h3>Je nettoie</h3><p>Fichier supprimé, sessions fermées, mot de passe changé, puis vérification des autres postes.</p></li>
+        <li><h3>J'améliore la détection</h3><p>La règle est affinée et la procédure mise à jour, pour aller plus vite la prochaine fois.</p></li>
+      </ol>
+      <button type="button" id="rejouer-alerte" hidden>Rejouer l'alerte</button>
+      <p class="note">Exemple fictif.</p>
+    </div>
+    <div class="soc" id="soc" aria-hidden="true"></div>
   </div>
 </section>
 
