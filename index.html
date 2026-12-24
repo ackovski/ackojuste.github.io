@@ -214,7 +214,7 @@
           <p class="date">Novembre 2025 à janvier 2026</p>
           <h3>Attaquer mon propre laboratoire pour voir ce qui se détecte</h3>
           <p>Une machine Kali Linux attaque un site volontairement vulnérable (DVWA), dans un réseau Docker isolé. Suricata, un système de détection d'intrusion, observe tout le trafic.</p>
-          <p>Scans, force brute, injection SQL et déni de service : j'ai comparé chaque attaque avec ce que Suricata en voyait.</p>
+          <p>Scans, force brute, injection SQL et déni de service : j'ai comparé chaque attaque avec ce que Suricata en voyait. Le trafic est bien capté, mais sans alerte avec les règles par défaut. Prochaine étape : écrire mes propres règles et rejouer les attaques.</p>
           <p class="outils">Suricata, Docker, Kali Linux, Nmap, Hydra, Metasploit, SQLmap</p>
           <a class="rapport" href="documents/Cyberlab.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
@@ -236,6 +236,7 @@
           <h3>Prouver qui l'on est avant d'entrer sur le réseau</h3>
           <p>Projet mené pour un réseau d'entreprise sur plusieurs sites. Chaque personne se connecte avec un certificat, puis est placée dans la zone qui correspond à son rôle.</p>
           <p>L'objectif : qu'un chercheur extérieur n'arrive jamais dans le réseau interne, et que les échanges entre sites soient chiffrés.</p>
+          <p>Le rapport publié est volontairement partiel, pour des raisons de confidentialité.</p>
           <p class="outils">FreeDiameter, LDAP, OpenSSL, 802.1X, VLAN dynamiques, IPsec</p>
           <a class="rapport" href="documents/Rapport%20BE.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
