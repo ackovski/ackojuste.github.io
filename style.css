@@ -52,40 +52,11 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .alerte { background: var(--nuit); color: #c3cad8; }
 .alerte h2, .alerte h3 { color: #fff; }
 .alerte .large { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; }
-.colle { padding-block: 96px; }
 #etapes { margin: 36px 0 24px; }
 #etapes li { padding: 10px 0 10px 22px; border-left: 3px solid #2b3552; }
 #etapes h3 { font-size: 19px; }
 #etapes p { margin-top: 4px; font-size: 16px; }
-.console { background: #fff; color: var(--texte); border-radius: 16px; overflow: hidden; font-size: 15px; }
-.console-haut { display: flex; align-items: center; gap: 12px; padding: 18px 22px; border-bottom: 1px solid var(--gris); }
-.console-haut b { color: var(--nuit); white-space: nowrap; }
-.console-haut em { margin-left: auto; padding: 5px 12px; white-space: nowrap; border-radius: 6px; font-style: normal; font-weight: 600; font-size: 14px; color: #fff; background: var(--vert); transition: background-color .3s; }
-[data-etape="0"] .console-haut em, [data-etape="1"] .console-haut em { background: var(--rouge); }
-[data-etape="2"] .console-haut em, [data-etape="3"] .console-haut em { background: var(--bleu-fonce); }
-.arbre { padding: 24px 22px 8px; }
-.arbre li { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 14px; width: fit-content; min-width: 62%; margin-bottom: 14px; padding: 10px 14px; border: 1px solid #cfd5df; border-radius: 8px; transition: opacity .4s, transform .4s, background-color .4s, border-color .4s; }
-.arbre li:nth-child(2) { margin-left: 7%; } .arbre li:nth-child(3) { margin-left: 14%; } .arbre li:nth-child(4) { margin-left: 21%; }
-.arbre li + li::before { content: ""; position: absolute; left: -16px; top: -15px; width: 15px; height: 38px; border: solid #9aa3b2; border-width: 0 0 2px 2px; }
-.arbre b { color: var(--nuit); }
-.arbre .mal { border-color: var(--rouge); background: #fdeeee; }
-.alerte.anime [data-etape="0"] .arbre li:not(:nth-child(3)) { opacity: 0; transform: translateY(-8px); }
-[data-etape="2"] .reseau, [data-etape="3"] .reseau, [data-etape="4"] .reseau { border-style: dashed; background: #fff; }
-[data-etape="2"] .reseau span, [data-etape="3"] .reseau span, [data-etape="4"] .reseau span { text-decoration: line-through; }
-[data-etape="3"] .mal, [data-etape="4"] .mal { border-color: #cfd5df; background: var(--pale); }
-[data-etape="3"] .mal b, [data-etape="4"] .mal b { text-decoration: line-through; color: #5b6475; }
-.journal { margin-top: 8px; padding: 18px 22px 20px; background: var(--pale); font-variant-numeric: tabular-nums; }
-.journal p { padding: 3px 0; transition: opacity .35s; }
-.journal p.futur { opacity: 0; }
 /* Mode collé : seulement si le script l'active et si l'écran est assez haut */
-.alerte.anime .piste { height: 420vh; }
-.alerte.anime .colle { position: sticky; top: 68px; height: calc(100svh - 68px); display: grid; align-items: center; padding-block: 0; }
-.alerte.anime #etapes li { transition: border-color .3s; }
-.alerte.anime #etapes li p { display: grid; max-height: 0; margin: 0; opacity: 0; overflow: hidden; transition: max-height .4s, opacity .3s, margin .3s; }
-.alerte.anime #etapes li h3 { color: #9da7ba; transition: color .3s; }
-.alerte.anime #etapes li.ici { border-color: var(--bleu); }
-.alerte.anime #etapes li.ici h3 { color: #fff; }
-.alerte.anime #etapes li.ici p { max-height: 110px; margin-top: 4px; opacity: 1; }
 
 /* Tri */
 .tri { padding-block: 112px; background: var(--gris); }
@@ -182,17 +153,7 @@ footer a { color: #fff; padding: 12px 0; }
   .fiche > div:last-child { padding: 30px 24px; }
   .schema { padding: 16px; }
   .tri, .parcours, .projets, .competences, .contact { padding-block: 80px; }
-  .alerte .large { gap: 24px; } .alerte.anime .large { gap: 14px; }
-  .alerte.anime .large { align-content: center; }
-  .alerte.anime #etapes { margin: 12px 0 4px; }
-  .alerte.anime #etapes li { padding-block: 0; border: 0; padding-left: 0; }
-  .alerte.anime #etapes li:not(.ici) { display: none; }
-  .alerte.anime #etapes li p { transition: none; }
-  .alerte.anime #etapes li.ici { min-height: 88px; }
-  .alerte.anime .arbre { padding: 16px 16px 2px; } .alerte.anime .arbre li { padding: 6px 12px; margin-bottom: 10px; font-size: 14px; }
-  .alerte.anime .arbre span { font-size: 13px; }
-  .alerte.anime .journal { margin: 0; padding: 10px 16px 12px; font-size: 14px; } .alerte.anime .journal p:not(.courant) { display: none; }
-  .console-haut { padding: 12px 16px; }
+  .alerte .large { gap: 24px; }
 }
 @media (max-width: 720px) {
   .entete .large { flex-wrap: wrap; gap: 0 12px; height: auto; padding-block: 8px 4px; }
@@ -200,10 +161,7 @@ footer a { color: #fff; padding: 12px 0; }
   .entete nav a { padding: 10px; }
   .entete .bouton { margin-left: auto; }
   html { scroll-padding-top: 116px; }
-  .alerte.anime .colle { top: 105px; height: calc(100svh - 105px); }
   .cas { padding: 24px 20px; }
-  .alerte.anime h2 { font-size: 28px; }
-  .console-haut span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

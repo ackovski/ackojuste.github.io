@@ -30,9 +30,8 @@ h2 { font-weight: 700; }
 .parc figcaption { margin: 0; } .parc strong { display: block; color: #fff; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 12px; } .parc button { color: #fff; }
 .alerte { width: min(1240px, 100% - 32px); margin-inline: auto; background: #fff; color: var(--texte); border-radius: 24px; }
 .alerte .large { width: min(1120px, 100% - 40px); }
-.alerte h2, .alerte h3, .alerte.anime #etapes li.ici h3 { color: var(--nuit); } .alerte.anime #etapes li h3 { color: #6a768d; }
-#etapes li { border-color: var(--gris); } .alerte.anime #etapes li.ici { border-color: var(--jaune); }
-.console { border: 1px solid var(--gris); }
+.alerte h2, .alerte h3 { color: var(--nuit); }
+#etapes li { border-color: var(--gris); }
 .tri { background: none; padding-block: 16px; }
 .tri .large { gap: 16px; grid-template-columns: 5fr 7fr; align-items: stretch; }
 .tri .large > div { border-radius: 24px; padding: clamp(24px, 3.4vw, 44px); }
@@ -62,12 +61,7 @@ footer { background: none; color: var(--texte); } footer a { color: var(--bleu);
 .schema .paquet { fill: var(--jaune); }
 a { color: #3d5a77; } :focus-visible { outline-color: var(--jaune); }
 .ondes { position: absolute; inset: 0; width: 100%; height: 100%; } .ondes path { fill: none; stroke: #10235a; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.console, .cas, .fiche { background: #ffffff; border: 1px solid #d5dbe2; }
-.arbre li { border-color: #c3ccd6; background: #f4f6f8; } .arbre li + li::before { border-color: #98a5b3; } .arbre .mal { background: #f7eaeb; border-color: #b5484f; }
-.console .arbre .reseau { background: #f4f6f8; margin-top: 0; } .console[data-etape="0"] .reseau, .console[data-etape="1"] .reseau { background: #f7eaeb; }
-[data-etape="3"] .mal, [data-etape="4"] .mal { background: #f4f6f8; border-color: #c3ccd6; } [data-etape="3"] .mal b, [data-etape="4"] .mal b { color: #6b7786; }
-.journal { background: #ffffff; }
-[data-etape="2"] .console-haut em, [data-etape="3"] .console-haut em { background: #4a6785; }
+.cas, .fiche { background: #ffffff; border: 1px solid #d5dbe2; }
 .verdict strong { color: #2f6b45; } .verdict.rate strong { color: #9c3b44; }
 .schema { background: #eceef1; } .schema .zone { fill: #14265a; } .schema .txt, .schema .txt.cle { fill: #10213f; } .schema .boite { fill: #ffffff; } .schema .boite.mal { fill: #f0d4d6; } .schema .boite.cle { fill: var(--jaune); }
 body, .entete { background: #eceef1; }
@@ -81,7 +75,7 @@ body, .entete { background: #eceef1; }
 .ouverture h1 { color: #fff; font-size: clamp(32px, 3.9vw, 50px); } .ouverture .metier { color: var(--jaune); } .ouverture .lien { color: #3d5a77; }
 .ouverture .maintenant:focus-visible { outline-color: #fff; }
 .parc { background: var(--carte); grid-template-columns: 5fr 7fr; } .parc .ecran { order: 2; }
-.alerte { background: #ffffff; color: var(--texte); } .alerte h2, .alerte.anime #etapes li.ici h3 { color: #fff; } .alerte.anime #etapes li h3 { color: #6b7786; } .alerte.anime #etapes li.ici { border-color: var(--jaune); }
+.alerte { background: #ffffff; color: var(--texte); } .alerte h2 { color: #fff; }
 .tri .large > div:first-child { color: var(--encre); } .tri h2, .tri .score { color: var(--encre); } .cas { background: var(--carte); }
 .choix button { background: none; border-color: var(--jaune); color: var(--jaune); } .choix button:hover { background: var(--jaune); color: var(--encre); }
 .fiche, .fiche[hidden], .autres > div, .liste > div { background: var(--carte); border: 0; } .schema { background: #ffffff; } .schema .zone { fill: #e6eaef; }
@@ -91,12 +85,12 @@ body, .entete { background: #eceef1; }
 footer { color: var(--texte); } footer a { color: #3d5a77; }
 @media (max-width: 900px) { .intro, .tuile, .parc { grid-column: 1 / -1; } .parc { grid-template-columns: 1fr; } .parc .ecran { order: 0; } }
 
-.ouverture h1, .parc strong, .alerte h2, .alerte.anime #etapes li.ici h3 { color: var(--nuit); }
-.parc { color: var(--texte); } .arbre .mal b { color: var(--nuit); } [data-etape="3"] .mal b, [data-etape="4"] .mal b { color: #5a6675; } .parc button { color: #3d5a77; }
+.ouverture h1, .parc strong, .alerte h2 { color: var(--nuit); }
+.parc { color: var(--texte); } .parc button { color: #3d5a77; }
 .contact li:first-child a, .liste > div:nth-child(1) { color: #fff; }
 .ondes path { stroke: #eceff3; }
 .schema { background: #f4f6f8; } .schema .boite { stroke: #c3ccd6; } .schema .txt { fill: #1f2a36; } .schema .txt.cle { fill: #fff; } .schema .zone-nom { fill: #5a6675; } .schema .paquet { fill: #4c6077; } .schema .lien { stroke: #98a5b3; } .schema .lien.non, .schema .stop { stroke: #b5484f; } .schema .paquet.mal { fill: #b5484f; }
-.console, .cas { border-color: #d5dbe2; } .journal { background: #f4f6f8; }
+.cas { border-color: #d5dbe2; }
 
 /* Réseau animé, à côté du nom */
 .reseau svg { width: 100%; height: auto; overflow: visible; display: block; }

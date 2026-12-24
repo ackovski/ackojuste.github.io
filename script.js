@@ -4,35 +4,11 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calme = matchMedia('(prefers-reduced-motion: reduce)');
 
-/* ---------- L'alerte suivie au défilement ---------- */
-const ETATS = ['Alerte', 'Incident confirmé', 'Poste isolé', 'Nettoyage', 'Sous contrôle'];
-const alerte = $('#alerte'), piste = $('#piste'), ecran = $('#console'), etapes = $$('#etapes li');
-let etape = -1;
-function montrer(e) {
-  if (e === etape) return;
-  etape = e;
-  ecran.dataset.etape = e;
-  $('#etat').textContent = ETATS[e];
-  etapes.forEach((li, k) => { li.classList.toggle('ici', k === e); });
-  $$('.journal p').forEach(p => { p.classList.toggle('futur', +p.dataset.des > e); p.classList.toggle('courant', +p.dataset.des === e); });
-}
-function regler() {
-  const anime = !calme.matches && innerHeight >= 600;
-  alerte.classList.toggle('anime', anime);
-  if (!anime) montrer(4);
-  suivre();
-}
-
-/* ---------- Suivi du défilement : alerte, parcours, menu ---------- */
+/* ---------- Suivi du défilement : parcours, menu ---------- */
 const articles = $$('.ville article');
 const liens = $$('.entete nav a');
 const cibles = liens.map(a => $(a.getAttribute('href')));
 function suivre() {
-  if (alerte.classList.contains('anime')) {
-    const r = piste.getBoundingClientRect();
-    const p = -r.top / (r.height - innerHeight);
-    montrer(Math.min(4, Math.max(0, Math.floor(p * 5))));
-  }
   const repere = innerHeight * .6;
   for (const a of articles) {
     const r = a.getBoundingClientRect();
@@ -48,8 +24,8 @@ function suivre() {
 }
 let image = 0;
 addEventListener('scroll', () => { image ||= requestAnimationFrame(() => { image = 0; suivre(); }); }, { passive: true });
-addEventListener('resize', regler);
-regler();
+addEventListener('resize', suivre);
+suivre();
 
 /* ---------- Tri d'alertes ---------- */
 const CAS = [
