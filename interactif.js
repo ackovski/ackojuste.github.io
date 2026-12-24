@@ -1,0 +1,164 @@
+// Parties interactives. Sans script : le réseau et la carte sont masqués, les compétences restent en liste.
+{
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- 1. Le réseau à protéger ----------
+   Chemin d'une attaque : [de, vers, protection qui l'arrête] */
+{
+const PROTECTIONS = { mfa: 'Double authentification', edr: 'EDR sur les postes', cloison: 'Réseau cloisonné', correctifs: 'Failles corrigées' };
+const ATTAQUES = [
+  { t: 'Un courriel piégé est ouvert', c: [['net', 'poste'], ['poste', 'annuaire', 'edr'], ['annuaire', 'fichiers'], ['fichiers', 'copies', 'cloison']] },
+  { t: 'Un mot de passe est volé', c: [['net', 'compte', 'mfa'], ['compte', 'fichiers'], ['fichiers', 'copies', 'cloison']] },
+  { t: 'Une faille du site est exploitée', c: [['net', 'web', 'correctifs'], ['web', 'annuaire', 'cloison'], ['annuaire', 'fichiers'], ['fichiers', 'copies', 'cloison']] },
+];
+const EXPLIQUE = {
+  edr: 'L\'EDR repère le comportement du poste et l\'isole. J\'ai participé à la migration d\'un EDR sur plus de 600 postes.',
+  mfa: 'Le mot de passe seul ne suffit plus. J\'ai travaillé sur la double authentification et l\'accès conditionnel de Microsoft 365.',
+  cloison: 'Le pare-feu refuse le passage d\'une zone à l\'autre. C\'est le sujet de mon projet pfSense.',
+  correctifs: 'La faille a été trouvée et corrigée avant l\'attaque. Les scans et le suivi des corrections font partie de mon travail.',
+};
+const NOMS = { net: ['Internet', 112], poste: ['Poste', 96], compte: ['Compte 365', 124], web: ['Serveur web', 126], annuaire: ['Annuaire', 110], fichiers: ['Fichiers', 106], copies: ['Sauvegardes', 140] };
+const LARGE = { vue: '0 0 640 430', net: [78, 215], poste: [240, 70], compte: [240, 215], web: [260, 360], annuaire: [440, 70], fichiers: [480, 215], copies: [560, 360] };
+const ETROIT = { vue: '0 0 380 480', net: [190, 40], poste: [56, 150], compte: [180, 150], web: [314, 150], annuaire: [70, 275], fichiers: [270, 335], copies: [270, 445] };
+const liens = [...new Set(ATTAQUES.flatMap(a => a.c.map(([x, y]) => x + '-' + y)))].map(l => l.split('-'));
+const svg = $('#simu'), petit = matchMedia('(max-width: 720px)');
+function dessiner() {
+  const P = petit.matches ? ETROIT : LARGE;
+  svg.setAttribute('viewBox', P.vue);
+  let o = '';
+  for (const [a, b] of liens) { const d = `x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"`; o += `<line class="s-fil" ${d}/><line class="s-onde" id="s-${a}-${b}" pathLength="1" ${d}/>`; }
+  for (const k in NOMS) { const [t, l] = NOMS[k], [x, y] = P[k]; o += `<g class="s-noeud${k === 'net' ? ' source' : ''}" id="s-${k}"><rect x="${x - l / 2}" y="${y - 24}" width="${l}" height="48" rx="10"/><text x="${x}" y="${y + 6}">${t}</text></g>`; }
+  for (const [a, b] of liens) o += `<g class="s-mur" id="m-${a}-${b}" transform="translate(${(P[a][0] + P[b][0]) / 2} ${(P[a][1] + P[b][1]) / 2})"><circle r="17"/><path d="M-7 0l5 5 9-10"/></g>`;
+  svg.innerHTML = o;
+}
+$('#attaques').insertAdjacentHTML('beforeend', ATTAQUES.map((a, i) => `<button type="button" aria-pressed="${!i}">${a.t}</button>`).join(''));
+$('#protections').insertAdjacentHTML('beforeend', Object.entries(PROTECTIONS).map(([k, t]) => `<label class="inter">${t}<input type="checkbox" role="switch" value="${k}"></label>`).join(''));
+const boutons = $$('#attaques button'), bilan = $('#bilan'), detail = $('#bilan-detail');
+let cas = 0, tour = 0;
+const pause = ms => new Promise(r => setTimeout(r, calme ? 0 : ms));
+async function attaquer() {
+  const moi = ++tour, actives = new Set($$('#protections input:checked').map(i => i.value));
+  dessiner();
+  bilan.textContent = 'L\'attaque commence…'; detail.textContent = '';
+  let pris = 0;
+  for (const [a, b, garde] of ATTAQUES[cas].c) {
+    await pause(260); if (moi !== tour) return;
+    const onde = $(`#s-${a}-${b}`), bloque = actives.has(garde);
+    onde.classList.add('va'); onde.classList.toggle('stop', bloque);
+    await pause(bloque ? 420 : 620); if (moi !== tour) return;
+    if (bloque) {
+      $(`#m-${a}-${b}`).classList.add('on');
+      const s = pris > 1 ? 's' : '';
+      bilan.textContent = pris ? `Attaque arrêtée : ${pris} élément${s} touché${s}, les sauvegardes sont intactes.` : 'Attaque arrêtée avant d\'entrer.';
+      detail.textContent = EXPLIQUE[garde];
+      return;
+    }
+    $(`#s-${b}`).classList.add('pris'); pris++;
+  }
+  bilan.textContent = 'L\'attaque va jusqu\'aux sauvegardes.';
+  detail.textContent = actives.size ? 'Ces protections n\'arrêtent pas cette attaque. Essayez-en une autre.' : 'Activez une protection pour voir ce qui change.';
+}
+$('#attaques').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cas = boutons.indexOf(b); boutons.forEach(x => x.setAttribute('aria-pressed', x === b)); attaquer();
+});
+$('#protections').addEventListener('change', attaquer);
+$('#defi').hidden = false;
+dessiner();
+petit.addEventListener('change', attaquer);
+new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); if (!tour) attaquer(); } }, { threshold: .35 }).observe(svg);
+}
+
+/* ---------- 2. La carte du parcours ---------- */
+{
+const VILLES = { bangui: ['Bangui', 359.5, 545.3], brest: ['Brest', 150.3, 82], paris: ['Paris', 212.4, 75.6] };
+const VUES = { bangui: [1.5, 350, 480], brest: [1.12, 265, 305], paris: [4.2, 190, 95] }; // zoom, centre
+const VOIES = ['M359.5 545.3C400 330 230 260 150.3 82', 'M150.3 82C168 58 194 56 212.4 75.6'];
+const cadre = $('#globe'), carte = $('#carte'), blocs = $$('.ville[data-ville]');
+carte.innerHTML = `<g class="g-monde"><path class="g-terre" d="${CARTE.terre}"/><path class="g-bord" d="${CARTE.frontieres}"/>${VOIES.map(d => `<path class="g-voie" d="${d}"/>`).join('')}${VOIES.map(d => `<path class="g-fait" pathLength="1" d="${d}"/>`).join('')}</g>`
+  + Object.entries(VILLES).map(([k, [t]]) => `<g class="g-ville" data-v="${k}"><g><circle r="8"/><text ${k === 'brest' ? 'x="-16" text-anchor="end"' : 'x="16"'} y="6">${t}</text></g></g>`).join('');
+cadre.hidden = false;
+const monde = $('.g-monde', carte), faits = $$('.g-fait', carte), points = $$('.g-ville', carte), cles = Object.keys(VILLES);
+let ici = '', l = 600;
+const H = 620;
+function aller(k) {
+  if (k === ici) return;
+  ici = k;
+  const [z, cx, cy] = VUES[k], rang = cles.indexOf(k);
+  monde.style.transform = `translate(${l / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})`;
+  monde.style.setProperty('--z', z);
+  points.forEach(p => { const [, x, y] = VILLES[p.dataset.v]; p.style.transform = `translate(${l / 2 + (x - cx) * z}px, ${H / 2 + (y - cy) * z}px)`; p.classList.toggle('ici', p.dataset.v === k); });
+  faits.forEach((f, i) => f.classList.toggle('on', rang > i));
+}
+function suivre() {
+  const seuil = innerHeight * (innerWidth <= 900 ? .7 : .5);
+  let k = blocs[0];
+  for (const b of blocs) if (b.getBoundingClientRect().top < seuil) k = b;
+  aller(k.dataset.ville);
+}
+new ResizeObserver(() => { // la hauteur de la carte reste fixe, les textes gardent leur taille
+  const { width, height } = cadre.getBoundingClientRect(); if (!height) return;
+  const u = H / height; l = width * u;
+  carte.setAttribute('viewBox', `0 0 ${l} ${H}`);
+  carte.style.setProperty('--u', u);
+  points.forEach(p => p.firstElementChild.setAttribute('transform', `scale(${u})`));
+  ici = ''; suivre();
+}).observe(cadre);
+let image = 0;
+addEventListener('scroll', () => { image ||= requestAnimationFrame(() => { image = 0; suivre(); }); }, { passive: true });
+}
+
+/* ---------- 3. Compétences et preuves ----------
+   COMPETENCES : [nom, outils et méthodes]. PREUVES : [lieu, date, { numéro de compétence : ce qui a été fait }, lien] */
+{
+const COMPETENCES = [
+  ['Analyse d\'alertes', 'MITRE ATT&CK, Wireshark, investigation sur Windows et Linux'],
+  ['EDR', 'Déploiement, analyse et remédiation'],
+  ['SIEM', 'Wazuh'],
+  ['Détection d\'intrusion', 'Suricata'],
+  ['Pare-feu', 'FortiGate, pfSense'],
+  ['Cloisonnement', 'VLAN, 802.1X, IPsec, segmentation'],
+  ['Identités et accès', 'Microsoft 365, Entra ID, Intune, Active Directory, double authentification, accès conditionnel, certificats'],
+  ['Vulnérabilités', 'Nessus, Nmap, Burp Suite, méthode OWASP, audits de configuration, suivi des corrections'],
+  ['Supervision', 'Zabbix, ntopng'],
+  ['Automatisation', 'Python, Bash, Ansible, Docker'],
+  ['Gouvernance et risques', 'ISO 27001, ISO 27005, EBIOS RM, politique de sécurité, plans de continuité et de reprise'],
+  ['Données', 'SQL, Power BI, Tableau, Excel'],
+];
+const PREUVES = [
+  ['Vertical Sea, apprentissage', 'Depuis septembre 2026', { 0: 'Investigation et suivi des incidents', 1: 'Analyse des alertes EDR', 2: 'Analyse des alertes SIEM', 4: 'Administration des pare-feux', 7: 'Scans et suivi des corrections', 10: 'Politique de sécurité, analyse de risques et plans de continuité' }],
+  ['Vertical Sea, stage', 'Mars à septembre 2026', { 0: 'Investigation et remédiation des incidents', 1: 'Migration sur plus de 600 postes et 20 sites', 6: 'Microsoft 365 : rôles, double authentification, accès conditionnel' }],
+  ['Alcatel-Lucent Enterprise', 'Juin à août 2025', { 0: 'Qualification des alertes sur Windows et Linux', 2: 'Surveillance avec des outils SIEM', 3: 'Surveillance avec des outils IDS', 8: 'Mise à jour des tableaux de bord' }],
+  ['Laboratoire d\'attaque', 'Projet, 2025 à 2026', { 3: 'Suricata face à des attaques lancées depuis Kali Linux', 7: 'Scans, force brute et injection SQL sur un site vulnérable', 9: 'Laboratoire monté avec Docker' }, 'p-ids'],
+  ['Réseau pfSense', 'Projet', { 3: 'Suricata installé sur le pare-feu', 4: 'Règles entre Internet, postes et serveurs', 5: 'Serveurs exposés séparés du réseau interne', 8: 'Suivi du trafic avec ntopng' }, 'p-pfsense'],
+  ['Contrôle des accès', 'Projet, 2024 à 2025', { 5: 'Une zone du réseau selon le rôle', 6: 'Certificats, FreeDiameter, LDAP et 802.1X' }, 'p-iam'],
+  ['Parc et incidents', 'Projet, 2025 à 2026', { 8: 'Zabbix surveille les équipements', 9: 'Une panne ouvre un ticket GLPI toute seule' }, 'p-glpi'],
+  ['Gouvernance du RSSI', 'Étude de cas, décembre 2026', { 10: 'Feuille de route pour une entreprise fictive, à quatre' }, 'p-rssi'],
+  ['SIEM Wazuh', 'Projet, fin 2024', { 0: 'Attaques simulées pour trouver les angles morts', 2: 'Collecte des journaux et règles sur mesure' }],
+  ['Ansible et FortiGate', 'Projet, février 2025', { 4: 'Configuration du pare-feu par du code', 9: 'Scripts Python qui repèrent les écarts' }],
+  ['Réseau programmable', 'Projet, 2025', { 5: 'Contrôle d\'accès avec Ryu et OpenFlow', 9: 'Contrôleur central qui pilote le réseau' }],
+  ['Médecins Sans Frontières', '2021 à 2022', { 11: 'Contrôle des données et tableaux de bord' }],
+];
+$('#mur').innerHTML = PREUVES.map(([t, d, , id]) => `<li><strong>${t}</strong><span>${d}</span><p hidden></p>${id ? `<a href="#${id}" hidden>Voir le projet</a>` : ''}</li>`).join('');
+$('#puces').innerHTML = COMPETENCES.map(([t]) => `<button type="button">${t}</button>`).join('');
+const puces = $$('#puces button'), cartes = $$('#mur li');
+function choisir(k) {
+  puces.forEach((b, i) => b.setAttribute('aria-pressed', i === k));
+  let n = 0;
+  cartes.forEach((li, i) => {
+    const fait = PREUVES[i][2][k], p = $('p', li), a = $('a', li);
+    li.classList.toggle('oui', !!fait); p.hidden = !fait; p.textContent = fait || ''; if (a) a.hidden = !fait; n += !!fait;
+  });
+  const [nom, outils] = COMPETENCES[k];
+  $('#compte').innerHTML = `<strong></strong><span></span>`;
+  $('#compte strong').textContent = `${nom} : ${n} expérience${n > 1 ? 's' : ''} ou projet${n > 1 ? 's' : ''}`;
+  $('#compte span').textContent = outils;
+}
+$('#puces').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choisir(puces.indexOf(b)); });
+choisir(1);
+// La liste reste dans la page pour l'impression et sans script
+$('#preuves').hidden = false; $('#langues').hidden = false; $('#liste').hidden = true;
+}
+}

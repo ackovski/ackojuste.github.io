@@ -1,0 +1,68 @@
+/* Les trois parties interactives : réseau à protéger, carte du parcours, compétences prouvées. */
+/* Ouverture */
+.intro { grid-column: 1 / 9; } .maintenant { grid-column: 9 / 13; } .maintenant p { font-size: 23px; line-height: 1.4; }
+.defi { grid-column: 1 / -1; display: grid; grid-template-columns: 4fr 7fr; background: #fff; border-radius: 24px; overflow: hidden; }
+.defi[hidden] { display: none; }
+.defi-cote { padding: clamp(24px, 3.4vw, 44px); background: #f4f6f8; } .defi-cote > p { margin: 10px 0 20px; } .defi-cote > .note { margin: 16px 0 0; }
+.defi h2 { font-size: clamp(27px, 3vw, 38px); }
+.defi fieldset { margin: 0; padding: 0; border: 0; } .defi fieldset + fieldset { margin-top: 20px; }
+.defi legend { padding: 0; margin-bottom: 8px; font-weight: 700; color: var(--nuit); }
+.defi button { display: block; width: 100%; min-height: 46px; margin-bottom: 6px; padding: 8px 14px; text-align: left; border: 0; border-radius: 10px; background: #e3e7ec; color: var(--nuit); }
+.defi button:hover { background: #d5dbe2; } .defi button[aria-pressed="true"] { background: var(--jaune); color: #fff; }
+.inter { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
+.inter input { appearance: none; flex: none; position: relative; width: 46px; height: 26px; margin: 0; border-radius: 13px; background: #7d8a98; cursor: pointer; transition: background-color .2s; }
+.inter input::after { content: ""; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.inter input:checked { background: var(--bleu); } .inter input:checked::after { transform: translateX(20px); }
+.defi-scene { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: clamp(16px, 3vw, 36px); }
+.defi-scene svg { display: block; width: 100%; height: auto; }
+.s-fil { stroke: #c3ccd6; stroke-width: 2; }
+.s-onde { stroke: #b5484f; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.s-onde.va { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .65s ease-in-out; } .s-onde.va.stop { stroke-dashoffset: .52; }
+.s-noeud rect { fill: #f4f6f8; stroke: #c3ccd6; stroke-width: 1.5; transition: fill .3s, stroke .3s; } .s-noeud text { fill: var(--nuit); font: 400 16px Lexend, sans-serif; text-anchor: middle; }
+.s-noeud.pris rect { fill: #f3dcde; stroke: #b5484f; } .s-noeud.source rect { fill: var(--jaune); stroke: var(--jaune); } .s-noeud.source text { fill: #fff; }
+.s-mur { opacity: 0; transition: opacity .25s; } .s-mur.on { opacity: 1; } .s-mur circle { fill: var(--bleu); } .s-mur path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bilan { min-height: 112px; padding-top: 16px; border-top: 1px solid #d5dbe2; } .bilan strong { display: block; font-size: 21px; line-height: 1.3; color: var(--nuit); } .bilan p { margin-top: 6px; font-size: 16px; }
+
+/* Parcours */
+.parcours .chapeau { margin-bottom: 36px; }
+.voyage { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; } .globe[hidden] + .villes { grid-column: 1 / -1; }
+.globe { position: sticky; top: 84px; height: calc(100vh - 100px); max-height: 760px; border-radius: 24px; overflow: hidden; background: #d9dfe6; }
+.globe[hidden] { display: none; } .globe svg { display: block; width: 100%; height: 100%; }
+.g-monde, .g-ville { transition: transform 1.3s cubic-bezier(.5, 0, .2, 1); }
+.g-terre { fill: #fff; } .g-bord { fill: none; stroke: #d9dfe6; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.g-voie { fill: none; stroke: #7d8a98; stroke-width: 2; stroke-dasharray: 4 6; vector-effect: non-scaling-stroke; }
+.g-fait { fill: none; stroke: var(--jaune); stroke-width: calc(4px * var(--u, 1) / var(--z, 1)); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; transition: stroke-dashoffset 1.3s cubic-bezier(.5, 0, .2, 1), opacity .2s; } .g-fait.on { opacity: 1; stroke-dashoffset: 0; }
+.g-ville circle { fill: #fff; stroke: var(--jaune); stroke-width: 3; transition: fill .4s; } .g-ville text { font: 400 16px Lexend, sans-serif; fill: var(--nuit); stroke: #fff; stroke-width: 5; stroke-linejoin: round; paint-order: stroke; }
+.g-ville.ici circle { fill: var(--jaune); } .g-ville.ici text { font-weight: 700; }
+.ville { display: block; margin: 0; } .ville + .ville { margin-top: 96px; }
+.ville > h3 { position: static; margin-bottom: 20px; font-size: clamp(38px, 4.6vw, 60px); color: var(--nuit); }
+.ville article { margin-bottom: 14px; padding: 26px; border: 0; border-radius: 16px; background: #fff; } .ville article:last-child { margin-bottom: 0; padding-bottom: 26px; }
+.ville article::before, .ville article::after { display: none; }
+.ville h4 { font-size: 20px; } .ville li, .ville article p { font-size: 16px; } .ville .date { font-size: 15px; }
+.ville article.actuel { background: var(--bleu); color: #fff; } .ville article.actuel h4, .ville article.actuel li::marker { color: #fff; }
+
+/* Compétences */
+.preuves .chapeau { margin-bottom: 24px; }
+.puces { display: flex; flex-wrap: wrap; gap: 8px; }
+.puces button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 10px; background: #fff; color: var(--nuit); } .puces button:hover { background: #dfe3e8; } .puces button[aria-pressed="true"] { background: var(--jaune); color: #fff; }
+.compte { margin: 24px 0 16px; min-height: 52px; } .compte strong { display: block; color: var(--nuit); font-size: 20px; }
+.mur { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mur li { min-height: 158px; padding: 20px; border-radius: 16px; background: #e0e5ea; transition: background-color .35s; }
+.mur strong { display: block; line-height: 1.3; font-weight: 400; color: var(--texte); } .mur span { display: block; font-size: 14px; } .mur p { margin-top: 8px; font-size: 16px; line-height: 1.45; } .mur a { display: inline-block; padding: 6px 0; font-size: 15px; }
+.mur a[hidden] { display: none; } .mur li.oui { background: #fff; } .mur li.oui strong { font-weight: 700; color: var(--nuit); }
+
+.langues { margin-top: 24px; } .langues strong { color: var(--nuit); } .liste[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .intro, .maintenant { grid-column: 1 / -1; } .defi, .voyage { grid-template-columns: minmax(0, 1fr); } .voyage { gap: 28px; }
+  .globe { top: 68px; height: 30vh; min-height: 190px; z-index: 2; border-radius: 0 0 20px 20px; }
+  .mur { grid-template-columns: 1fr; gap: 8px; } .mur li { min-height: 0; padding: 14px 18px; } .mur li:not(.oui) { display: none; }
+  .ville + .ville { margin-top: 64px; } .ville article { padding: 22px 20px; }
+}
+@media (max-width: 720px) {
+  .globe { top: 98px; } .ville { scroll-margin-top: calc(30vh + 20px); }
+  /* Le résultat passe juste au-dessus des réglages, pour rester visible quand on les touche */
+  .defi { display: flex; flex-direction: column; padding: 24px 20px; } .defi-cote { display: contents; } .defi-scene { order: 1; padding: 0; } .defi fieldset { order: 2; } .defi-cote > .note { order: 3; } .defi fieldset, .defi fieldset + fieldset { margin-top: 20px; }
+}
+@media (max-height: 560px) { .globe { position: relative; top: 0; height: 320px; } }
+@media print { .defi, .globe, .preuves { display: none !important; } .liste[hidden] { display: grid !important; } }

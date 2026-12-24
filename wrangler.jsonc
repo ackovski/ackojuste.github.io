@@ -1,0 +1,6 @@
+// Hébergement Cloudflare. Le dossier site/ est créé par la commande de build.
+{
+  "name": "portfolio",
+  "compatibility_date": "2026-12-24",
+  "assets": { "directory": "./site" }
+}
