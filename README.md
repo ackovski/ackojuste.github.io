@@ -8,7 +8,6 @@ Site statique publié par GitHub Pages, sans étape de construction ni ressource
 - `interactif.js` et `interactif.css` : réseau à protéger, carte du parcours, compétences prouvées. Une nouvelle expérience ou compétence s'ajoute aussi dans `PREUVES` et `COMPETENCES`.
 - `carte.js` : fond de carte (Natural Earth, domaine public).
 - `theme.js` : avancement de la migration.
-- `wrangler.jsonc` : réglages de l'hébergement Cloudflare.
 - `script.js` : animations, tri d'alertes et schémas des projets. Sans JavaScript, la page reste lisible.
 - `photo.jpg` : le portrait à côté du nom.
 - `documents/` : rapports de projets en PDF. `CV_ACKO.pdf` : le CV ouvert par le bouton « Voir le CV ».
