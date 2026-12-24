@@ -1,9 +1,10 @@
-/* Couleurs et police de la charte de Juste : bleu #0078D4, bleu nuit #0B1020, blanc, gris. */
-@font-face { font-family: Inter; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Mise en page de base. Les couleurs et les tuiles sont dans theme.css. */
+@font-face { font-family: Lexend; src: url("fonts/lexend-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: Lexend; src: url("fonts/lexend-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
 :root { --bleu: #0078d4; --bleu-fonce: #005a9e; --nuit: #0b1020; --gris: #e5e7eb; --texte: #374151; --pale: #f3f5f8; --rouge: #c4262e; --vert: #13795b; color-scheme: light only; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--texte); font: 17px/1.6 Inter, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: #fff; color: var(--texte); font: 17px/1.6 Lexend, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -.03em; font-weight: 650; color: var(--nuit); text-wrap: balance; }
@@ -12,6 +13,7 @@ a { color: var(--bleu-fonce); text-underline-offset: 4px; }
 button { font: inherit; color: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--bleu); outline-offset: 3px; border-radius: 4px; }
 .large { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.insec { white-space: nowrap; }
 .note { font-size: 14px; line-height: 1.5; }
 .chapeau { max-width: 62ch; margin-top: 20px; font-size: 19px; }
 .evitement { position: absolute; left: -999px; z-index: 20; background: #fff; padding: 12px 18px; }
@@ -34,7 +36,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Ouverture */
 .ouverture { background: var(--bleu); color: #fff; }
 .ouverture .large { display: grid; grid-template-columns: 5fr 6fr; gap: 72px; align-items: center; min-height: min(780px, 100svh - 68px); padding-block: 56px; }
-.ouverture h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+.ouverture h1 { font-size: clamp(34px, 4.1vw, 54px); line-height: 1; letter-spacing: -.045em; font-weight: 700; }
+.identite { display: flex; align-items: center; gap: clamp(16px, 2vw, 26px); }
+.identite img { flex: none; width: clamp(96px, 11vw, 148px); height: auto; border-radius: 50%; border: 4px solid #fff; }
 .ouverture .metier { margin: 18px 0 28px; font-size: clamp(20px, 2vw, 25px); line-height: 1.3; font-weight: 600; }
 .intro p + p { margin-top: 14px; }
 .intro .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; margin-top: 32px; }
@@ -135,12 +139,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fiche > div:last-child { padding: 44px 40px; }
 .fiche h3 { font-size: 27px; line-height: 1.18; letter-spacing: -.022em; text-wrap: balance; }
 .fiche p { margin-top: 14px; }
+.fiche .date { margin: 0 0 6px; }
 .outils { font-size: 15px; font-weight: 600; color: var(--nuit); }
 .rapport { display: inline-block; margin-top: 18px; padding: 8px 0; font-weight: 600; }
 .schema { display: grid; align-items: center; background: var(--nuit); padding: 24px; }
 .schema:empty { display: none; }
 .schema:empty + div { grid-column: 1 / -1; }
-.schema svg { width: 100%; height: auto; display: block; font: 600 13px Inter, "Segoe UI", sans-serif; }
+.schema svg { width: 100%; height: auto; display: block; font: 600 13px Lexend, "Segoe UI", sans-serif; }
 .schema .zone { fill: #1a2340; } .schema .zone-nom { fill: #aab4c8; font-weight: 500; }
 .schema .lien { stroke: #5a6786; stroke-width: 2; fill: none; } .schema .lien.non { stroke: #ff7a80; stroke-dasharray: 5 5; }
 .schema .lien.obs { stroke-dasharray: 2 5; }
@@ -151,6 +156,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aussi { margin: 72px 0 0; font-size: 23px; }
 .autres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 22px; }
 .autres dd { margin-top: 6px; }
+.autres .date { margin-top: 2px; }
 
 /* Compétences */
 .competences { padding-block: 120px; }
