@@ -1,9 +1,10 @@
-/* Couleurs et police de la charte de Juste : bleu #0078D4, bleu nuit #0B1020, blanc, gris. */
-@font-face { font-family: Inter; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* Mise en page de base. Les couleurs et les tuiles sont dans theme.css. */
+@font-face { font-family: Lexend; src: url("fonts/lexend-400.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: Lexend; src: url("fonts/lexend-700.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
 :root { --bleu: #0078d4; --bleu-fonce: #005a9e; --nuit: #0b1020; --gris: #e5e7eb; --texte: #374151; --pale: #f3f5f8; --rouge: #c4262e; --vert: #13795b; color-scheme: light only; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: #fff; color: var(--texte); font: 17px/1.6 Inter, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
+body { margin: 0; background: #fff; color: var(--texte); font: 17px/1.6 Lexend, "Segoe UI", system-ui, sans-serif; overflow-x: clip; }
 h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
 h2 { font-size: clamp(32px, 4.4vw, 52px); line-height: 1.08; letter-spacing: -.03em; font-weight: 650; color: var(--nuit); text-wrap: balance; }
@@ -144,7 +145,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .schema { display: grid; align-items: center; background: var(--nuit); padding: 24px; }
 .schema:empty { display: none; }
 .schema:empty + div { grid-column: 1 / -1; }
-.schema svg { width: 100%; height: auto; display: block; font: 600 13px Inter, "Segoe UI", sans-serif; }
+.schema svg { width: 100%; height: auto; display: block; font: 600 13px Lexend, "Segoe UI", sans-serif; }
 .schema .zone { fill: #1a2340; } .schema .zone-nom { fill: #aab4c8; font-weight: 500; }
 .schema .lien { stroke: #5a6786; stroke-width: 2; fill: none; } .schema .lien.non { stroke: #ff7a80; stroke-dasharray: 5 5; }
 .schema .lien.obs { stroke-dasharray: 2 5; }
