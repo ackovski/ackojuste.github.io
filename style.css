@@ -138,6 +138,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .fiche > div:last-child { padding: 44px 40px; }
 .fiche h3 { font-size: 27px; line-height: 1.18; letter-spacing: -.022em; text-wrap: balance; }
 .fiche p { margin-top: 14px; }
+.fiche .date { margin: 0 0 6px; }
 .outils { font-size: 15px; font-weight: 600; color: var(--nuit); }
 .rapport { display: inline-block; margin-top: 18px; padding: 8px 0; font-weight: 600; }
 .schema { display: grid; align-items: center; background: var(--nuit); padding: 24px; }
@@ -154,6 +155,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .aussi { margin: 72px 0 0; font-size: 23px; }
 .autres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 22px; }
 .autres dd { margin-top: 6px; }
+.autres .date { margin-top: 2px; }
 
 /* Compétences */
 .competences { padding-block: 120px; }
