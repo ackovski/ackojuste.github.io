@@ -335,7 +335,7 @@ const PREUVES = [
   ['Vertical Sea, stage', 'Mars à septembre 2026', { 0: 'Investigation et remédiation des incidents', 1: 'Migration sur plus de 600 postes et 20 sites', 6: 'Microsoft 365 : rôles, double authentification, accès conditionnel' }],
   ['Alcatel-Lucent Enterprise', 'Juin à août 2025', { 0: 'Qualification des alertes sur Windows et Linux', 2: 'Surveillance avec des outils SIEM', 3: 'Surveillance avec des outils IDS', 8: 'Mise à jour des tableaux de bord' }],
   ['Laboratoire d\'attaque', 'Projet, 2025 à 2026', { 3: 'Suricata face à des attaques lancées depuis Kali Linux', 7: 'Scans, force brute et injection SQL sur un site vulnérable', 9: 'Laboratoire monté avec Docker' }, 'p-ids'],
-  ['Réseau pfSense', 'Projet', { 3: 'Suricata installé sur le pare-feu', 4: 'Règles entre Internet, postes et serveurs', 5: 'Serveurs exposés séparés du réseau interne', 8: 'Suivi du trafic avec ntopng' }, 'p-pfsense'],
+  ['Réseau pfSense', 'Projet, décembre 2025', { 3: 'Suricata installé sur le pare-feu', 4: 'Règles entre Internet, postes et serveurs', 5: 'Serveurs exposés séparés du réseau interne', 8: 'Suivi du trafic avec ntopng' }, 'p-pfsense'],
   ['Contrôle des accès', 'Projet, 2024 à 2025', { 5: 'Une zone du réseau selon le rôle', 6: 'Certificats, FreeDiameter, LDAP et 802.1X' }, 'p-iam'],
   ['Parc et incidents', 'Projet, 2025 à 2026', { 8: 'Zabbix surveille les équipements', 9: 'Une panne ouvre un ticket GLPI toute seule' }, 'p-glpi'],
   ['Gouvernance du RSSI', 'Étude de cas, décembre 2026', { 10: 'Feuille de route pour une entreprise fictive, à quatre' }, 'p-rssi'],
@@ -356,7 +356,7 @@ function choisir(k) {
   });
   const [nom, outils] = COMPETENCES[k];
   $('#compte').innerHTML = `<strong></strong><span></span>`;
-  $('#compte strong').textContent = `${nom} : ${n} expérience${n > 1 ? 's' : ''} ou projet${n > 1 ? 's' : ''}`;
+  $('#compte strong').textContent = `${nom} : ${n} expérience${n > 1 ? 's' : ''} ou projet${n > 1 ? 's' : ''} sur ${PREUVES.length}, en foncé ci-dessous`;
   $('#compte span').textContent = outils;
 }
 $('#puces').addEventListener('click', e => { const b = e.target.closest('button'); if (b) choisir(puces.indexOf(b)); });
