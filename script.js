@@ -8,6 +8,9 @@ const calme = matchMedia('(prefers-reduced-motion: reduce)');
 const articles = $$('.ville article');
 const liens = $$('.entete nav a');
 const cibles = liens.map(a => $(a.getAttribute('href')));
+const curseur = document.createElement('span');
+curseur.className = 'curseur'; curseur.setAttribute('aria-hidden', 'true');
+$('.entete nav').append(curseur);
 function suivre() {
   const repere = innerHeight * .6;
   for (const a of articles) {
@@ -16,16 +19,67 @@ function suivre() {
     a.style.setProperty('--trait', t);
     a.classList.toggle('vu', t > 0);
   }
+  let actif = null;
   liens.forEach((a, k) => {
     const r = cibles[k].getBoundingClientRect();
-    if (r.top <= innerHeight * .4 && r.bottom > innerHeight * .4) a.setAttribute('aria-current', 'true');
+    if (r.top <= innerHeight * .4 && r.bottom > innerHeight * .4) { a.setAttribute('aria-current', 'true'); if (a.offsetParent) actif = a; }
     else a.removeAttribute('aria-current');
   });
+  // Le soulignement glisse vers la section active
+  curseur.classList.toggle('on', !!actif);
+  if (actif) curseur.style.transform = `translate(${actif.offsetLeft + 6}px, ${actif.offsetTop + actif.offsetHeight - 5}px) scaleX(${(actif.offsetWidth - 12) / 100})`;
 }
 let image = 0;
 addEventListener('scroll', () => { image ||= requestAnimationFrame(() => { image = 0; suivre(); }); }, { passive: true });
 addEventListener('resize', suivre);
+document.fonts?.ready.then(suivre);
 suivre();
+
+/* ---------- Animations jouées une seule fois ----------
+   Rien n'est masqué dans la page elle-même : sans script, ou en mouvement réduit, tout est affiché. */
+if (!calme.matches && 'IntersectionObserver' in window) {
+  // Compteurs du premier écran : 900 ms, puis la valeur écrite dans la page
+  $$('.chiffres strong').forEach(n => {
+    const fin = n.textContent, but = parseInt(fin, 10), suffixe = fin.replace(/^\d+/, '');
+    let debut = 0;
+    const pas = t => {
+      debut ||= t;
+      const v = Math.min(1, (t - debut) / 900);
+      n.textContent = v === 1 ? fin : Math.round(but * (1 - (1 - v) ** 3)) + suffixe;
+      if (v < 1) requestAnimationFrame(pas);
+    };
+    requestAnimationFrame(pas);
+  });
+  // Apparition des blocs situés sous l'écran
+  const blocs = $$('.etude-cas > .large, .piliers article, .mission, .fiche, .aussi, .puces, .mur, .suite').filter(b => b.getBoundingClientRect().top > innerHeight);
+  const arrivee = new IntersectionObserver(l => {
+    let rang = 0;
+    for (const { target, isIntersecting, boundingClientRect: r } of l) {
+      if (!isIntersecting && r.top > 0) continue;
+      arrivee.unobserve(target); target.classList.remove('attend');
+      if (isIntersecting) target.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 450, delay: 70 * rang++, easing: 'cubic-bezier(.2, .7, .3, 1)', fill: 'backwards' });
+    }
+  }, { rootMargin: '0px 0px -8% 0px' });
+  blocs.forEach(b => { b.classList.add('attend'); arrivee.observe(b); });
+}
+
+/* ---------- Projets secondaires : dépliage en hauteur ---------- */
+{
+const d = $('.aussi'), titre = $('summary', d);
+let anim = null, ouvrir = false;
+titre.addEventListener('click', ev => {
+  if (calme.matches || !d.animate) return;
+  ev.preventDefault();
+  const depart = d.offsetHeight;
+  ouvrir = anim ? !ouvrir : !d.open;
+  anim?.cancel();
+  d.open = true;
+  const s = getComputedStyle(d), ferme = titre.offsetHeight + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom), but = ouvrir ? d.offsetHeight : ferme;
+  d.style.overflow = 'clip';
+  anim = d.animate([{ height: depart + 'px' }, { height: but + 'px' }], { duration: 250, easing: 'ease-out' });
+  anim.onfinish = () => { d.open = ouvrir; d.style.overflow = ''; anim = null; };
+});
+}
 
 /* ---------- Schémas des projets ----------
    boites : [id, texte, x, y, largeur, genre]   (centre de la boîte, sur 400 x 320)

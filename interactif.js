@@ -28,6 +28,9 @@ soc.innerHTML = `<div class="soc-haut"><b>Événements en direct</b><span id="so
 soc.querySelectorAll('button').forEach(b => { b.disabled = true; });
 const flux = $('.soc-flux', soc), lignes = $$('li', flux), piege = $('.piege', flux), barres = $$('.soc-barres i', soc), fiche = $('.soc-fiche', soc), vues = $$('.soc-vue', soc), noeuds = $$('.soc-arbre li', soc), actions = $$('.soc-actions li', soc), souris = $('.soc-souris', soc), etat = $('#soc-etat'), total = $('#soc-total'), isoler = $('#soc-isoler'), garder = $('#soc-garder');
 const texte = (n, t) => { if (n.textContent !== t) n.textContent = t; };
+const avance = document.createElement('div'); avance.className = 'avance'; avance.setAttribute('aria-hidden', 'true');
+avance.innerHTML = etapes.map(() => '<i><b></b></i>').join(''); $('#etapes').before(avance);
+const jauges = $$('b', avance);
 let e = 0, temps = calme ? ETAPE : 0, marche = !calme, decide = false, ici = -1, avant = 0, demande = 0, visible = false; // e : étape, temps : ms dans l'étape
 // La souris va du point de départ au bouton, puis clique
 function cliquer(bouton, v) {
@@ -40,8 +43,12 @@ function cliquer(bouton, v) {
 }
 // Chaque étape joue son geste, puis laisse le temps de lire
 function peindre() {
-  const q = borne(temps / GESTE), p = (e + q) / 5;
-  if (e !== ici) { ici = e; etapes.forEach((li, i) => { li.classList.toggle('ici', i === e); const b = $('h3 button', li); if (b) b.setAttribute('aria-current', i === e ? 'step' : 'false'); }); }
+  const q = borne(temps / GESTE), p = (e + borne(temps / ETAPE)) / 5;
+  jauges.forEach((j, i) => { j.style.transform = `scaleX(${i < e ? 1 : i > e ? 0 : borne(temps / ETAPE)})`; });
+  if (e !== ici) {
+    // Passage d'une étape à l'autre : 300 ms
+    if (ici >= 0 && !calme) [...etapes[e].children].slice(1).forEach(n => n.animate([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 300, easing: 'ease-out' }));
+    ici = e; etapes.forEach((li, i) => { li.classList.toggle('ici', i === e); const b = $('h3 button', li); if (b) b.setAttribute('aria-current', i === e ? 'step' : 'false'); }); }
   // Le journal défile, ralentit, et l'alerte arrive
   const lu = e ? PIEGE + 1 : 12 + (PIEGE - 11) * (1 - (1 - borne(q / .62)) ** 1.6);
   flux.style.transform = `translateY(${(lu - lignes.length) * RANG}px)`;
@@ -70,19 +77,18 @@ function peindre() {
   texte(garder, garde ? 'Enregistrée' : 'Enregistrer la règle'); garder.classList.toggle('fait', garde);
   cliquer(e === 4 ? garder : isoler, e === 2 ? q / .58 : e === 4 ? (q - .4) / .42 : 0);
 }
-const fini = () => temps >= ETAPE && (e === 4 || (e === 0 && !decide)); // la démo attend la décision du visiteur
+const fini = () => e === 0 && !decide ? temps >= GESTE : e === 4 && temps >= ETAPE; // la démo attend la décision du visiteur
 function commandes() {
   precedent.disabled = e === 0; suivant.disabled = e === 4;
-  pause.textContent = e === 4 && temps >= ETAPE ? 'Rejouer' : marche && !fini() ? 'Pause' : 'Reprendre';
+  pause.textContent = e === 4 && temps >= ETAPE ? 'Rejouer' : marche ? 'Pause' : 'Reprendre';
   soc.classList.toggle('arret', !marche);
 }
 function pas(t) {
   demande = 0;
   if (!visible || !marche) return;
   temps += Math.min(60, t - (avant || t)); avant = t;
+  if (fini()) { temps = e ? ETAPE : GESTE; peindre(); commandes(); return; }
   if (temps >= ETAPE) {
-    temps = ETAPE;
-    if (fini()) { peindre(); commandes(); return; }
     e++; temps = 0; commandes();
   }
   peindre();
@@ -119,8 +125,7 @@ precedent.addEventListener('click', () => aller(e - 1));
 suivant.addEventListener('click', () => aller(e + 1));
 pause.addEventListener('click', () => {
   if (e === 4 && temps >= ETAPE) { marche = true; aller(0); return; }
-  if (marche && !fini()) marche = false;
-  else { marche = true; if (fini()) { aller(e + 1); return; } }
+  marche = !marche;
   commandes(); lancer();
 });
 // La démo s'arrête dès qu'elle sort de l'écran et reprend au même endroit
@@ -136,10 +141,10 @@ const VUES = { bangui: [1.5, 350, 480], brest: [1.12, 265, 305], paris: [4.2, 19
 const VOIES = ['M359.5 545.3C400 330 230 260 150.3 82', 'M150.3 82C168 58 194 56 212.4 75.6'];
 const cadre = $('#globe'), carte = $('#carte'), blocs = $$('.ville[data-ville]');
 carte.innerHTML = `<g class="g-monde"><path class="g-terre" d="${CARTE.terre}"/><path class="g-bord" d="${CARTE.frontieres}"/>${VOIES.map(d => `<path class="g-voie" d="${d}"/>`).join('')}${VOIES.map(d => `<path class="g-fait" pathLength="1" d="${d}"/>`).join('')}</g>`
-  + Object.entries(VILLES).map(([k, [t]]) => `<g class="g-ville" data-v="${k}"><g><circle r="8"/><text ${k === 'brest' ? 'x="-16" text-anchor="end"' : 'x="16"'} y="6">${t}</text></g></g>`).join('');
+  + Object.entries(VILLES).map(([k, [t]]) => `<g class="g-ville" data-v="${k}"><g><circle class="g-onde" r="8"/><circle class="g-point" r="8"/><text ${k === 'brest' ? 'x="-16" text-anchor="end"' : 'x="16"'} y="6">${t}</text></g></g>`).join('');
 cadre.hidden = false;
 const monde = $('.g-monde', carte), faits = $$('.g-fait', carte), points = $$('.g-ville', carte), cles = Object.keys(VILLES);
-let ici = '', l = 600, trace = 0; // trace : longueur du voyage déjà dessinée, de 0 à 2
+let ici = '', l = 600, trace = 0, montre = -1, avant = 0; // trace : longueur du voyage déjà dessinée, de 0 à 2. montre : position affichée
 const H = 620, borne = v => Math.min(1, Math.max(0, v)), doux = v => v * v * (3 - 2 * v);
 function cadrer([z, cx, cy]) {
   monde.style.transform = `translate(${l / 2 - cx * z}px, ${H / 2 - cy * z}px) scale(${z})`;
@@ -147,28 +152,46 @@ function cadrer([z, cx, cy]) {
   points.forEach(p => { const [, x, y] = VILLES[p.dataset.v]; p.style.transform = `translate(${l / 2 + (x - cx) * z}px, ${H / 2 + (y - cy) * z}px)`; });
 }
 // v : position dans le voyage. 0 Bangui, 1 Brest, 2 Paris. Le tracé suit le défilement et reste dessiné.
-function suivre() {
+function viser() {
   const seuil = innerHeight * (innerWidth <= 900 ? .7 : .5), hauts = blocs.map(b => b.getBoundingClientRect().top);
   let v = 0;
   for (let i = 1; i < blocs.length; i++) v += borne(((seuil - hauts[i - 1]) / (hauts[i] - hauts[i - 1]) - .35) / .65);
   const rang = Math.min(blocs.length - 1, Math.floor(v + .02)), k = blocs[rang].dataset.ville;
   if (calme) v = rang;
+  if (k !== ici) {
+    const premier = !ici; ici = k;
+    points.forEach(p => p.classList.toggle('ici', p.dataset.v === k)); blocs.forEach(b => b.classList.toggle('ici', b.dataset.ville === k));
+    // Le point de la ville active pulse une seule fois
+    if (!calme && !premier) $(`.g-ville[data-v="${k}"] .g-onde`, carte).animate([{ transform: 'scale(1)', opacity: .7 }, { transform: 'scale(4)', opacity: 0 }], { duration: 900, easing: 'ease-out' });
+  }
+  return v;
+}
+function dessiner(v) {
   trace = calme ? 2 : Math.max(trace, v);
-  faits.forEach((f, i) => { const d = borne(trace - i); f.style.strokeDashoffset = 1 - d; f.style.opacity = d ? 1 : 0; });
+  const actif = v > 1 ? 1 : 0;
+  faits.forEach((f, i) => { const d = borne(trace - i); f.style.strokeDashoffset = 1 - d; f.style.opacity = d ? 1 : 0; f.classList.toggle('actif', i === actif); });
   const i = Math.min(1, Math.floor(v)), q = doux(v - i), a = VUES[cles[i]], b = VUES[cles[i + 1]];
   cadrer(a.map((n, j) => j ? n + (b[j] - n) * q : n * (b[0] / n) ** q));
-  if (k !== ici) { ici = k; points.forEach(p => p.classList.toggle('ici', p.dataset.v === k)); blocs.forEach(b => b.classList.toggle('ici', b.dataset.ville === k)); }
 }
+// La carte rejoint la position du défilement en douceur, puis s'arrête
+function suivre(t = 0) {
+  image = 0;
+  const v = viser(), ecart = v - montre;
+  if (calme || montre < 0 || Math.abs(ecart) < .002) { montre = v; avant = 0; dessiner(v); return; }
+  montre += ecart * (1 - Math.exp(-Math.min(50, avant ? t - avant : 16) / 130)); avant = t;
+  dessiner(montre);
+  image = requestAnimationFrame(suivre);
+}
+let image = 0;
 new ResizeObserver(() => { // la hauteur de la carte reste fixe, les textes gardent leur taille
   const { width, height } = cadre.getBoundingClientRect(); if (!height) return;
   const u = H / height; l = width * u;
   carte.setAttribute('viewBox', `0 0 ${l} ${H}`);
   carte.style.setProperty('--u', u);
   points.forEach(p => p.firstElementChild.setAttribute('transform', `scale(${u})`));
-  ici = ''; suivre();
+  dessiner(montre < 0 ? montre = viser() : montre);
 }).observe(cadre);
-let image = 0;
-addEventListener('scroll', () => { image ||= requestAnimationFrame(() => { image = 0; suivre(); }); }, { passive: true });
+addEventListener('scroll', () => { image ||= requestAnimationFrame(suivre); }, { passive: true });
 }
 
 /* ---------- 3. Compétences et preuves ----------
