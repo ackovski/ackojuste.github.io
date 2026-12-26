@@ -27,45 +27,6 @@ addEventListener('scroll', () => { image ||= requestAnimationFrame(() => { image
 addEventListener('resize', suivre);
 suivre();
 
-/* ---------- Tri d'alertes ---------- */
-const CAS = [
-  { t: 'Connexion réussie à 3 h 40, après onze refus', faits: ['Compte d\'une comptable, depuis un pays où l\'entreprise n\'a personne', 'Onze demandes de double authentification refusées, la douzième acceptée'], vrai: true,
-    r: 'On a insisté jusqu\'à ce que la personne accepte par lassitude. Je ferme ses sessions, je change le mot de passe et je l\'appelle.' },
-  { t: 'Un outil de prise en main à distance s\'installe sur douze postes', faits: ['Mardi, 10 h, depuis l\'outil de déploiement de l\'entreprise', 'Logiciel signé, demande de changement validée la veille'], vrai: false,
-    r: 'Le déploiement était prévu. Je le vérifie dans la demande, puis j\'ajoute une exception limitée à cet outil.' },
-  { t: 'Une boîte mail transfère ses factures vers l\'extérieur', faits: ['Règle créée ce matin : tout message contenant « facture » part vers une adresse inconnue', 'La personne dit n\'avoir rien configuré'], vrai: true,
-    r: 'C\'est souvent la préparation d\'une fraude au virement. Je supprime la règle, je sécurise le compte et je cherche ce qui est déjà parti.' },
-  { t: 'Une machine interne sonde tous les ports du réseau', faits: ['Chaque dimanche à 22 h, toujours depuis le même serveur', 'Ce serveur est celui du scanner de vulnérabilités'], vrai: false,
-    r: 'C\'est notre propre scan. Je le documente et j\'ajuste la règle, sans la désactiver pour les autres machines.' },
-];
-const zone = $('#cas'), score = $('#score');
-let n = 0, justes = 0;
-function poser(donnerFocus) {
-  score.textContent = `Cas ${n + 1} sur ${CAS.length}`;
-  const c = CAS[n];
-  zone.innerHTML = `<h3 tabindex="-1">${c.t}</h3><ul>${c.faits.map(f => `<li>${f}</li>`).join('')}</ul><div class="choix"><button type="button" data-v="1">Vraie attaque</button><button type="button" data-v="0">Fausse alerte</button></div>`;
-  if (donnerFocus) $('h3', zone).focus({ preventScroll: true });
-}
-zone.addEventListener('click', ev => {
-  const b = ev.target.closest('button');
-  if (!b) return;
-  if (b.dataset.v) {
-    const c = CAS[n], bon = (b.dataset.v === '1') === c.vrai;
-    justes += bon;
-    const dernier = n === CAS.length - 1;
-    $('.choix', zone).outerHTML = `<div class="verdict${bon ? '' : ' rate'}"><strong>${bon ? 'Bien vu' : 'Raté'}, c'est une ${c.vrai ? 'vraie attaque' : 'fausse alerte'}.</strong><p>${c.r}</p><button type="button" class="bouton">${dernier ? 'Voir le résultat' : 'Cas suivant'}</button></div>`;
-    $('.verdict button', zone).focus({ preventScroll: true });
-  } else if (b.dataset.refaire) { n = 0; justes = 0; poser(true); }
-  else if (++n < CAS.length) poser(true);
-  else {
-    score.textContent = '';
-    zone.innerHTML = `<h3 tabindex="-1">${justes} sur ${CAS.length}</h3><p>${justes === CAS.length ? 'Rien ne vous a échappé.' : 'Le doute fait partie du métier : dans ce cas, on vérifie avant de fermer.'} En vrai, les alertes arrivent toute la journée, et chaque décision doit pouvoir s'expliquer.</p><div class="verdict"><button type="button" class="bouton" data-refaire="1">Recommencer</button></div>`;
-    $('h3', zone).focus({ preventScroll: true });
-  }
-});
-$('#tri').hidden = false;
-poser();
-
 /* ---------- Schémas des projets ----------
    boites : [id, texte, x, y, largeur, genre]   (centre de la boîte, sur 400 x 320)
    liens  : [de, vers, genre]                    genre : '' passe, 'non' bloqué, 'obs' observation, 'mal' attaque
@@ -75,10 +36,6 @@ const SCHEMAS = {
     zones: [['Réseau Docker isolé', 14, 130, 372, 176]],
     boites: [['s', 'Suricata', 200, 60, 110, 'cle'], ['k', 'Kali Linux', 82, 226, 104, 'mal'], ['r', 'docker0', 200, 226, 84], ['d', 'DVWA', 320, 226, 88]],
     liens: [['k', 'r', 'mal'], ['r', 'd', 'mal'], ['r', 's', 'obs']] },
-  pfsense: { titre: 'pfSense sépare Internet, le réseau interne et la DMZ. Le passage de la DMZ vers le réseau interne est bloqué',
-    zones: [['Réseau interne', 14, 178, 170, 128], ['DMZ', 216, 178, 170, 128]],
-    boites: [['w', 'Internet', 200, 46, 92], ['p', 'pfSense', 200, 122, 104, 'cle'], ['l', 'Postes', 99, 254, 92], ['z', 'Serveurs', 301, 254, 98]],
-    liens: [['w', 'p', ''], ['p', 'l', ''], ['p', 'z', ''], ['z', 'l', 'non']] },
   iam: { titre: 'Le poste présente un certificat au commutateur, FreeDiameter vérifie auprès de LDAP, puis place la personne dans son VLAN',
     zones: [['VLAN selon le rôle', 214, 176, 172, 130]],
     boites: [['c', 'Certificat', 76, 60, 104], ['s', 'Commutateur', 76, 160, 118], ['f', 'FreeDiameter', 240, 60, 124, 'cle'], ['l', 'LDAP', 354, 124, 64], ['i', 'Interne', 300, 204, 92], ['e', 'Extérieur', 300, 254, 98]],
@@ -100,30 +57,53 @@ function dessiner(cle) {
     const [, , x1, y1] = pos[a], [, , x2, y2] = pos[b], d = `M${x1} ${y1}L${x2} ${y2}`;
     o += `<path class="lien ${g}" d="${d}"/>`;
     if (g === 'non') { const x = (x1 + x2) / 2, y = (y1 + y2) / 2; o += `<path class="stop" d="M${x - 7} ${y - 7}l14 14m0-14l-14 14"/>`; }
-    else if (!calme.matches) o += `<circle class="paquet ${g}" r="5"><animateMotion path="${d}" dur="${1.8 + k * .15}s" begin="${-k * .5}s" repeatCount="indefinite"/></circle>`;
+    else if (!calme.matches) o += `<circle class="paquet ${g}" r="5"><animateMotion path="${d}" dur="1.6s" begin="indefinite"/></circle>`;
   });
   for (const [, t, x, y, l, g = ''] of s.boites) o += `<rect class="boite ${g}" x="${x - l / 2}" y="${y - 18}" width="${l}" height="36" rx="7"/><text class="txt ${g}" x="${x}" y="${y + 5}">${t}</text>`;
   return o + '</svg>';
 }
-$$('.schema').forEach(el => { el.innerHTML = dessiner(el.dataset.schema); });
+const schemas = $$('.schema').filter(el => SCHEMAS[el.dataset.schema]);
+schemas.forEach(el => { el.innerHTML = dessiner(el.dataset.schema); });
+// Le trafic circule une seule fois, quand le schéma arrive à l'écran
+const vue = new IntersectionObserver(l => l.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  vue.unobserve(target);
+  $$('.paquet', target).forEach((c, k) => setTimeout(() => { const m = c.firstElementChild; c.classList.add('va'); m.onend = () => c.remove(); m.beginElement(); }, k * 350));
+}), { threshold: .5 });
+if (!calme.matches) schemas.forEach(el => vue.observe(el));
 
-/* ---------- Onglets des projets ---------- */
-const fiches = $$('.fiche'), barre = $('#onglets');
-barre.setAttribute('role', 'tablist');
-barre.setAttribute('aria-label', 'Projets');
-barre.innerHTML = fiches.map(f => `<button type="button" role="tab" id="o-${f.id}" aria-controls="${f.id}">${f.dataset.onglet}</button>`).join('');
-const onglets = $$('button', barre);
-function ouvrir(k) {
-  onglets.forEach((b, i) => { b.setAttribute('aria-selected', i === k); b.tabIndex = i === k ? 0 : -1; });
-  fiches.forEach((f, i) => { f.hidden = i !== k; });
+/* ---------- pfSense : zones, flux autorisés, flux bloqués (règles du rapport) ---------- */
+{
+const VUES = {
+  zones: ['Zones', ['Internet : tout ce qui est extérieur', 'Réseau interne : les postes de travail', 'DMZ : les serveurs exposés, à part']],
+  oui: ['Flux autorisés', ['Postes vers serveurs : HTTPS seulement', 'Postes vers Internet : web et DNS', 'Serveurs vers Internet : web et heure (NTP)']],
+  non: ['Flux bloqués', ['Serveurs vers postes : tout', 'Internet vers l\'intérieur : tout, par défaut', 'Postes vers serveurs : tout sauf HTTPS']],
+};
+const el = $('.flux'), T = [
+  ['oui', 'M80 236C80 190 120 152 166 148'], ['oui fin', 'M184 112V70'], ['oui', 'M116 236C124 206 152 176 188 148'], ['oui fin', 'M212 148C248 176 274 204 282 231'],
+  ['oui', 'M322 236C322 190 280 152 234 148'], ['oui fin', 'M216 112V70'],
+  ['non', 'M284 236C276 206 244 182 214 166'], ['non', 'M200 64V96'], ['non', 'M116 236C124 206 156 182 186 166'],
+];
+const boite = (t, x, y, l, g = '') => `<rect class="boite ${g}" x="${x - l / 2}" y="${y - 18}" width="${l}" height="36" rx="7"/><text class="txt ${g}" x="${x}" y="${y + 5}">${t}</text>`;
+el.innerHTML = `<svg viewBox="0 0 400 320" aria-hidden="true"><defs><marker id="pointe" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z"/></marker></defs>
+<g data-v="zones"><rect class="zone" x="100" y="14" width="200" height="64" rx="10"/><rect class="zone" x="14" y="196" width="170" height="110" rx="10"/><rect class="zone" x="216" y="196" width="170" height="110" rx="10"/></g><text class="zone-nom" x="28" y="294">Réseau interne</text><text class="zone-nom" x="230" y="294">DMZ</text>
+${T.map(([g, d]) => `<path class="f-${g.split(' ')[0]}" data-v="${g.split(' ')[0]}" pathLength="1" d="${d}"${g.includes('fin') ? ' marker-end="url(#pointe)"' : ''}/>`).join('')}
+${[[208, 160], [200, 98], [190, 164]].map(([x, y]) => `<path class="stop f-non" data-v="non" d="M${x - 6} ${y - 6}l12 12m0-12l-12 12"/>`).join('')}
+${boite('Internet', 200, 46, 92)}${boite('pfSense', 200, 130, 104, 'cle')}${boite('Postes', 99, 254, 92)}${boite('Serveurs', 301, 254, 98)}</svg>
+<div class="flux-choix" role="group" aria-label="Ce que montre le schéma">${Object.entries(VUES).map(([k, [t]]) => `<button type="button" data-k="${k}">${t}</button>`).join('')}</div><ul class="flux-dit" aria-live="polite"></ul>`;
+const montrer = k => {
+  el.dataset.vue = k;
+  $$('button', el).forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k));
+  $('.flux-dit', el).innerHTML = VUES[k][1].map(t => `<li>${t}</li>`).join('');
+};
+el.addEventListener('click', e => { const b = e.target.closest('button'); if (b) montrer(b.dataset.k); });
+montrer('zones');
 }
-fiches.forEach(f => { f.setAttribute('role', 'tabpanel'); f.setAttribute('aria-labelledby', 'o-' + f.id); });
-onglets.forEach((b, k) => b.addEventListener('click', () => ouvrir(k)));
-barre.addEventListener('keydown', ev => {
-  const pas = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
-  if (!pas) return;
-  const k = (onglets.indexOf(document.activeElement) + pas + onglets.length) % onglets.length;
-  ouvrir(k); onglets[k].focus();
-});
-ouvrir(0);
+
+/* ---------- Un lien vers un projet replié l'ouvre ---------- */
+function deplier() {
+  const c = location.hash.length > 1 && document.getElementById(location.hash.slice(1)), d = c && c.closest('details');
+  if (d && !d.open) { d.open = true; c.scrollIntoView(); }
+}
+addEventListener('hashchange', deplier); deplier();
 }
