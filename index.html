@@ -16,12 +16,12 @@
   <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
   <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=18">
-  <link rel="stylesheet" href="theme.css?v=18">
-  <link rel="stylesheet" href="interactif.css?v=18">
-  <script src="script.js?v=18" defer></script>
-  <script src="carte.js?v=18" defer></script>
-  <script src="interactif.js?v=18" defer></script>
+  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="theme.css?v=19">
+  <link rel="stylesheet" href="interactif.css?v=19">
+  <script src="script.js?v=19" defer></script>
+  <script src="carte.js?v=19" defer></script>
+  <script src="interactif.js?v=19" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -84,7 +84,11 @@
       <div><dt>Contexte</dt><dd>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur plus de 600 postes répartis sur 20 sites.</dd></div>
       <div><dt>Mon rôle</dt><dd>Stagiaire cybersécurité, en stage de fin d'études du master. J'ai participé au projet, de l'audit de départ à la reprise de l'administration.</dd></div>
       <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit de départ</strong></li><li><strong>Déploiement du nouvel EDR</strong></li><li><strong>Reprise de l'administration en interne</strong></li></ol></dd></div>
-      <div class="resultat"><dt>Résultat</dt><dd>Plus de 600 postes migrés sur 20 sites, et un EDR désormais administré en interne.</dd></div>
+      <div><dt>Résultat</dt><dd><dl class="faits">
+        <div><dt>Postes migrés</dt><dd>plus de 600</dd></div>
+        <div><dt>Sites</dt><dd>20</dd></div>
+        <div><dt>Administration</dt><dd>reprise en interne</dd></div>
+      </dl></dd></div>
       <div><dt>Ce que j'ai appris</dt><dd>Une migration ne se résume pas à une installation : elle commence par un audit et se termine quand l'administration est reprise en interne.</dd></div>
     </dl>
   </div>
@@ -256,7 +260,12 @@
           <h3>Attaquer mon propre laboratoire pour voir ce qui se détecte</h3>
           <p>Une machine Kali Linux attaque un site volontairement vulnérable (DVWA), dans un réseau Docker isolé. Suricata, un système de détection d'intrusion, observe tout le trafic.</p>
           <p>Scans, force brute, injection SQL et déni de service : j'ai comparé chaque attaque avec ce que Suricata en voyait. Prochaine étape : écrire mes propres règles et rejouer les attaques.</p>
-          <p class="resultat"><strong>Résultat :</strong> six essais menés. Le trafic d'attaque est bien capté, sans aucune alerte avec les règles par défaut. Les 16 mots de passe annoncés par Hydra étaient un faux positif, repéré à l'analyse.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>Essais menés</dt><dd>6</dd></div>
+            <div><dt>Trafic d'attaque</dt><dd>bien capté</dd></div>
+            <div><dt>Alertes, règles par défaut</dt><dd>aucune</dd></div>
+            <div><dt>16 mots de passe Hydra</dt><dd>faux positif</dd></div>
+          </dl>
           <p class="outils">Suricata, Docker, Kali Linux, Nmap, Hydra, Metasploit, SQLmap</p>
           <a class="rapport" href="documents/Cyberlab.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
@@ -268,7 +277,12 @@
           <h3>Un réseau en zones, où rien ne passe par défaut</h3>
           <p>Le pare-feu pfSense sépare Internet, les postes internes et les serveurs exposés (la DMZ). Un serveur compromis ne donne pas accès au reste.</p>
           <p>J'y ai ajouté la détection d'intrusion, des listes d'adresses et de domaines à bloquer et la supervision du trafic.</p>
-          <p class="resultat"><strong>Résultat :</strong> trois zones en service, tout est refusé par défaut. 16 131 adresses et 86 831 domaines dans les listes de blocage. Trois corrections identifiées en relisant les règles.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>Zones en service</dt><dd>3</dd></div>
+            <div><dt>Adresses en liste de blocage</dt><dd>16 131</dd></div>
+            <div><dt>Domaines en liste de blocage</dt><dd>86 831</dd></div>
+            <div><dt>Corrections identifiées</dt><dd>3</dd></div>
+          </dl>
           <p class="outils">pfSense, Suricata, pfBlockerNG, ntopng, VirtualBox</p>
           <a class="rapport" href="documents/Rapport%20PfSense.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 8 pages)</a>
         </div>
@@ -281,7 +295,11 @@
           <p>Projet mené pour un réseau d'entreprise sur plusieurs sites. Chaque personne se connecte avec un certificat, puis est placée dans la zone qui correspond à son rôle.</p>
           <p>L'objectif : qu'un chercheur extérieur n'arrive jamais dans le réseau interne, et que les échanges entre sites soient chiffrés.</p>
           <p>Le rapport publié est volontairement partiel, pour des raisons de confidentialité.</p>
-          <p class="resultat"><strong>Résultat :</strong> le serveur d'authentification est relié à l'annuaire et dialogue avec un second serveur, grâce à deux extensions développées pour le projet.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>Lien avec l'annuaire</dt><dd>en place</dd></div>
+            <div><dt>Second serveur</dt><dd>les deux dialoguent</dd></div>
+            <div><dt>Extensions développées</dt><dd>2</dd></div>
+          </dl>
           <p class="outils">FreeDiameter, LDAP, OpenSSL, 802.1X, VLAN dynamiques, IPsec</p>
           <a class="rapport" href="documents/Rapport%20BE.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
@@ -293,7 +311,12 @@
           <h3>Un parc informatique suivi, et chaque incident tracé</h3>
           <p>Installation complète de GLPI, l'outil qui recense le matériel et les demandes d'assistance : serveur web, base de données, droits et accès chiffré en HTTPS.</p>
           <p>Je l'ai ensuite relié à Zabbix : quand un équipement tombe en panne, le ticket se crée tout seul.</p>
-          <p class="resultat"><strong>Résultat :</strong> GLPI 10.0.19 en service, avec un accès chiffré et un compte de base de données dédié. Cinq réglages de sécurité identifiés avant un usage réel.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>GLPI 10.0.19</dt><dd>en service</dd></div>
+            <div><dt>Accès</dt><dd>chiffré</dd></div>
+            <div><dt>Compte de base de données</dt><dd>dédié</dd></div>
+            <div><dt>Réglages de sécurité identifiés</dt><dd>5</dd></div>
+          </dl>
           <p class="outils">GLPI, Zabbix, Apache, MariaDB, PHP, OpenSSL</p>
           <a class="rapport" href="documents/RapportGLPI.pdf" target="_blank" rel="noopener">Lire le rapport GLPI (PDF, 8 pages)</a>
         </div>
@@ -305,7 +328,11 @@
           <h3>Donner au RSSI le pouvoir de décider</h3>
           <p>Étude de cas menée à quatre à l'EFREI : après une cyberattaque, Smart6T, une entreprise fictive de transport, doit revoir sa sécurité. Son responsable, le RSSI, porte le risque mais n'a pas de siège là où l'on décide.</p>
           <p>Notre feuille de route classe les actifs à protéger et rattache le RSSI à la Présidente. À la soutenance, j'ai présenté nos demandes et l'arbitrage sur la reconnaissance faciale : l'activer seulement sous conditions.</p>
-          <p class="resultat"><strong>Résultat :</strong> une feuille de route avec cinq pôles, sans budget nouveau, présentée en soutenance.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>Feuille de route</dt><dd>5 pôles</dd></div>
+            <div><dt>Budget nouveau</dt><dd>aucun</dd></div>
+            <div><dt>Rendu</dt><dd>présenté en soutenance</dd></div>
+          </dl>
           <p class="outils">Gouvernance, analyse de risque, méthode Delphi, NIS2, organisation du SOC, arbitrage éthique</p>
         </div>
       </article>
