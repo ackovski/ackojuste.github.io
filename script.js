@@ -20,9 +20,10 @@ function suivre() {
     a.classList.toggle('vu', t > 0);
   }
   let actif = null;
+  const fond = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4; // en bas de page, c'est la dernière section
   liens.forEach((a, k) => {
     const r = cibles[k].getBoundingClientRect();
-    if (r.top <= innerHeight * .4 && r.bottom > innerHeight * .4) { a.setAttribute('aria-current', 'true'); if (a.offsetParent) actif = a; }
+    if (fond ? k === liens.length - 1 : r.top <= innerHeight * .4 && r.bottom > innerHeight * .4) { a.setAttribute('aria-current', 'true'); if (a.offsetParent) actif = a; }
     else a.removeAttribute('aria-current');
   });
   // Le soulignement glisse vers la section active
