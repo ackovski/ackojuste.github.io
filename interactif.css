@@ -1,7 +1,7 @@
 /* Mouvements : une seule fois, et seulement si le visiteur accepte les animations */
 @media (prefers-reduced-motion: no-preference) {
-  .identite, .intro .metier, .intro .statut, .intro .phrase, .intro .description, .intro .objectif, .intro .actions { animation: monter .45s cubic-bezier(.2, .7, .3, 1) backwards; }
-  .intro .metier { animation-delay: .05s; } .intro .statut { animation-delay: .1s; } .intro .phrase { animation-delay: .15s; } .intro .description { animation-delay: .2s; } .intro .objectif { animation-delay: .25s; } .intro .actions { animation-delay: .3s; }
+  .identite, .intro .metier, .intro .statut, .intro .phrase, .intro .description, .intro .objectif, .intro .actions, .intro .vers-apports { animation: monter .45s cubic-bezier(.2, .7, .3, 1) backwards; }
+  .intro .metier { animation-delay: .05s; } .intro .statut { animation-delay: .1s; } .intro .phrase { animation-delay: .15s; } .intro .description { animation-delay: .2s; } .intro .objectif { animation-delay: .25s; } .intro .actions, .intro .vers-apports { animation-delay: .3s; }
   @keyframes monter { from { opacity: 0; transform: translateY(10px); } }
   .attend { opacity: 0; transform: translateY(12px); }
 }
@@ -117,6 +117,13 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
   .intro .objectif { margin-top: 12px; padding: 9px 12px; font-size: 15px; line-height: 1.45; } .chiffres { order: 1; gap: 8px; margin-top: 12px; padding: 0; font-size: 14px; } .chiffres strong { font-size: 26px; }
   .intro .phrase { margin-top: 12px; font-size: 16px; } .intro .actions { order: 2; gap: 6px 18px; margin-top: 14px; } .intro .actions .bouton { padding: 0 16px; font-size: 16px; } .intro .actions .lien { font-size: 16px; } .intro .description { order: 3; margin-top: 14px; font-size: 15px; }
 }
+
+.vers-apports a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 16px; } .vers-apports svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.intro .vers-apports { margin-top: 4px; }
+@media (min-width: 901px) and (max-height: 860px) { .intro { padding-block: 16px; } .intro .vers-apports { margin-top: 0; } }
+@media (max-width: 900px) { .intro .vers-apports { order: 2; margin-top: 2px; } }
+@media (min-width: 901px) and (max-height: 740px) { .intro { padding-block: 6px; } .intro .objectif, .intro .actions { margin-top: 10px; } .intro .phrase { margin-top: 12px; } }
+.surtitre { margin-bottom: 6px; color: var(--bleu); font-size: 18px; font-weight: 600; }
 
 /* Étude de cas */
 .etude-cas, .apports { padding-top: 16px; } .apports { padding-top: 72px; }
