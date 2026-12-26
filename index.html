@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Juste Fourier ACKO, analyste cybersécurité et apprenti ingénieur chez Vertical Sea</title>
-  <meta name="description" content="Portfolio de Juste Fourier ACKO, analyste cybersécurité et infrastructures à Paris. Apprenti ingénieur cybersécurité chez Vertical Sea, en Mastère Spécialisé à l'EFREI : parcours, projets, rapports et contact.">
+  <meta name="description" content="Portfolio de Juste Fourier ACKO, analyste cybersécurité et infrastructures. Apprenti ingénieur cybersécurité chez Vertical Sea, en Mastère Spécialisé à l'EFREI : parcours, projets, rapports et contact.">
   <meta name="color-scheme" content="light only">
   <meta name="theme-color" content="#eceef1">
   <meta property="og:type" content="profile">
@@ -13,13 +13,12 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=14">
-  <link rel="stylesheet" href="theme.css?v=14">
-  <link rel="stylesheet" href="interactif.css?v=14">
-  <script src="script.js?v=14" defer></script>
-  <script src="theme.js?v=14" defer></script>
-  <script src="carte.js?v=14" defer></script>
-  <script src="interactif.js?v=14" defer></script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="theme.css?v=15">
+  <link rel="stylesheet" href="interactif.css?v=15">
+  <script src="script.js?v=15" defer></script>
+  <script src="carte.js?v=15" defer></script>
+  <script src="interactif.js?v=15" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -28,6 +27,7 @@
   <div class="large">
     <a class="nom" href="#haut">Juste Fourier ACKO</a>
     <nav aria-label="Navigation principale">
+      <a class="grand" href="#apports">Ce que j'apporte</a>
       <a href="#parcours">Parcours</a>
       <a href="#projets">Projets</a>
       <a href="#demos">Démos</a>
@@ -40,31 +40,100 @@
 
 <main id="contenu">
 
-<!-- Accueil : qui, statut, objectif, preuves, et le réseau animé (interactif.js) -->
+<!-- Accueil : qui, statut, objectif, preuves, et le portrait -->
 <section class="ouverture" id="haut">
   <div class="large">
     <div class="intro"><svg class="ondes" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C300 10 500 190 760 90S1180 20 1400 120"/><path d="M0 90C300 44 500 212 760 119S1180 51 1400 148"/><path d="M0 120C300 78 500 234 760 148S1180 82 1400 176"/><path d="M0 150C300 112 500 256 760 177S1180 113 1400 204"/><path d="M0 180C300 146 500 278 760 206S1180 144 1400 232"/><path d="M0 210C300 180 500 300 760 235S1180 175 1400 260"/><path d="M0 240C300 214 500 322 760 264S1180 206 1400 288"/><path d="M0 270C300 248 500 344 760 293S1180 237 1400 316"/><path d="M0 300C300 282 500 366 760 322S1180 268 1400 344"/><path d="M0 330C300 316 500 388 760 351S1180 299 1400 372"/><path d="M0 360C300 350 500 410 760 380S1180 330 1400 400"/><path d="M0 390C300 384 500 432 760 409S1180 361 1400 428"/><path d="M0 420C300 418 500 454 760 438S1180 392 1400 456"/><path d="M0 450C300 452 500 476 760 467S1180 423 1400 484"/><path d="M0 480C300 486 500 498 760 496S1180 454 1400 512"/></svg>
-      <div class="identite"><img src="photo.jpg" alt="Portrait de Juste Fourier ACKO" width="360" height="360"><h1>Juste Fourier ACKO</h1></div>
+      <div class="identite"><img src="photo.jpg" alt="Portrait de Juste Fourier ACKO" width="360" height="360" loading="lazy"><h1>Juste Fourier ACKO</h1></div>
       <p class="metier">Analyste cybersécurité et infrastructures</p>
-      <p class="lieu">Localisation : Paris, <span class="insec">Île-de-France</span></p>
       <ul class="statut">
-        <li><a href="#paris">Apprenti ingénieur cybersécurité · <span class="insec">Vertical Sea</span></a></li>
-        <li><a href="#efrei">Mastère Spécialisé EFREI · <span class="insec">2026-2027</span></a></li>
+        <li>Apprenti ingénieur cybersécurité · <span class="insec">Vertical Sea</span></li>
+        <li>Mastère Spécialisé EFREI · <span class="insec">2026-2027</span></li>
       </ul>
       <p class="phrase">Je sécurise les postes, les identités et les infrastructures, de l'alerte à la correction.</p>
       <div class="description">
         <p>Je travaille à la sécurité du système d'information d'une société de conseil et d'ingénierie, en alternance avec un Mastère Spécialisé Expert en cybersécurité à l'EFREI.</p>
         <p>J'analyse les alertes, j'enquête sur les incidents et je suis les vulnérabilités jusqu'à leur correction. J'élargis en ce moment mon expertise : cybersécurité offensive et défensive, cloud, IA, gouvernance et gestion de crise.</p>
       </div>
-      <p class="objectif"><strong>Objectif :</strong> un poste d'ingénieur cybersécurité à partir d'octobre 2027.</p>
+      <p class="objectif"><strong>Objectif :</strong> un poste d'ingénieur cybersécurité à l'issue du Mastère Spécialisé, à partir d'octobre 2027.</p>
       <p class="actions"><a class="bouton clair" href="#parcours">Voir mon parcours</a><a class="lien" href="#contact">Me contacter</a></p>
+    </div>
+    <div class="vitrine">
+      <img class="portrait" src="portrait.jpg" alt="Portrait de Juste Fourier ACKO, en veste bleue et chemise blanche" width="653" height="869" loading="lazy">
       <ul class="chiffres" aria-label="Preuves">
         <li><strong>600+</strong> postes migrés</li>
         <li><strong>20</strong> sites concernés</li>
         <li><strong>4</strong> rapports techniques</li>
       </ul>
     </div>
-    <figure class="tuile reseau" id="reseau" data-temps="0"><canvas id="toile" aria-hidden="true"></canvas><svg viewBox="0 0 520 420" aria-hidden="true"><line class="fil" x1="90" y1="70" x2="262" y2="190"/><line class="flux" pathLength="1" x1="90" y1="70" x2="262" y2="190"/><line class="fil" x1="90" y1="70" x2="430" y2="48"/><line class="flux" pathLength="1" x1="90" y1="70" x2="430" y2="48"/><line class="fil" x1="430" y1="48" x2="262" y2="190"/><line class="flux" pathLength="1" x1="430" y1="48" x2="262" y2="190"/><line class="fil" x1="262" y1="190" x2="462" y2="236"/><line class="flux" pathLength="1" x1="262" y1="190" x2="462" y2="236"/><line class="fil coupe" x1="64" y1="290" x2="262" y2="190"/><line class="flux coupe" pathLength="1" x1="64" y1="290" x2="262" y2="190"/><line class="fil" x1="262" y1="190" x2="230" y2="372"/><line class="flux" pathLength="1" x1="262" y1="190" x2="230" y2="372"/><line class="fil" x1="462" y1="236" x2="420" y2="372"/><line class="flux" pathLength="1" x1="462" y1="236" x2="420" y2="372"/><line class="fil" x1="230" y1="372" x2="420" y2="372"/><line class="flux" pathLength="1" x1="230" y1="372" x2="420" y2="372"/><g class="noeud"><circle class="halo" cx="90" cy="70" r="17"/><circle class="point" cx="90" cy="70" r="8"/><text x="90" y="107">Postes</text></g><g class="noeud"><circle class="halo" cx="430" cy="48" r="17"/><circle class="point" cx="430" cy="48" r="8"/><text x="430" y="85">Identités</text></g><g class="noeud"><circle class="halo" cx="262" cy="190" r="17"/><circle class="point" cx="262" cy="190" r="8"/><text x="262" y="227">Serveurs</text></g><g class="noeud"><circle class="halo" cx="462" cy="236" r="17"/><circle class="point" cx="462" cy="236" r="8"/><text x="462" y="273">Messagerie</text></g><g class="noeud suspect"><circle class="halo" cx="64" cy="290" r="17"/><circle class="point" cx="64" cy="290" r="8"/><text x="64" y="327">Wi-Fi invité</text></g><g class="noeud"><circle class="halo" cx="230" cy="372" r="17"/><circle class="point" cx="230" cy="372" r="8"/><text x="230" y="409">Sauvegarde</text></g><g class="noeud"><circle class="halo" cx="420" cy="372" r="17"/><circle class="point" cx="420" cy="372" r="8"/><text x="420" y="409">Pare-feu</text></g></svg><figcaption><p id="legende">Un point du réseau se comporte mal : je le repère, je l'isole, je le remets en service.</p><p class="indice" id="indice" hidden><span id="indice-texte" aria-live="polite"></span> <button type="button" id="montrer"></button></p></figcaption></figure>
+  </div>
+</section>
+
+<!-- Étude de cas : la migration de l'EDR -->
+<section class="etude-cas" id="etude-edr" aria-labelledby="t-etude">
+  <div class="large">
+    <div class="etude-tete" id="migration">
+      <p class="date">Étude de cas, Vertical Sea, 2026</p>
+      <h2 id="t-etude">Migrer l'EDR de toute une entreprise</h2>
+    </div>
+    <dl>
+      <div><dt>Contexte</dt><dd>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur plus de 600 postes répartis sur 20 sites.</dd></div>
+      <div><dt>Mon rôle</dt><dd>Stagiaire cybersécurité, en stage de fin d'études du master. J'ai participé au projet, de l'audit de départ à la reprise de l'administration.</dd></div>
+      <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit de départ</strong></li><li><strong>Déploiement du nouvel EDR</strong></li><li><strong>Reprise de l'administration en interne</strong></li></ol></dd></div>
+      <div class="resultat"><dt>Résultat</dt><dd>Plus de 600 postes migrés sur 20 sites, et un EDR désormais administré en interne.</dd></div>
+      <div><dt>Ce que j'ai appris</dt><dd>Une migration ne se résume pas à une installation : elle commence par un audit et se termine quand l'administration est reprise en interne.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- Ce que j'apporte : quatre piliers, chacun relié à ses preuves -->
+<section class="apports" id="apports" aria-labelledby="t-apports">
+  <div class="large">
+    <h2 id="t-apports">Ce que j'apporte</h2>
+    <p class="chapeau">Mon parcours relie le terrain, les réseaux, la donnée et la cybersécurité. J'apporte une vision à la fois technique et opérationnelle : détecter, protéger, réduire les risques, puis mesurer et expliquer les résultats.</p>
+    <div class="piliers">
+      <article>
+        <h3>Détecter, enquêter et répondre</h3>
+        <ul>
+          <li>Analyser et qualifier les alertes EDR et SIEM</li>
+          <li>Investiguer sur Windows et Linux</li>
+          <li>Isoler, remédier et vérifier qu'un incident ne s'est pas propagé</li>
+          <li>Améliorer les règles de détection et les procédures</li>
+        </ul>
+        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-apprenti">Vertical Sea</a> <a href="#e-soc">Stage SOC, Alcatel-Lucent Enterprise</a> <a href="#p-ids">Laboratoire Suricata</a></p>
+      </article>
+      <article>
+        <h3>Protéger les identités, les postes et les infrastructures</h3>
+        <ul>
+          <li>Sécuriser Microsoft 365, Entra ID, Intune et Active Directory</li>
+          <li>Mettre en place MFA, rôles et accès conditionnel</li>
+          <li>Durcir les systèmes et administrer la protection des postes</li>
+          <li>Segmenter les réseaux et configurer pare-feu, VLAN, 802.1X et IPsec</li>
+        </ul>
+        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#etude-edr">Migration de l'EDR</a> <a href="#e-stage">Stage Vertical Sea</a> <a href="#p-pfsense">Réseau pfSense</a> <a href="#p-iam">Authentification réseau</a></p>
+      </article>
+      <article>
+        <h3>Réduire les vulnérabilités et les risques</h3>
+        <ul>
+          <li>Réaliser des audits techniques et des scans de vulnérabilités</li>
+          <li>Prioriser les corrections selon le risque et suivre leur réalisation</li>
+          <li>Contribuer aux politiques de sécurité, à l'analyse de risques et aux plans de continuité et de reprise</li>
+          <li>Tester les défenses pour identifier leurs angles morts</li>
+        </ul>
+        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-apprenti">Vertical Sea</a> <a href="#p-ids">Suricata</a> <a href="#p-pfsense">pfSense</a> <a href="#p-glpi">GLPI et Zabbix</a> <a href="#p-rssi">Étude de gouvernance</a></p>
+      </article>
+      <article>
+        <h3>Mesurer, automatiser et expliquer</h3>
+        <ul>
+          <li>Construire des tableaux de bord et des indicateurs utiles à la décision</li>
+          <li>Automatiser avec Python, Bash, Ansible, Docker et SQL</li>
+          <li>Documenter les incidents, les configurations et les procédures</li>
+          <li>Sensibiliser les utilisateurs et expliquer les sujets techniques à des publics non techniques</li>
+        </ul>
+        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-msf">Médecins Sans Frontières</a> <a href="#e-ane">Autorité nationale des élections</a> <a href="#p-glpi">GLPI et Zabbix</a> <a href="#p-ansible">Ansible et FortiGate</a></p>
+      </article>
+    </div>
+    <p class="trajectoire"><strong>En cours d'apprentissage</strong> Je renforce actuellement, avec le Mastère Spécialisé de l'EFREI, la sécurité du cloud et des infrastructures, la réponse à incident, le pentest, la sécurité des modèles d'IA, la gestion de crise et la conformité ISO 27001, NIS2, RGPD et DORA.</p>
   </div>
 </section>
 
@@ -83,16 +152,18 @@
         <article class="etude">
           <p class="date">2016 à 2019</p>
           <h4>Licence professionnelle Réseaux informatiques et télécommunications, Université de Bangui</h4>
+          <p class="acquis"><strong>Compétence acquise :</strong> les bases des réseaux et des télécommunications</p>
         </article>
-        <article>
+        <article id="e-ane">
           <p class="date">Juin 2020 à mars 2021</p>
           <h4>Administrateur systèmes, réseaux et sécurité, Autorité nationale des élections</h4>
           <ul>
             <li>Administration des serveurs et des équipements réseau</li>
             <li>Traitement des incidents, contrôles d'accès et suivi des règles de sécurité</li>
           </ul>
+          <p class="acquis"><strong>Compétence acquise :</strong> administrer et contrôler les accès de serveurs et d'équipements en service</p>
         </article>
-        <article>
+        <article id="e-msf">
           <p class="date">Avril 2021 à septembre 2022</p>
           <h4>Data analyst, Médecins Sans Frontières Belgique</h4>
           <ul>
@@ -100,6 +171,7 @@
             <li>Tableaux de bord sous Power BI, Tableau et Excel</li>
             <li>Présentation des résultats à des publics non techniques</li>
           </ul>
+          <p class="acquis"><strong>Compétence acquise :</strong> fiabiliser des données et les expliquer à des publics non techniques</p>
         </article>
       </div>
     </div>
@@ -111,8 +183,9 @@
           <p class="date">Septembre 2024 à septembre 2026</p>
           <h4>Master Télécommunications, réseaux et cybersécurité, Université de Bretagne Occidentale</h4>
           <p>Cyberdéfense, cryptographie, analyse de risque, administration des systèmes et des réseaux. Les projets ci-dessous en sont issus pour la plupart.</p>
+          <p class="acquis"><strong>Compétence acquise :</strong> relier réseaux, systèmes et analyse de risque</p>
         </article>
-        <article>
+        <article id="e-soc">
           <p class="date">Juin à août 2025</p>
           <h4>Stagiaire analyste SOC, Alcatel-Lucent Enterprise</h4>
           <ul>
@@ -120,6 +193,7 @@
             <li>Qualification des alertes et investigation sur Windows et Linux</li>
             <li>Documentation des incidents et mise à jour des tableaux de bord</li>
           </ul>
+          <p class="acquis"><strong>Compétence acquise :</strong> qualifier une alerte et mener une investigation</p>
         </article>
       </div>
     </div>
@@ -127,18 +201,19 @@
     <div class="ville" id="paris" data-ville="paris">
       <h3>Paris</h3>
       <div>
-        <article>
+        <article id="e-stage">
           <p class="date">Mars à septembre 2026</p>
           <h4>Stagiaire cybersécurité, Vertical Sea</h4>
           <p class="lien-etape">Stage de fin d'études du master, enchaîné en apprentissage en septembre 2026.</p>
           <ul>
-            <li>Migration de l'EDR sur plus de 600 postes et 20 sites</li>
+            <li>Migration de l'EDR de l'entreprise (<a href="#etude-edr">lire l'étude de cas</a>)</li>
             <li>Analyse des alertes, investigation et remédiation des incidents</li>
             <li>Sécurisation de Microsoft 365 : identités, rôles, double authentification et accès conditionnel</li>
             <li>Durcissement des systèmes et rédaction de procédures</li>
           </ul>
+          <p class="acquis"><strong>Compétence acquise :</strong> traiter un incident jusqu'à la remédiation et sécuriser Microsoft 365</p>
         </article>
-        <article class="actuel">
+        <article id="e-apprenti" class="actuel">
           <p class="date">Septembre 2026 à aujourd'hui</p>
           <h4>Apprenti ingénieur cybersécurité, Vertical Sea</h4>
           <ul>
@@ -148,11 +223,13 @@
             <li>Contribution à la politique de sécurité, à l'analyse de risques et aux plans de continuité</li>
             <li>Veille sur les menaces et sensibilisation des utilisateurs</li>
           </ul>
+          <p class="acquis"><strong>Compétence renforcée :</strong> suivre un incident ou une vulnérabilité jusqu'à sa correction</p>
         </article>
         <article class="actuel etude" id="efrei">
           <p class="date">Octobre 2026 à octobre 2027</p>
           <h4>Mastère Spécialisé® Expert en cybersécurité, EFREI</h4>
           <p>Gouvernance et conformité (ISO 27001, NIS2, RGPD, DORA), sécurité du cloud, pentest, réponse à incident, sécurité des modèles d'IA et gestion de crise.</p>
+          <p class="acquis"><strong>Compétence en cours d'acquisition :</strong> relier la technique, la gouvernance et la gestion de crise</p>
         </article>
       </div>
     </div>
@@ -166,20 +243,9 @@
   <div class="large">
     <h2 id="t-projets">Six projets, du <span class="insec">pare-feu</span> au comité de direction</h2>
     <p class="chapeau">Une migration en entreprise, quatre montages techniques avec leur rapport à lire, et une étude de gouvernance. Chaque schéma montre ce qui circule et ce qui est bloqué.</p>
-    <div class="onglets" id="onglets"></div>
-    <article class="mission" id="p-edr">
-      <div>
-        <p class="date">En entreprise, Vertical Sea, 2026</p>
-        <h3>Migrer l'EDR de toute une entreprise</h3>
-        <p>L'EDR surveille chaque ordinateur et bloque les attaques. J'ai participé à son remplacement, de l'audit de départ à la reprise de l'administration en interne.</p>
-      </div>
-      <div>
-        <p class="resultat"><strong>Résultat :</strong> plus de 600 postes migrés sur 20 sites, et une administration reprise en interne.</p>
-        <a class="rapport" href="#migration">Voir la migration en démo</a>
-      </div>
-    </article>
+    <p class="mission" id="p-edr"><span><span class="date">En entreprise, Vertical Sea, 2026</span> <strong>Migrer l'EDR de toute une entreprise</strong></span> <a href="#etude-edr">Lire l'étude de cas</a></p>
     <div class="fiches">
-      <article class="fiche" id="p-ids" data-onglet="Détecter une attaque">
+      <article class="fiche" id="p-ids">
         <div class="schema" data-schema="ids"></div>
         <div>
           <p class="date">Novembre 2025 à janvier 2026</p>
@@ -191,8 +257,8 @@
           <a class="rapport" href="documents/Cyberlab.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
       </article>
-      <article class="fiche" id="p-pfsense" data-onglet="Cloisonner un réseau">
-        <div class="schema" data-schema="pfsense"></div>
+      <article class="fiche" id="p-pfsense">
+        <div class="schema flux" id="defi" data-schema="pfsense"></div>
         <div>
           <p class="date">Décembre 2025</p>
           <h3>Un réseau en zones, où rien ne passe par défaut</h3>
@@ -203,7 +269,7 @@
           <a class="rapport" href="documents/Rapport%20PfSense.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 8 pages)</a>
         </div>
       </article>
-      <article class="fiche" id="p-iam" data-onglet="Contrôler les accès">
+      <article class="fiche" id="p-iam">
         <div class="schema" data-schema="iam"></div>
         <div>
           <p class="date">Septembre 2024 à février 2025</p>
@@ -216,7 +282,7 @@
           <a class="rapport" href="documents/Rapport%20BE.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
       </article>
-      <article class="fiche" id="p-glpi" data-onglet="Suivre les incidents">
+      <article class="fiche" id="p-glpi">
         <div class="schema" data-schema="glpi"></div>
         <div>
           <p class="date">Décembre 2025 à février 2026</p>
@@ -228,7 +294,7 @@
           <a class="rapport" href="documents/RapportGLPI.pdf" target="_blank" rel="noopener">Lire le rapport GLPI (PDF, 8 pages)</a>
         </div>
       </article>
-      <article class="fiche" id="p-rssi" data-onglet="Gouverner la sécurité">
+      <article class="fiche" id="p-rssi">
         <div class="schema" data-schema="rssi"></div>
         <div>
           <p class="date">Décembre 2026</p>
@@ -241,72 +307,37 @@
       </article>
     </div>
 
-    <h3 class="aussi">J'ai aussi travaillé sur</h3>
+    <details class="aussi">
+    <summary>J'ai aussi travaillé sur <span>Wazuh, Ansible et FortiGate, réseau programmable</span></summary>
     <dl class="autres">
-      <div><dt>SIEM Wazuh</dt><dd class="date">Octobre à décembre 2024</dd><dd>Collecte des journaux de machines Windows et Linux, règles sur mesure et attaques simulées pour trouver les angles morts.</dd></div>
-      <div><dt>Ansible et FortiGate</dt><dd class="date">Février 2025</dd><dd>Configuration d'un pare-feu par du code, et scripts Python qui repèrent les écarts avec la règle prévue.</dd></div>
+      <div id="p-wazuh"><dt>SIEM Wazuh</dt><dd class="date">Octobre à décembre 2024</dd><dd>Collecte des journaux de machines Windows et Linux, règles sur mesure et attaques simulées pour trouver les angles morts.</dd></div>
+      <div id="p-ansible"><dt>Ansible et FortiGate</dt><dd class="date">Février 2025</dd><dd>Configuration d'un pare-feu par du code, et scripts Python qui repèrent les écarts avec la règle prévue.</dd></div>
       <div><dt>Réseau programmable</dt><dd class="date">Mars à mai 2025</dd><dd>Contrôle d'accès piloté par un contrôleur central, avec Open vSwitch, Ryu et OpenFlow.</dd></div>
     </dl>
+    </details>
   </div>
 </section>
 
-<!-- Démos interactives : réseau à protéger, migration, alerte, tri (interactif.js et script.js) -->
-<section class="demos" id="demos" aria-labelledby="t-demos">
+<!-- Une alerte, étape par étape. Le premier pas est un tri, au visiteur de décider (interactif.js) -->
+<section class="demos" id="demos" aria-labelledby="t-alerte">
   <div class="large">
-    <h2 id="t-demos">Le métier, en démo</h2>
-    <p class="chapeau">Quatre démonstrations pour voir le travail de l'intérieur : arrêter une attaque, migrer un parc, traiter une alerte et trier le vrai du faux.</p>
-    <div class="defi" id="defi" hidden>
-      <div class="defi-cote">
-        <h2>Protégez ce réseau</h2>
-        <p>Lancez une attaque, puis activez des protections pour l'arrêter.</p>
-        <fieldset id="attaques"><legend>L'attaque</legend></fieldset>
-        <fieldset id="protections"><legend>Les protections</legend></fieldset>
-        <p class="note">Réseau et attaques fictifs, volontairement simplifiés.</p>
+    <h2 id="t-alerte">Ce que je fais quand une alerte tombe</h2>
+    <p class="chapeau">Une alerte fictive, du premier tri à la règle corrigée. La première décision est pour vous. L'autre démonstration de cette page est <a href="#parcours">la carte de mon parcours</a>.</p>
+    <div class="alerte" id="alerte">
+      <div class="recit" id="tri">
+        <ol id="etapes">
+          <li><h3>Je trie l'alerte</h3><dl><div><dt>Signal</dt><dd>Un document Word lance une commande PowerShell masquée, sur un poste de la comptabilité.</dd></div><div class="rep"><dt>Ma décision</dt><dd>Je la traite comme une vraie attaque : un document n'a pas à lancer ce type de commande.</dd></div><div><dt>Outil</dt><dd>EDR et SIEM</dd></div><div class="rep"><dt>Résultat</dt><dd>Un incident est ouvert, en priorité élevée.</dd></div></dl></li>
+          <li><h3>Je cherche ce qui s'est passé</h3><dl><div><dt>Signal</dt><dd>La commande contacte une adresse inconnue, à l'extérieur.</dd></div><div class="rep"><dt>Ma décision</dt><dd>Je remonte la chaîne : quel programme a lancé quoi, depuis quel courriel.</dd></div><div><dt>Outil</dt><dd>EDR et référentiel MITRE ATT&amp;CK</dd></div><div class="rep"><dt>Résultat</dt><dd>L'origine est trouvée : une pièce jointe piégée.</dd></div></dl></li>
+          <li><h3>J'isole le poste</h3><dl><div><dt>Signal</dt><dd>Le poste communique encore avec cette adresse.</dd></div><div class="rep"><dt>Ma décision</dt><dd>Je le coupe du réseau avant de nettoyer.</dd></div><div><dt>Outil</dt><dd>EDR, isolement à distance</dd></div><div class="rep"><dt>Résultat</dt><dd>L'attaque s'arrête là, et les autres continuent de travailler.</dd></div></dl></li>
+          <li><h3>Je nettoie et je vérifie</h3><dl><div><dt>Signal</dt><dd>Le fichier est toujours présent, et le compte a pu être utilisé.</dd></div><div class="rep"><dt>Ma décision</dt><dd>Je supprime le fichier, je ferme les sessions, je change le mot de passe, puis je vérifie les autres postes.</dd></div><div><dt>Outil</dt><dd>EDR et Entra ID</dd></div><div class="rep"><dt>Résultat</dt><dd>Le poste est sain, et rien ne s'est propagé.</dd></div></dl></li>
+          <li><h3>J'améliore la détection</h3><dl><div><dt>Signal</dt><dd>La règle signalait ce comportement sans le bloquer.</dd></div><div class="rep"><dt>Ma décision</dt><dd>Je la fais bloquer, je l'essaie sur les 30 derniers jours et je mets la procédure à jour.</dd></div><div><dt>Outil</dt><dd>Règles de détection de l'EDR</dd></div><div class="rep"><dt>Résultat</dt><dd>La prochaine attaque de ce type sera bloquée.</dd></div></dl></li>
+        </ol>
+        <div class="commandes" id="commandes" role="group" aria-label="Commandes de la démonstration" hidden><button type="button" id="avant">Précédent</button><button type="button" id="pause">Pause</button><button type="button" id="apres">Suivant</button></div>
+        <p class="note">Exemple fictif.</p>
       </div>
-      <div class="defi-scene">
-        <svg id="simu" role="img" aria-label="Réseau d'entreprise fictif : Internet, un poste, un compte Microsoft 365, un serveur web, l'annuaire, les fichiers et les sauvegardes"></svg>
-        <div class="bilan" aria-live="polite"><strong id="bilan"></strong><p id="bilan-detail"></p></div>
-      </div>
+      <div class="soc" id="soc" aria-hidden="true"></div>
     </div>
-    <figure class="parc">
-      <div class="ecran" id="migration" aria-hidden="true"></div>
-      <figcaption>
-        <p><strong>Plus de 600 postes, 20 sites, un nouvel EDR.</strong> C'est le projet qui m'a le plus appris : de l'audit de départ à la reprise de l'administration en interne.</p>
-        <p class="note">L'EDR est le logiciel qui surveille chaque ordinateur et bloque les attaques. La répartition des postes par site est illustrative. <button type="button" id="rejouer" hidden>Rejouer la migration</button></p>
-      </figcaption>
-    </figure>
   </div>
-
-<!-- Une alerte parmi des centaines d'événements -->
-<section class="alerte" id="alerte" aria-labelledby="t-alerte">
-  <div class="large">
-    <div class="recit">
-      <h2 id="t-alerte">Ce que je fais quand une alerte tombe</h2>
-      <ol id="etapes">
-        <li><h3>L'alerte arrive</h3><p>Un poste de la comptabilité se comporte de façon inhabituelle. L'EDR le signale.</p></li>
-        <li><h3>Je cherche ce qui s'est passé</h3><p>Je remonte la chaîne : quel programme a lancé quoi, et vers où il communique.</p></li>
-        <li><h3>J'isole le poste</h3><p>Il est coupé du réseau. L'attaque s'arrête là, et les autres continuent de travailler.</p></li>
-        <li><h3>Je nettoie</h3><p>Fichier supprimé, sessions fermées, mot de passe changé, puis vérification des autres postes.</p></li>
-        <li><h3>J'améliore la détection</h3><p>La règle est affinée et la procédure mise à jour, pour aller plus vite la prochaine fois.</p></li>
-      </ol>
-      <button type="button" id="rejouer-alerte" hidden>Rejouer l'alerte</button>
-      <p class="note">Exemple fictif.</p>
-    </div>
-    <div class="soc" id="soc" aria-hidden="true"></div>
-  </div>
-</section>
-
-<!-- Tri d'alertes, au visiteur de jouer -->
-<section class="tri" id="tri" aria-labelledby="t-tri" hidden>
-  <div class="large">
-    <div>
-      <h2 id="t-tri">À vous de trier</h2>
-      <p>Une grande partie du métier consiste à séparer les vraies attaques des fausses alertes. Quatre cas fictifs, une décision à chaque fois.</p>
-      <p class="score" id="score"></p>
-    </div>
-    <div class="cas" id="cas" aria-live="polite"></div>
-  </div>
-</section>
 </section>
 
 <!-- Compétences -->
@@ -332,7 +363,7 @@
     <p class="langues" id="langues" hidden><strong>Langues :</strong> français, anglais (CLES B2), espagnol</p>
     <div class="suite">
       <h3>En cours de développement</h3>
-      <p>Avec le Mastère Spécialisé Expert en cybersécurité de l'EFREI, jusqu'en octobre 2027, j'élargis mon expertise : cybersécurité offensive et défensive, sécurité du cloud et de l'IA, gouvernance et gestion de crise.</p>
+      <p>Les domaines que je travaille avec le Mastère Spécialisé de l'EFREI, jusqu'en octobre 2027.</p>
       <ul><li>Sécurité du cloud et DevSecOps</li><li>Pentest et red teaming</li><li>Forensic et réponse à incident</li><li>Sécurité des modèles d'IA</li><li>Renseignement sur les menaces (CTI)</li><li>Gouvernance et conformité : NIS2, RGPD, DORA</li><li>Gestion de crise et continuité</li></ul>
     </div>
   </div>
@@ -347,7 +378,7 @@
       <li><span>E-mail</span><a href="mailto:ackojuste@outlook.com">ackojuste@outlook.com</a></li>
       <li><span>Téléphone</span><a href="tel:+33745300413">07 45 30 04 13</a></li>
       <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/juste-fourier-acko/" target="_blank" rel="noopener">juste-fourier-acko</a></li>
-      <li><span>Lieu</span>Paris, Île-de-France</li>
+      <li><span>Lieu actuel</span>Paris, Île-de-France</li>
     </ul>
   </div>
 </section>
