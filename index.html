@@ -47,8 +47,8 @@
       <div class="identite"><img src="photo.jpg" alt="Portrait de Juste Fourier ACKO" width="360" height="360" loading="lazy"><h1>Juste Fourier ACKO</h1></div>
       <p class="metier">Analyste cybersécurité et infrastructures</p>
       <ul class="statut">
-        <li><strong>Apprenti ingénieur cybersécurité</strong> chez <span class="insec">Vertical Sea</span></li>
-        <li><strong>Mastère Spécialisé</strong> à l'EFREI, <span class="insec">2026-2027</span></li>
+        <li>Apprenti ingénieur cybersécurité · <span class="insec">Vertical Sea</span></li>
+        <li>Mastère Spécialisé EFREI · <span class="insec">2026-2027</span></li>
       </ul>
       <p class="phrase">Je sécurise les postes, les identités et les infrastructures, de l'alerte à la correction.</p>
       <div class="description">
@@ -80,7 +80,7 @@
       <div><dt>Contexte</dt><dd>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur plus de 600 postes répartis sur 20 sites.</dd></div>
       <div><dt>Mon rôle</dt><dd>Stagiaire cybersécurité, en stage de fin d'études du master. J'ai participé au projet, de l'audit de départ à la reprise de l'administration.</dd></div>
       <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit de départ</strong></li><li><strong>Déploiement du nouvel EDR</strong></li><li><strong>Reprise de l'administration en interne</strong></li></ol></dd></div>
-      <div class="cle"><dt>Résultat</dt><dd>Plus de 600 postes migrés sur 20 sites, et un EDR désormais administré en interne.</dd></div>
+      <div class="resultat"><dt>Résultat</dt><dd>Plus de 600 postes migrés sur 20 sites, et un EDR désormais administré en interne.</dd></div>
       <div><dt>Ce que j'ai appris</dt><dd>Une migration ne se résume pas à une installation : elle commence par un audit et se termine quand l'administration est reprise en interne.</dd></div>
     </dl>
   </div>
@@ -252,7 +252,7 @@
           <h3>Attaquer mon propre laboratoire pour voir ce qui se détecte</h3>
           <p>Une machine Kali Linux attaque un site volontairement vulnérable (DVWA), dans un réseau Docker isolé. Suricata, un système de détection d'intrusion, observe tout le trafic.</p>
           <p>Scans, force brute, injection SQL et déni de service : j'ai comparé chaque attaque avec ce que Suricata en voyait. Prochaine étape : écrire mes propres règles et rejouer les attaques.</p>
-          <p class="resultat"><strong>Résultat</strong> Six essais menés. Le trafic d'attaque est bien capté, sans aucune alerte avec les règles par défaut. Les 16 mots de passe annoncés par Hydra étaient un faux positif, repéré à l'analyse.</p>
+          <p class="resultat"><strong>Résultat :</strong> six essais menés. Le trafic d'attaque est bien capté, sans aucune alerte avec les règles par défaut. Les 16 mots de passe annoncés par Hydra étaient un faux positif, repéré à l'analyse.</p>
           <p class="outils">Suricata, Docker, Kali Linux, Nmap, Hydra, Metasploit, SQLmap</p>
           <a class="rapport" href="documents/Cyberlab.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
@@ -264,7 +264,7 @@
           <h3>Un réseau en zones, où rien ne passe par défaut</h3>
           <p>Le pare-feu pfSense sépare Internet, les postes internes et les serveurs exposés (la DMZ). Un serveur compromis ne donne pas accès au reste.</p>
           <p>J'y ai ajouté la détection d'intrusion, des listes d'adresses et de domaines à bloquer et la supervision du trafic.</p>
-          <p class="resultat"><strong>Résultat</strong> Trois zones en service, tout est refusé par défaut. 16 131 adresses et 86 831 domaines dans les listes de blocage. Trois corrections identifiées en relisant les règles.</p>
+          <p class="resultat"><strong>Résultat :</strong> trois zones en service, tout est refusé par défaut. 16 131 adresses et 86 831 domaines dans les listes de blocage. Trois corrections identifiées en relisant les règles.</p>
           <p class="outils">pfSense, Suricata, pfBlockerNG, ntopng, VirtualBox</p>
           <a class="rapport" href="documents/Rapport%20PfSense.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 8 pages)</a>
         </div>
@@ -277,7 +277,7 @@
           <p>Projet mené pour un réseau d'entreprise sur plusieurs sites. Chaque personne se connecte avec un certificat, puis est placée dans la zone qui correspond à son rôle.</p>
           <p>L'objectif : qu'un chercheur extérieur n'arrive jamais dans le réseau interne, et que les échanges entre sites soient chiffrés.</p>
           <p>Le rapport publié est volontairement partiel, pour des raisons de confidentialité.</p>
-          <p class="resultat"><strong>Résultat</strong> Le serveur d'authentification est relié à l'annuaire et dialogue avec un second serveur, grâce à deux extensions développées pour le projet.</p>
+          <p class="resultat"><strong>Résultat :</strong> le serveur d'authentification est relié à l'annuaire et dialogue avec un second serveur, grâce à deux extensions développées pour le projet.</p>
           <p class="outils">FreeDiameter, LDAP, OpenSSL, 802.1X, VLAN dynamiques, IPsec</p>
           <a class="rapport" href="documents/Rapport%20BE.pdf" target="_blank" rel="noopener">Lire le rapport (PDF, 10 pages)</a>
         </div>
@@ -289,7 +289,7 @@
           <h3>Un parc informatique suivi, et chaque incident tracé</h3>
           <p>Installation complète de GLPI, l'outil qui recense le matériel et les demandes d'assistance : serveur web, base de données, droits et accès chiffré en HTTPS.</p>
           <p>Je l'ai ensuite relié à Zabbix : quand un équipement tombe en panne, le ticket se crée tout seul.</p>
-          <p class="resultat"><strong>Résultat</strong> GLPI 10.0.19 en service, avec un accès chiffré et un compte de base de données dédié. Cinq réglages de sécurité identifiés avant un usage réel.</p>
+          <p class="resultat"><strong>Résultat :</strong> GLPI 10.0.19 en service, avec un accès chiffré et un compte de base de données dédié. Cinq réglages de sécurité identifiés avant un usage réel.</p>
           <p class="outils">GLPI, Zabbix, Apache, MariaDB, PHP, OpenSSL</p>
           <a class="rapport" href="documents/RapportGLPI.pdf" target="_blank" rel="noopener">Lire le rapport GLPI (PDF, 8 pages)</a>
         </div>
@@ -301,7 +301,7 @@
           <h3>Donner au RSSI le pouvoir de décider</h3>
           <p>Étude de cas menée à quatre à l'EFREI : après une cyberattaque, Smart6T, une entreprise fictive de transport, doit revoir sa sécurité. Son responsable, le RSSI, porte le risque mais n'a pas de siège là où l'on décide.</p>
           <p>Notre feuille de route classe les actifs à protéger et rattache le RSSI à la Présidente. À la soutenance, j'ai présenté nos demandes et l'arbitrage sur la reconnaissance faciale : l'activer seulement sous conditions.</p>
-          <p class="resultat"><strong>Résultat</strong> Une feuille de route avec cinq pôles, sans budget nouveau, présentée en soutenance.</p>
+          <p class="resultat"><strong>Résultat :</strong> une feuille de route avec cinq pôles, sans budget nouveau, présentée en soutenance.</p>
           <p class="outils">Gouvernance, analyse de risque, méthode Delphi, NIS2, organisation du SOC, arbitrage éthique</p>
         </div>
       </article>
