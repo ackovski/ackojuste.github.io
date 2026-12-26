@@ -13,12 +13,15 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
   <link rel="icon" href="icone.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/lexend-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=15">
-  <link rel="stylesheet" href="theme.css?v=15">
-  <link rel="stylesheet" href="interactif.css?v=15">
-  <script src="script.js?v=15" defer></script>
-  <script src="carte.js?v=15" defer></script>
-  <script src="interactif.js?v=15" defer></script>
+  <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
+  <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
+  <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="theme.css?v=16">
+  <link rel="stylesheet" href="interactif.css?v=16">
+  <script src="script.js?v=16" defer></script>
+  <script src="carte.js?v=16" defer></script>
+  <script src="interactif.js?v=16" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -44,7 +47,7 @@
 <section class="ouverture" id="haut">
   <div class="large">
     <div class="intro"><svg class="ondes" viewBox="0 0 1400 600" preserveAspectRatio="none" aria-hidden="true"><path d="M0 60C300 10 500 190 760 90S1180 20 1400 120"/><path d="M0 90C300 44 500 212 760 119S1180 51 1400 148"/><path d="M0 120C300 78 500 234 760 148S1180 82 1400 176"/><path d="M0 150C300 112 500 256 760 177S1180 113 1400 204"/><path d="M0 180C300 146 500 278 760 206S1180 144 1400 232"/><path d="M0 210C300 180 500 300 760 235S1180 175 1400 260"/><path d="M0 240C300 214 500 322 760 264S1180 206 1400 288"/><path d="M0 270C300 248 500 344 760 293S1180 237 1400 316"/><path d="M0 300C300 282 500 366 760 322S1180 268 1400 344"/><path d="M0 330C300 316 500 388 760 351S1180 299 1400 372"/><path d="M0 360C300 350 500 410 760 380S1180 330 1400 400"/><path d="M0 390C300 384 500 432 760 409S1180 361 1400 428"/><path d="M0 420C300 418 500 454 760 438S1180 392 1400 456"/><path d="M0 450C300 452 500 476 760 467S1180 423 1400 484"/><path d="M0 480C300 486 500 498 760 496S1180 454 1400 512"/></svg>
-      <div class="identite"><img src="photo.jpg" alt="Portrait de Juste Fourier ACKO" width="360" height="360" loading="lazy"><h1>Juste Fourier ACKO</h1></div>
+      <div class="identite"><picture><source media="(min-width: 901px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="photo.jpg" alt="Portrait de Juste Fourier ACKO" width="360" height="360" fetchpriority="high"></picture><h1>Juste Fourier ACKO</h1></div>
       <p class="metier">Analyste cybersécurité et infrastructures</p>
       <ul class="statut">
         <li>Apprenti ingénieur cybersécurité · <span class="insec">Vertical Sea</span></li>
@@ -59,7 +62,7 @@
       <p class="actions"><a class="bouton clair" href="#parcours">Voir mon parcours</a><a class="lien" href="#contact">Me contacter</a></p>
     </div>
     <div class="vitrine">
-      <img class="portrait" src="portrait.jpg" alt="Portrait de Juste Fourier ACKO, en veste bleue et chemise blanche" width="653" height="869" loading="lazy">
+      <picture><source media="(max-width: 900px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img class="portrait" src="portrait.jpg" alt="Portrait de Juste Fourier ACKO, en veste bleue et chemise blanche" width="653" height="869" fetchpriority="high"></picture>
       <ul class="chiffres" aria-label="Preuves">
         <li><strong>600+</strong> postes migrés</li>
         <li><strong>20</strong> sites concernés</li>
@@ -133,7 +136,7 @@
         <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-msf">Médecins Sans Frontières</a> <a href="#e-ane">Autorité nationale des élections</a> <a href="#p-glpi">GLPI et Zabbix</a> <a href="#p-ansible">Ansible et FortiGate</a></p>
       </article>
     </div>
-    <p class="trajectoire"><strong>En cours d'apprentissage</strong> Je renforce actuellement, avec le Mastère Spécialisé de l'EFREI, la sécurité du cloud et des infrastructures, la réponse à incident, le pentest, la sécurité des modèles d'IA, la gestion de crise et la conformité ISO 27001, NIS2, RGPD et DORA.</p>
+    <p class="trajectoire">Je renforce actuellement ces compétences avec le Mastère Spécialisé de l'EFREI.</p>
   </div>
 </section>
 
