@@ -64,6 +64,38 @@ if (!calme.matches && 'IntersectionObserver' in window) {
   blocs.forEach(b => { b.classList.add('attend'); arrivee.observe(b); });
 }
 
+/* ---------- Ce que j'apporte : les quatre cartes s'empilent pendant le défilement ---------- */
+{
+const pile = $('.piliers'), cartes = $$('article', pile);
+let base = 84, empile = false;
+const haut = k => base + k * 12;
+pile.classList.add('pile');
+cartes.forEach((c, k) => c.style.setProperty('--k', k));
+function mesurer() { // une carte plus haute que l'écran ne doit jamais rester coincée
+  pile.classList.remove('colle');
+  base = $('.entete').offsetHeight + 14; pile.style.setProperty('--base', base + 'px');
+  empile = !calme.matches && Math.max(...cartes.map(c => c.offsetHeight)) + haut(cartes.length - 1) + 12 <= innerHeight;
+  pile.classList.toggle('colle', empile);
+  empiler();
+}
+function empiler() {
+  const tops = cartes.map(c => c.getBoundingClientRect().top), h = cartes[0].offsetHeight;
+  cartes.forEach((c, k) => { c.style.scale = empile && k < cartes.length - 1 ? 1 - .035 * (1 - Math.min(1, Math.max(0, (tops[k + 1] - haut(k + 1)) / h))) : ''; });
+}
+// Au clavier, la carte qui contient le lien actif repasse devant
+pile.addEventListener('focusin', ev => {
+  const k = cartes.indexOf(ev.target.closest('article')), s = cartes[k + 1];
+  if (empile && s && ev.target.matches(':focus-visible') && s.getBoundingClientRect().top < ev.target.getBoundingClientRect().bottom)
+    scrollTo({ top: pile.getBoundingClientRect().top + scrollY + k * (cartes[0].offsetHeight + 16) - haut(k), behavior: 'instant' });
+});
+let attente = 0;
+addEventListener('scroll', () => { attente ||= requestAnimationFrame(() => { attente = 0; empiler(); }); }, { passive: true });
+addEventListener('resize', mesurer);
+calme.addEventListener('change', mesurer);
+document.fonts?.ready.then(mesurer);
+mesurer();
+}
+
 /* ---------- Projets secondaires : dépliage en hauteur ---------- */
 {
 const d = $('.aussi'), titre = $('summary', d);
