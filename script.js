@@ -64,6 +64,9 @@ if (!calme.matches && 'IntersectionObserver' in window) {
   blocs.forEach(b => { b.classList.add('attend'); arrivee.observe(b); });
 }
 
+/* ---------- Pied de page : l'année en cours, à l'heure de Paris ---------- */
+$('#annee').textContent = new Date().toLocaleDateString('en-US', { timeZone: 'Europe/Paris', year: 'numeric' });
+
 /* ---------- Ce que j'apporte : les quatre cartes s'empilent pendant le défilement ---------- */
 {
 const pile = $('.piliers'), cartes = $$('article', pile);
