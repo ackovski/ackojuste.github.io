@@ -16,12 +16,12 @@
   <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
   <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=20">
-  <link rel="stylesheet" href="theme.css?v=20">
-  <link rel="stylesheet" href="interactif.css?v=20">
-  <script src="script.js?v=20" defer></script>
-  <script src="carte.js?v=20" defer></script>
-  <script src="interactif.js?v=20" defer></script>
+  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="theme.css?v=21">
+  <link rel="stylesheet" href="interactif.css?v=21">
+  <script src="script.js?v=21" defer></script>
+  <script src="carte.js?v=21" defer></script>
+  <script src="interactif.js?v=21" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -252,6 +252,7 @@
     <h2 id="t-projets">Sept projets, du <span class="insec">pare-feu</span> au comité de direction</h2>
     <p class="chapeau">Une migration en entreprise, quatre montages techniques avec leur rapport à lire, et deux études de cas sur la gouvernance et la reprise après une attaque. Les schémas des montages montrent ce qui circule et ce qui est bloqué.</p>
     <p class="mission" id="p-edr"><span><span class="date">En entreprise, Vertical Sea, 2026</span> <strong>Migrer l'EDR de toute une entreprise</strong></span> <a href="#etude-edr">Lire l'étude de cas</a></p>
+    <p class="mission suivante"><span><span class="date">Cas d'école, EFREI, décembre 2026</span> <strong>Remettre debout un groupe de santé après un rançongiciel</strong></span> <a href="#p-heliade">Lire l'étude de cas</a></p>
     <div class="fiches">
       <article class="fiche" id="p-ids">
         <div class="schema" data-schema="ids"></div>
@@ -336,23 +337,6 @@
           <p class="outils">Gouvernance, analyse de risque, méthode Delphi, NIS2, organisation du SOC, arbitrage éthique</p>
         </div>
       </article>
-      <article class="fiche large-fiche" id="p-heliade">
-        <div class="schema reprise"><svg viewBox="0 -34 400 324" role="img" aria-label="Temps cumulé pour rétablir l'imagerie médicale : 6 h 08 à 500 Mbit/s, 3 h 52 à 1 Gbit/s, 2 h 45 à 2 Gbit/s. Le délai à tenir est de 3 heures."><text x="14" y="-14">Temps pour rétablir l'imagerie, selon le débit</text><text x="14" y="64">500 Mbit/s</text><text class="rate" x="386" y="64" text-anchor="end">6&nbsp;h&nbsp;08</text><rect class="b1" x="14.0" y="72" width="101.7" height="24"/><rect class="b2" x="117.2" y="72" width="74.8" height="24"/><rect class="b3" x="193.5" y="72" width="161.2" height="24"/><text x="14" y="130">1 Gbit/s</text><text class="rate" x="386" y="130" text-anchor="end">3&nbsp;h&nbsp;52</text><rect class="b1" x="14.0" y="138" width="81.3" height="24"/><rect class="b2" x="96.8" y="138" width="43.1" height="24"/><rect class="b3" x="141.4" y="138" width="86.9" height="24"/><text x="14" y="196">2 Gbit/s</text><text class="tenu" x="386" y="196" text-anchor="end">2&nbsp;h&nbsp;45</text><rect class="b1" x="14.0" y="204" width="71.0" height="24"/><rect class="b2" x="86.5" y="204" width="28.3" height="24"/><rect class="b3" x="116.3" y="204" width="49.7" height="24"/><path class="seuil" d="M181.4 34V236"/><text class="seuil-nom" x="181.4" y="24" text-anchor="middle">Délai à tenir : 3&nbsp;h</text><rect class="b1" x="14" y="262" width="11" height="11"/><text class="leg" x="31" y="272">Socle, tiers payant</text><rect class="b2" x="160" y="262" width="11" height="11"/><text class="leg" x="177" y="272">Dossier patient</text><rect class="b3" x="284" y="262" width="11" height="11"/><text class="leg" x="301" y="272">Imagerie</text></svg></div>
-        <div>
-          <p class="date">Décembre 2026</p>
-          <h3>Remettre debout un groupe de santé après un rançongiciel</h3>
-          <p>Cas d'école individuel à l'EFREI. HÉLIADE, un groupe fictif de santé et de prévoyance, a perdu son dossier patient pendant quatre jours et le tiers payant pendant neuf. J'ai mené l'étude de l'audit jusqu'à la note au Conseil d'Administration : risques, continuité, reprise, exercice de crise.</p>
-          <p>Le point décisif est un calcul. Restaurée seule, l'imagerie médicale tient son délai de trois heures avec un lien de 1&nbsp;Gbit/s. Restaurée après les autres services, elle le dépasse de 52 minutes. Le plan demande donc 2&nbsp;Gbit/s réservés à la reprise.</p>
-          <dl class="faits" aria-label="Résultat">
-            <div><dt>Écarts critiques relevés à l'audit</dt><dd>4</dd></div>
-            <div><dt>Perte de données visée</dt><dd>15 min à 1 h, contre 36 h</dd></div>
-            <div><dt>Exercice de crise, simulé en solo</dt><dd>10 critères sur 14</dd></div>
-            <div><dt>Budget 2027-2030, hypothèses</dt><dd>2,4 à 5,0 M€</dd></div>
-          </dl>
-          <p class="outils">ISO 27001, ISO 27005, EBIOS RM, ISO 22301, NIS2, DORA, RGPD, règlement européen sur l'IA</p>
-          <a class="rapport" href="documents/Synthese_HELIADE.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF, 7 pages)</a>
-        </div>
-      </article>
     </div>
 
     <details class="aussi">
@@ -364,13 +348,38 @@
     </dl>
     </details>
   </div>
+
+  <!-- Étude de cas : le groupe HÉLIADE -->
+  <section class="etude-cas" id="p-heliade" aria-labelledby="t-heliade">
+    <div class="large">
+      <div class="etude-tete">
+        <p class="date">Étude de cas, EFREI, décembre 2026</p>
+        <h2 id="t-heliade">Remettre debout un groupe de santé après un rançongiciel</h2>
+      </div>
+      <dl>
+        <div><dt>Contexte</dt><dd>HÉLIADE est un groupe fictif de santé et de prévoyance. Une cyberattaque l'a privé de son dossier patient pendant quatre jours et du tiers payant pendant neuf.</dd></div>
+        <div><dt>Mon rôle</dt><dd>Cas d'école individuel. J'ai mené toute l'étude, de l'audit de départ à la note au Conseil d'Administration.</dd></div>
+        <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit et analyse des risques</strong></li><li><strong>Plans de continuité et de reprise</strong></li><li><strong>Exercice de crise, simulé en solo</strong></li></ol></dd></div>
+        <div class="calcul"><div><dt>De plusieurs jours à quatre heures</dt><dd>L'attaque a bloqué le dossier patient, l'imagerie et les remboursements pendant des jours. Le plan vise un retour en quatre heures : les services redémarrent dans un ordre fixé, sur un lien réservé à la reprise. Mon calcul a montré qu'un lien partagé ne suffisait pas : l'imagerie dépassait de 52 minutes son délai technique de trois heures.</dd></div><dd class="reprise"><svg viewBox="14 0 376 318" role="img" aria-label="Durée d'arrêt pendant l'attaque et objectif du plan. Dossier patient : 4 jours, objectif 4 heures. Imagerie médicale : 6 jours, objectif 4 heures. Tiers payant : 9 jours, objectif 4 heures."><text class="titre" x="14" y="16">Durée d'arrêt des services</text><text x="14" y="44">Dossier patient</text><rect class="b1" x="14" y="53" width="165.3" height="22"/><text class="duree" x="169.3" y="69" text-anchor="end">4 jours</text><rect class="b2" x="14" y="79" width="6.9" height="22"/><text class="tenu" x="30" y="95">4 heures</text><text x="14" y="130">Imagerie médicale</text><rect class="b1" x="14" y="139" width="248.0" height="22"/><text class="duree" x="252.0" y="155" text-anchor="end">6 jours</text><rect class="b2" x="14" y="165" width="6.9" height="22"/><text class="tenu" x="30" y="181">4 heures</text><text x="14" y="216">Tiers payant</text><rect class="b1" x="14" y="225" width="372.0" height="22"/><text class="duree" x="376.0" y="241" text-anchor="end">9 jours</text><rect class="b2" x="14" y="251" width="6.9" height="22"/><text class="tenu" x="30" y="267">4 heures</text><rect class="b1" x="14" y="296" width="12" height="12"/><text class="leg" x="33" y="307">Pendant l'attaque</text><rect class="b2" x="176" y="296" width="12" height="12"/><text class="leg" x="195" y="307">Objectif du plan</text></svg></dd></div>
+        <div><dt>Résultat</dt><dd><dl class="faits">
+          <div><dt>Écarts critiques relevés à l'audit</dt><dd>4</dd></div>
+          <div><dt>Perte de données visée</dt><dd>15&nbsp;min à 1&nbsp;h, contre 36&nbsp;h</dd></div>
+          <div><dt>Exercice de crise</dt><dd>10 critères sur 14</dd></div>
+          <div><dt>Budget 2027-2030, hypothèses</dt><dd>2,4 à 5,0&nbsp;M€</dd></div>
+        </dl></dd></div>
+        <div><dt>Ce que l'étude montre</dt><dd>Un délai vérifié service par service ne suffit pas : après une attaque, les services redémarrent l'un après l'autre. L'exercice reste sur table, donc aucune restauration n'a été testée en vrai.</dd></div>
+      </dl>
+      <p class="outils">ISO 27001, ISO 27005, EBIOS RM, ISO 22301, NIS2, DORA, RGPD, règlement européen sur l'IA</p>
+      <p class="etude-liens"><a class="rapport" href="documents/Synthese_HELIADE.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF, 7 pages)</a> <a class="rapport" href="#crise">Jouer l'exercice de crise</a></p>
+    </div>
+  </section>
 </section>
 
 <!-- Une alerte, étape par étape. Le premier pas est un tri, au visiteur de décider (interactif.js) -->
 <section class="demos" id="demos" aria-labelledby="t-alerte">
   <div class="large">
     <h2 id="t-alerte">Ce que je fais quand une alerte tombe</h2>
-    <p class="chapeau">Une alerte fictive, du premier tri à la règle corrigée. La première décision est pour vous. L'autre démonstration de cette page est <a href="#parcours">la carte de mon parcours</a>.</p>
+    <p class="chapeau">Une alerte fictive, du premier tri à la règle corrigée. La première décision est pour vous. Vous pouvez aussi <a href="#crise">diriger une cellule de crise</a> ou suivre <a href="#parcours">la carte de mon parcours</a>.</p>
     <div class="alerte" id="alerte">
       <div class="recit" id="tri">
         <ol id="etapes">
@@ -384,6 +393,22 @@
         <p class="note">Exemple fictif.</p>
       </div>
       <div class="soc" id="soc" aria-hidden="true"></div>
+    </div>
+    <h2 class="titre-crise" id="crise">Dirigez une cellule de crise</h2>
+    <p class="chapeau">Un rançongiciel touche tout un groupe de santé. Six décisions vous attendent, tirées de l'exercice de mon <a href="#p-heliade">étude de cas HÉLIADE</a>.</p>
+    <div class="alerte crise" id="cellule">
+      <div class="recit">
+        <ol id="moments">
+          <li><p class="heure">02 h 55</p><h3>Le premier signal</h3><p class="situation">Des connexions suspectes passent par l'accès d'un prestataire. Un compte administrateur vient d'être créé, et le dossier patient ne s'ouvre plus.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Déclarer un incident majeur sans attendre le diagnostic complet. Un compte administrateur inconnu n'est pas une panne.</p><p class="exo"><strong>Dans mon exercice :</strong> qualification en 14 minutes, pour une cible de 15.</p></div></li>
+          <li><p class="heure">03 h 15</p><h3>Les urgences appellent</h3><p class="situation">Les soignants n'ont plus accès aux dossiers des patients.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Passer aux dossiers papier. Les soins continuent pendant que l'informatique cherche.</p><p class="exo"><strong>Dans mon exercice :</strong> modes de secours confirmés en 38 minutes, pour une cible d'une heure.</p></div></li>
+          <li><p class="heure">03 h 20</p><h3>Une demande de rançon</h3><p class="situation">Des fichiers se chiffrent. L'attaquant tient l'annuaire qui gère tous les comptes du groupe.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Couper l'accès du prestataire et isoler l'annuaire. La propagation s'arrête, et les traces restent disponibles pour l'enquête.</p><p class="exo"><strong>Dans mon exercice :</strong> confinement en 36 minutes, pour une cible de 45.</p></div></li>
+          <li><p class="heure">04 h 10</p><h3>Quelle sauvegarde choisir ?</h3><p class="situation">Les copies prises après 23 h 00 contiennent des traces de l'attaquant.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Retenir la copie de 23 h 00. Elle est plus ancienne, mais saine.</p><p class="exo"><strong>Dans mon exercice :</strong> 3 h 40 de données à ressaisir, au-delà des 15 minutes visées. L'écart est noté et assumé.</p></div></li>
+          <li><p class="heure">06 h 40</p><h3>Par quoi commencer ?</h3><p class="situation">La copie saine est prête. Tous les services attendent leur tour.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Remettre l'annuaire et le stockage d'abord, puis le logiciel de gestion, le dossier patient et l'imagerie. Sans annuaire, personne ne peut se connecter.</p><p class="exo"><strong>Dans mon exercice :</strong> ordre de reprise respecté.</p></div></li>
+          <li><p class="heure">08 h 40</p><h3>Un compte inconnu réapparaît</h3><p class="situation">La reprise avance. Un nouveau compte administrateur devient actif.</p><div class="plan"><p><strong>Ce que prévoit le plan :</strong> Suspendre la reprise et chercher l'origine du compte. Continuer pourrait réinstaller l'attaquant.</p><p class="exo"><strong>Dans mon exercice :</strong> reprise suspendue en 9 minutes.</p></div></li>
+        </ol>
+        <p class="note">Entreprise fictive. Exercice simulé en solo, sur table : il ne prouve aucune restauration réelle.</p>
+      </div>
+      <div class="etat" id="etat" hidden></div>
     </div>
   </div>
 </section>
