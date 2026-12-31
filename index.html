@@ -16,12 +16,12 @@
   <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
   <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=19">
-  <link rel="stylesheet" href="theme.css?v=19">
-  <link rel="stylesheet" href="interactif.css?v=19">
-  <script src="script.js?v=19" defer></script>
-  <script src="carte.js?v=19" defer></script>
-  <script src="interactif.js?v=19" defer></script>
+  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="theme.css?v=20">
+  <link rel="stylesheet" href="interactif.css?v=20">
+  <script src="script.js?v=20" defer></script>
+  <script src="carte.js?v=20" defer></script>
+  <script src="interactif.js?v=20" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -128,7 +128,7 @@
           <li>Contribuer aux politiques de sécurité, à l'analyse de risques et aux plans de continuité et de reprise</li>
           <li>Tester les défenses pour identifier leurs angles morts</li>
         </ul>
-        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-apprenti">Vertical Sea</a> <a href="#p-ids">Suricata</a> <a href="#p-pfsense">pfSense</a> <a href="#p-glpi">GLPI et Zabbix</a> <a href="#p-rssi">Étude de gouvernance</a></p>
+        <p class="preuve-liens"><strong>Où je l'ai fait</strong> <a href="#e-apprenti">Vertical Sea</a> <a href="#p-ids">Suricata</a> <a href="#p-pfsense">pfSense</a> <a href="#p-glpi">GLPI et Zabbix</a> <a href="#p-rssi">Étude de gouvernance</a> <a href="#p-heliade">Reprise après rançongiciel</a></p>
       </article>
       <article>
         <h3>Mesurer, automatiser et expliquer</h3>
@@ -249,8 +249,8 @@
 <!-- Projets avec rapport. Pour en ajouter un : copier un <article>, et son schéma dans script.js -->
 <section class="projets" id="projets" aria-labelledby="t-projets">
   <div class="large">
-    <h2 id="t-projets">Six projets, du <span class="insec">pare-feu</span> au comité de direction</h2>
-    <p class="chapeau">Une migration en entreprise, quatre montages techniques avec leur rapport à lire, et une étude de gouvernance. Chaque schéma montre ce qui circule et ce qui est bloqué.</p>
+    <h2 id="t-projets">Sept projets, du <span class="insec">pare-feu</span> au comité de direction</h2>
+    <p class="chapeau">Une migration en entreprise, quatre montages techniques avec leur rapport à lire, et deux études de cas sur la gouvernance et la reprise après une attaque. Les schémas des montages montrent ce qui circule et ce qui est bloqué.</p>
     <p class="mission" id="p-edr"><span><span class="date">En entreprise, Vertical Sea, 2026</span> <strong>Migrer l'EDR de toute une entreprise</strong></span> <a href="#etude-edr">Lire l'étude de cas</a></p>
     <div class="fiches">
       <article class="fiche" id="p-ids">
@@ -334,6 +334,23 @@
             <div><dt>Rendu</dt><dd>présenté en soutenance</dd></div>
           </dl>
           <p class="outils">Gouvernance, analyse de risque, méthode Delphi, NIS2, organisation du SOC, arbitrage éthique</p>
+        </div>
+      </article>
+      <article class="fiche large-fiche" id="p-heliade">
+        <div class="schema reprise"><svg viewBox="0 -34 400 324" role="img" aria-label="Temps cumulé pour rétablir l'imagerie médicale : 6 h 08 à 500 Mbit/s, 3 h 52 à 1 Gbit/s, 2 h 45 à 2 Gbit/s. Le délai à tenir est de 3 heures."><text x="14" y="-14">Temps pour rétablir l'imagerie, selon le débit</text><text x="14" y="64">500 Mbit/s</text><text class="rate" x="386" y="64" text-anchor="end">6&nbsp;h&nbsp;08</text><rect class="b1" x="14.0" y="72" width="101.7" height="24"/><rect class="b2" x="117.2" y="72" width="74.8" height="24"/><rect class="b3" x="193.5" y="72" width="161.2" height="24"/><text x="14" y="130">1 Gbit/s</text><text class="rate" x="386" y="130" text-anchor="end">3&nbsp;h&nbsp;52</text><rect class="b1" x="14.0" y="138" width="81.3" height="24"/><rect class="b2" x="96.8" y="138" width="43.1" height="24"/><rect class="b3" x="141.4" y="138" width="86.9" height="24"/><text x="14" y="196">2 Gbit/s</text><text class="tenu" x="386" y="196" text-anchor="end">2&nbsp;h&nbsp;45</text><rect class="b1" x="14.0" y="204" width="71.0" height="24"/><rect class="b2" x="86.5" y="204" width="28.3" height="24"/><rect class="b3" x="116.3" y="204" width="49.7" height="24"/><path class="seuil" d="M181.4 34V236"/><text class="seuil-nom" x="181.4" y="24" text-anchor="middle">Délai à tenir : 3&nbsp;h</text><rect class="b1" x="14" y="262" width="11" height="11"/><text class="leg" x="31" y="272">Socle, tiers payant</text><rect class="b2" x="160" y="262" width="11" height="11"/><text class="leg" x="177" y="272">Dossier patient</text><rect class="b3" x="284" y="262" width="11" height="11"/><text class="leg" x="301" y="272">Imagerie</text></svg></div>
+        <div>
+          <p class="date">Décembre 2026</p>
+          <h3>Remettre debout un groupe de santé après un rançongiciel</h3>
+          <p>Cas d'école individuel à l'EFREI. HÉLIADE, un groupe fictif de santé et de prévoyance, a perdu son dossier patient pendant quatre jours et le tiers payant pendant neuf. J'ai mené l'étude de l'audit jusqu'à la note au Conseil d'Administration : risques, continuité, reprise, exercice de crise.</p>
+          <p>Le point décisif est un calcul. Restaurée seule, l'imagerie médicale tient son délai de trois heures avec un lien de 1&nbsp;Gbit/s. Restaurée après les autres services, elle le dépasse de 52 minutes. Le plan demande donc 2&nbsp;Gbit/s réservés à la reprise.</p>
+          <dl class="faits" aria-label="Résultat">
+            <div><dt>Écarts critiques relevés à l'audit</dt><dd>4</dd></div>
+            <div><dt>Perte de données visée</dt><dd>15 min à 1 h, contre 36 h</dd></div>
+            <div><dt>Exercice de crise, simulé en solo</dt><dd>10 critères sur 14</dd></div>
+            <div><dt>Budget 2027-2030, hypothèses</dt><dd>2,4 à 5,0 M€</dd></div>
+          </dl>
+          <p class="outils">ISO 27001, ISO 27005, EBIOS RM, ISO 22301, NIS2, DORA, RGPD, règlement européen sur l'IA</p>
+          <a class="rapport" href="documents/Synthese_HELIADE.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF, 7 pages)</a>
         </div>
       </article>
     </div>

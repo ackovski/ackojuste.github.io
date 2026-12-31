@@ -220,6 +220,7 @@ const PREUVES = [
   ['Contrôle des accès', 'Projet, 2024 à 2025', { 5: 'Une zone du réseau selon le rôle', 6: 'Certificats, FreeDiameter, LDAP et 802.1X' }, 'p-iam'],
   ['Parc et incidents', 'Projet, 2025 à 2026', { 8: 'Zabbix surveille les équipements', 9: 'Une panne ouvre un ticket GLPI toute seule' }, 'p-glpi'],
   ['Gouvernance du RSSI', 'Étude de cas, décembre 2026', { 10: 'Feuille de route pour une entreprise fictive, à quatre' }, 'p-rssi'],
+  ['Groupe HÉLIADE', 'Étude de cas, décembre 2026', { 10: 'Audit, analyse de risques, plans de continuité et de reprise pour un groupe fictif' }, 'p-heliade'],
   ['SIEM Wazuh', 'Projet, fin 2024', { 0: 'Attaques simulées pour trouver les angles morts', 2: 'Collecte des journaux et règles sur mesure' }],
   ['Ansible et FortiGate', 'Projet, février 2025', { 4: 'Configuration du pare-feu par du code', 9: 'Scripts Python qui repèrent les écarts' }],
   ['Réseau programmable', 'Projet, 2025', { 5: 'Contrôle d\'accès avec Ryu et OpenFlow', 9: 'Contrôleur central qui pilote le réseau' }],
