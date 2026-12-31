@@ -16,12 +16,12 @@
   <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
   <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=22">
-  <link rel="stylesheet" href="theme.css?v=22">
-  <link rel="stylesheet" href="interactif.css?v=22">
-  <script src="script.js?v=22" defer></script>
-  <script src="carte.js?v=22" defer></script>
-  <script src="interactif.js?v=22" defer></script>
+  <link rel="stylesheet" href="style.css?v=23">
+  <link rel="stylesheet" href="theme.css?v=23">
+  <link rel="stylesheet" href="interactif.css?v=23">
+  <script src="script.js?v=23" defer></script>
+  <script src="carte.js?v=23" defer></script>
+  <script src="interactif.js?v=23" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -73,24 +73,26 @@
   </div>
 </section>
 
-<!-- Étude de cas : la migration de l'EDR -->
-<section class="etude-cas" id="etude-edr" aria-labelledby="t-etude">
+<!-- Les deux études de cas, en bref. Le détail est à la fin des projets -->
+<section class="duo" id="etudes" aria-labelledby="t-etudes">
   <div class="large">
-    <div class="etude-tete" id="migration">
-      <p class="date">Étude de cas, Vertical Sea, 2026</p>
-      <h2 id="t-etude">Migrer l'EDR de toute une entreprise</h2>
+    <h2 id="t-etudes">Deux études de cas</h2>
+    <div class="paire">
+      <article>
+        <p class="date">En entreprise, Vertical Sea, 2026</p>
+        <h3>Migrer l'EDR de toute une entreprise</h3>
+        <p>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur tous ses sites.</p>
+        <dl class="faits"><div><dt>Cadre</dt><dd>stage de fin d'études</dd></div><div><dt>Mon rôle</dt><dd>participation, de l'audit à la reprise</dd></div><div><dt>Résultat</dt><dd>administration reprise en interne</dd></div></dl>
+        <a class="rapport" href="#etude-edr">Lire l'étude de cas</a>
+      </article>
+      <article>
+        <p class="date">Cas d'école, EFREI, décembre 2026</p>
+        <h3>Remettre debout un groupe de santé après un rançongiciel</h3>
+        <p>Un groupe fictif a perdu son dossier patient, son imagerie et son tiers payant. Le plan organise leur retour.</p>
+        <dl class="faits"><div><dt>Cadre</dt><dd>travail individuel</dd></div><div><dt>Mon rôle</dt><dd>toute l'étude, de l'audit au plan</dd></div><div><dt>Objectif du plan</dt><dd>4 heures d'arrêt, contre 4 à 9 jours</dd></div></dl>
+        <a class="rapport" href="#p-heliade">Lire l'étude de cas</a>
+      </article>
     </div>
-    <dl>
-      <div><dt>Contexte</dt><dd>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur plus de 600 postes répartis sur 20 sites.</dd></div>
-      <div><dt>Mon rôle</dt><dd>Stagiaire cybersécurité, en stage de fin d'études du master. J'ai participé au projet, de l'audit de départ à la reprise de l'administration.</dd></div>
-      <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit de départ</strong></li><li><strong>Déploiement du nouvel EDR</strong></li><li><strong>Reprise de l'administration en interne</strong></li></ol></dd></div>
-      <div><dt>Résultat</dt><dd><dl class="faits">
-        <div><dt>Postes migrés</dt><dd>plus de 600</dd></div>
-        <div><dt>Sites</dt><dd>20</dd></div>
-        <div><dt>Administration</dt><dd>reprise en interne</dd></div>
-      </dl></dd></div>
-      <div><dt>Ce que j'ai appris</dt><dd>Une migration ne se résume pas à une installation : elle commence par un audit et se termine quand l'administration est reprise en interne.</dd></div>
-    </dl>
   </div>
 </section>
 
@@ -250,9 +252,7 @@
 <section class="projets" id="projets" aria-labelledby="t-projets">
   <div class="large">
     <h2 id="t-projets">Sept projets, du <span class="insec">pare-feu</span> au comité de direction</h2>
-    <p class="chapeau">Une migration en entreprise, quatre montages techniques avec leur rapport à lire, et deux études de cas sur la gouvernance et la reprise après une attaque. Les schémas des montages montrent ce qui circule et ce qui est bloqué.</p>
-    <p class="mission" id="p-edr"><span><span class="date">En entreprise, Vertical Sea, 2026</span> <strong>Migrer l'EDR de toute une entreprise</strong></span> <a href="#etude-edr">Lire l'étude de cas</a></p>
-    <p class="mission suivante"><span><span class="date">Cas d'école, EFREI, décembre 2026</span> <strong>Remettre debout un groupe de santé après un rançongiciel</strong></span> <a href="#p-heliade">Lire l'étude de cas</a></p>
+    <p class="chapeau">Quatre montages techniques avec leur rapport à lire et une feuille de route pour un RSSI, puis les deux études de cas en détail : l'EDR et la reprise après une attaque. Les schémas des montages montrent ce qui circule et ce qui est bloqué.</p>
     <div class="fiches">
       <article class="fiche" id="p-ids">
         <div class="schema" data-schema="ids"></div>
@@ -348,6 +348,27 @@
     </dl>
     </details>
   </div>
+
+  <!-- Étude de cas : la migration de l'EDR -->
+  <section class="etude-cas" id="etude-edr" aria-labelledby="t-etude">
+    <div class="large">
+      <div class="etude-tete" id="migration">
+        <p class="date" id="p-edr">Étude de cas, Vertical Sea, 2026</p>
+        <h2 id="t-etude">Migrer l'EDR de toute une entreprise</h2>
+      </div>
+      <dl>
+        <div><dt>Contexte</dt><dd>L'EDR surveille chaque ordinateur et bloque les attaques. L'entreprise remplaçait le sien, sur plus de 600 postes répartis sur 20 sites.</dd></div>
+        <div><dt>Mon rôle</dt><dd>Stagiaire cybersécurité, en stage de fin d'études du master. J'ai participé au projet, de l'audit de départ à la reprise de l'administration.</dd></div>
+        <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit de départ</strong></li><li><strong>Déploiement du nouvel EDR</strong></li><li><strong>Reprise de l'administration en interne</strong></li></ol></dd></div>
+        <div><dt>Résultat</dt><dd><dl class="faits">
+          <div><dt>Postes migrés</dt><dd>plus de 600</dd></div>
+          <div><dt>Sites</dt><dd>20</dd></div>
+          <div><dt>Administration</dt><dd>reprise en interne</dd></div>
+        </dl></dd></div>
+        <div><dt>Ce que j'ai appris</dt><dd>Une migration ne se résume pas à une installation : elle commence par un audit et se termine quand l'administration est reprise en interne.</dd></div>
+      </dl>
+    </div>
+  </section>
 
   <!-- Étude de cas : le groupe HÉLIADE -->
   <section class="etude-cas" id="p-heliade" aria-labelledby="t-heliade">

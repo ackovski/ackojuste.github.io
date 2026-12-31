@@ -52,7 +52,7 @@ if (!calme.matches && 'IntersectionObserver' in window) {
     requestAnimationFrame(pas);
   });
   // Apparition des blocs situés sous l'écran
-  const blocs = $$('.etude-cas > .large, .piliers article, .mission, .fiche, .aussi, .puces, .mur, .suite').filter(b => b.getBoundingClientRect().top > innerHeight);
+  const blocs = $$('.etude-cas > .large, .piliers article, .paire article, .fiche, .aussi, .puces, .mur, .suite').filter(b => b.getBoundingClientRect().top > innerHeight);
   const arrivee = new IntersectionObserver(l => {
     let rang = 0;
     for (const { target, isIntersecting, boundingClientRect: r } of l) {
