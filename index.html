@@ -16,12 +16,12 @@
   <!-- Le portrait passe en premier : grand format sur ordinateur, format carré sur téléphone -->
   <link rel="preload" href="portrait.jpg" as="image" media="(min-width: 901px)" fetchpriority="high">
   <link rel="preload" href="photo.jpg" as="image" media="(max-width: 900px)" fetchpriority="high">
-  <link rel="stylesheet" href="style.css?v=21">
-  <link rel="stylesheet" href="theme.css?v=21">
-  <link rel="stylesheet" href="interactif.css?v=21">
-  <script src="script.js?v=21" defer></script>
-  <script src="carte.js?v=21" defer></script>
-  <script src="interactif.js?v=21" defer></script>
+  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="theme.css?v=22">
+  <link rel="stylesheet" href="interactif.css?v=22">
+  <script src="script.js?v=22" defer></script>
+  <script src="carte.js?v=22" defer></script>
+  <script src="interactif.js?v=22" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -360,7 +360,13 @@
         <div><dt>Contexte</dt><dd>HÉLIADE est un groupe fictif de santé et de prévoyance. Une cyberattaque l'a privé de son dossier patient pendant quatre jours et du tiers payant pendant neuf.</dd></div>
         <div><dt>Mon rôle</dt><dd>Cas d'école individuel. J'ai mené toute l'étude, de l'audit de départ à la note au Conseil d'Administration.</dd></div>
         <div class="actions-cas"><dt>Actions</dt><dd><ol><li><strong>Audit et analyse des risques</strong></li><li><strong>Plans de continuité et de reprise</strong></li><li><strong>Exercice de crise, simulé en solo</strong></li></ol></dd></div>
-        <div class="calcul"><div><dt>De plusieurs jours à quatre heures</dt><dd>L'attaque a bloqué le dossier patient, l'imagerie et les remboursements pendant des jours. Le plan vise un retour en quatre heures : les services redémarrent dans un ordre fixé, sur un lien réservé à la reprise. Mon calcul a montré qu'un lien partagé ne suffisait pas : l'imagerie dépassait de 52 minutes son délai technique de trois heures.</dd></div><dd class="reprise"><svg viewBox="14 0 376 318" role="img" aria-label="Durée d'arrêt pendant l'attaque et objectif du plan. Dossier patient : 4 jours, objectif 4 heures. Imagerie médicale : 6 jours, objectif 4 heures. Tiers payant : 9 jours, objectif 4 heures."><text class="titre" x="14" y="16">Durée d'arrêt des services</text><text x="14" y="44">Dossier patient</text><rect class="b1" x="14" y="53" width="165.3" height="22"/><text class="duree" x="169.3" y="69" text-anchor="end">4 jours</text><rect class="b2" x="14" y="79" width="6.9" height="22"/><text class="tenu" x="30" y="95">4 heures</text><text x="14" y="130">Imagerie médicale</text><rect class="b1" x="14" y="139" width="248.0" height="22"/><text class="duree" x="252.0" y="155" text-anchor="end">6 jours</text><rect class="b2" x="14" y="165" width="6.9" height="22"/><text class="tenu" x="30" y="181">4 heures</text><text x="14" y="216">Tiers payant</text><rect class="b1" x="14" y="225" width="372.0" height="22"/><text class="duree" x="376.0" y="241" text-anchor="end">9 jours</text><rect class="b2" x="14" y="251" width="6.9" height="22"/><text class="tenu" x="30" y="267">4 heures</text><rect class="b1" x="14" y="296" width="12" height="12"/><text class="leg" x="33" y="307">Pendant l'attaque</text><rect class="b2" x="176" y="296" width="12" height="12"/><text class="leg" x="195" y="307">Objectif du plan</text></svg></dd></div>
+        <div class="calcul"><div><dt>De plusieurs jours à quatre heures</dt><dd>L'attaque a bloqué le dossier patient, l'imagerie et les remboursements pendant des jours. Le plan vise un retour en quatre heures : les services redémarrent dans un ordre fixé, sur un lien réservé à la reprise. Mon calcul a montré qu'un lien partagé ne suffisait pas : l'imagerie dépassait de 52 minutes son délai technique de trois heures.</dd></div><dd class="reprise"><div class="arrets">
+          <h3>Pendant l'attaque</h3>
+          <ul><li><span class="arret-nom"><strong>Dossier patient</strong> <span>4 jours en panne</span></span><span class="jours" aria-hidden="true"><i class="panne">1</i><i class="panne">2</i><i class="panne">3</i><i class="panne">4</i><i class="marche">5</i><i class="marche">6</i><i class="marche">7</i><i class="marche">8</i><i class="marche">9</i></span></li><li><span class="arret-nom"><strong>Imagerie médicale</strong> <span>6 jours en panne</span></span><span class="jours" aria-hidden="true"><i class="panne">1</i><i class="panne">2</i><i class="panne">3</i><i class="panne">4</i><i class="panne">5</i><i class="panne">6</i><i class="marche">7</i><i class="marche">8</i><i class="marche">9</i></span></li><li><span class="arret-nom"><strong>Tiers payant</strong> <span>9 jours en panne</span></span><span class="jours" aria-hidden="true"><i class="panne">1</i><i class="panne">2</i><i class="panne">3</i><i class="panne">4</i><i class="panne">5</i><i class="panne">6</i><i class="panne">7</i><i class="panne">8</i><i class="panne">9</i></span></li></ul>
+          <h3>Avec le plan, l'objectif</h3>
+          <ul><li><span class="arret-nom"><strong>Les trois services</strong> <span>4 heures en panne</span></span><span class="jours" aria-hidden="true"><i class="mixte">1</i><i class="marche">2</i><i class="marche">3</i><i class="marche">4</i><i class="marche">5</i><i class="marche">6</i><i class="marche">7</i><i class="marche">8</i><i class="marche">9</i></span></li></ul>
+          <p class="arrets-cle" aria-hidden="true"><span><i class="panne"></i>En panne</span><span><i class="marche"></i>En service</span><span>Un carré = un jour</span></p>
+        </div></dd></div>
         <div><dt>Résultat</dt><dd><dl class="faits">
           <div><dt>Écarts critiques relevés à l'audit</dt><dd>4</dd></div>
           <div><dt>Perte de données visée</dt><dd>15&nbsp;min à 1&nbsp;h, contre 36&nbsp;h</dd></div>

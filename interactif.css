@@ -156,7 +156,9 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .faits dt, .etude-cas .faits dt { margin: 0; color: #4a5563; font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.5; } .faits dt { min-width: 0; } .faits dd { flex: none; max-width: 60%; margin: 0; font-weight: 600; text-align: right; line-height: 1.5; }
 .fiche > div:last-child { flex: 1; display: flex; flex-direction: column; } .fiche .rapport { align-self: flex-start; }
 .fiche .faits { margin-top: auto; }
-.reprise text { fill: var(--nuit); font-size: 15px; } .reprise .titre { font-size: 16px; } .reprise .leg { font-size: 13px; font-weight: 400; } .reprise .duree { font-size: 14px; } .reprise .b1 { fill: #c3ccd6; } .reprise .b2 { fill: #2c6549; } .reprise .tenu { fill: #2c6549; font-size: 14px; }
+.arrets h3 { font-size: 16px; line-height: 1.4; letter-spacing: 0; color: var(--nuit); } .arrets ul { display: grid; gap: 14px; margin: 10px 0 24px; padding: 0; list-style: none; } .arret-nom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-bottom: 6px; font-size: 16px; } .arret-nom strong { color: var(--nuit); font-weight: 400; } .arret-nom span { color: var(--nuit); font-weight: 600; }
+.jours { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; } .jours i { display: grid; place-items: center; height: 34px; border-radius: 6px; font-size: 14px; font-style: normal; } .panne { background: #b5484f; color: #fff; } .marche { background: #d5e8dd; color: #225540; } .mixte { background: linear-gradient(90deg, #b5484f 16.7%, #d5e8dd 16.7%); color: #225540; }
+.arrets-cle { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; } .arrets-cle span { display: inline-flex; align-items: center; gap: 8px; } .arrets-cle i { width: 14px; height: 14px; border-radius: 4px; }
  .fiche p:has(+ .faits) { margin-bottom: 18px; }
 .ville .lien-etape { margin-bottom: 10px; color: var(--nuit); font-weight: 600; }
 
@@ -179,7 +181,7 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .etat dl > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-top: 1px solid #dde2e8; } .etat dt { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--nuit); }
 .etat dd { margin: 0; padding: 5px 11px; border-radius: 8px; background: #e9edf1; color: var(--nuit); font-size: 15px; font-weight: 600; line-height: 1.35; text-align: right; } .etat .mal { background: #f7e3e4; color: #8f2f37; } .etat .doute { background: #f6ecd9; color: #744c0a; } .etat .secours { background: #dfe8f1; color: #2f4a66; } .etat .isole { background: var(--jaune); color: #fff; } .etat .sain { background: #dfeee6; color: #225540; }
 /* L'étude de cas HÉLIADE */
-.mission.suivante { margin-top: 16px; } .projets > .etude-cas { margin-top: 16px; padding: 0; } .etude-cas .calcul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: center; } .calcul svg { font: 600 13px Lexend, sans-serif; display: block; width: 100%; max-width: 480px; } .etude-liens { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; } .etude-liens .rapport { margin: 0; } .etude-cas .outils { margin-top: 28px; }
+.mission.suivante { margin-top: 16px; } .projets > .etude-cas { margin-top: 16px; padding: 0; } .etude-cas .calcul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: center; } .etude-liens { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; } .etude-liens .rapport { margin: 0; } .etude-cas .outils { margin-top: 28px; }
 
 @media (max-width: 900px) {
   .etude-cas .calcul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
