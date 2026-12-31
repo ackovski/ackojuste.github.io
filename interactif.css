@@ -9,19 +9,19 @@
 .chiffres strong { font-variant-numeric: tabular-nums; }
 
 /* Survol et focus */
-.bouton, button, .fiche, .piliers article, .mission, .aussi, .mur li { transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+.bouton, button, .fiche, .piliers article, .paire article, .aussi, .mur li { transition: background-color .18s, color .18s, border-color .18s, box-shadow .18s, transform .18s; }
 a { text-decoration-thickness: 1px; transition: text-decoration-thickness .18s, color .18s; }
 @media (hover: hover) {
   .bouton:hover, .tri button:hover, .commandes button:hover:enabled, .puces button:hover, .flux-choix button:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgb(31 42 54 / .18); }
   .bouton:hover::after, .tri button:hover::after, .commandes button:hover:enabled::after, .puces button:hover::after, .flux-choix button:hover::after { content: ""; position: absolute; inset: 0 0 -5px; } /* le bouton soulevé reste sous le curseur posé sur son bord */
-  .fiche:hover, .piliers article:hover, .mission:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(31 42 54 / .1); }
+  .fiche:hover, .piliers article:hover, .paire article:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgb(31 42 54 / .1); }
   a:not(.bouton):hover { text-decoration-thickness: 3px; }
 }
-.fiche:focus-within, .piliers article:focus-within, .mission:focus-within { box-shadow: 0 8px 22px rgb(31 42 54 / .1); }
+.fiche:focus-within, .piliers article:focus-within, .paire article:focus-within { box-shadow: 0 8px 22px rgb(31 42 54 / .1); }
 a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 
 /* Cibles tactiles d'au moins 44 px */
-.entete .nom, .entete nav a, .preuve-liens a, .rapport, .mission a, .mur a:not([hidden]), .contact a, .ouverture .lien { display: inline-flex; align-items: center; min-height: 44px; }
+.entete .nom, .entete nav a, .preuve-liens a, .rapport, .mur a:not([hidden]), .contact a, .ouverture .lien { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Navigation : le trait glisse sous la section active */
 .entete nav { position: relative; } .entete nav a[aria-current] { font-weight: 400; } .entete nav a:hover { text-decoration: none; }
@@ -131,6 +131,7 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .etude-cas > .large { padding: clamp(24px, 4vw, 52px); border-radius: 24px; background: #fff; } .etude-cas h2 { margin-top: 4px; font-size: clamp(29px, 3.6vw, 44px); }
 .etude-cas > .large > dl { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 48px; margin-top: 32px; } .etude-cas dt { margin-bottom: 6px; font-size: 19px; } .etude-cas dd { max-width: 60ch; }
 .actions-cas { grid-column: 1 / -1; } .actions-cas dd { max-width: none; } .actions-cas ol { counter-reset: pas; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 14px; }
+@media (min-width: 561px) { .quatre ol { grid-template-columns: repeat(4, 1fr); } }
 .actions-cas li { counter-increment: pas; position: relative; padding: 48px 20px 0 0; color: var(--nuit); line-height: 1.4; } .actions-cas li strong { font-weight: 400; } .actions-cas li::before { content: counter(pas); position: absolute; left: 0; top: 0; z-index: 1; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--jaune); color: #fff; font-weight: 600; }
 .actions-cas li::after { content: ""; position: absolute; left: 0; top: 17px; width: 100%; height: 2px; background: #98a5b3; } .actions-cas li:last-child::after { display: none; }
 
@@ -149,7 +150,7 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .flux-choix { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; } .flux-choix button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #e3e7ec; color: var(--nuit); font-size: 15px; } .flux-choix button:hover { background: #d5dbe2; } .flux-choix button[aria-pressed="true"] { background: var(--jaune); color: #fff; }
 .flux-dit { min-height: 76px; width: fit-content; margin: 4px auto 0; font-size: 15px; line-height: 1.6; color: var(--nuit); }
 /* Projets : le résultat, le rapport et les outils s'alignent en bas des fiches */
-.mission { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 32px; margin-top: 36px; padding: 20px 28px; border-radius: 24px; background: #fff; } .mission strong { display: block; color: var(--nuit); font-size: 22px; line-height: 1.3; letter-spacing: -.02em; } .mission a { padding: 10px 0; font-weight: 600; } .mission + .fiches { margin-top: 16px; }
+
 .aussi { margin-top: 16px; padding: 8px 28px; border-radius: 24px; background: #fff; } .aussi summary { padding: 14px 0; color: var(--nuit); font-size: 20px; font-weight: 600; cursor: pointer; } .aussi summary span { margin-left: 8px; font-size: 16px; font-weight: 400; color: var(--texte); } .aussi .autres { gap: 32px; margin: 8px 0 20px; } .aussi .autres > div { padding: 0; }
 .acquis { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--gris); color: var(--nuit); } .actuel .acquis { border-color: #8494a6; color: #fff; } .ville > h3 { transition: color .3s; } .ville:not(.ici) > h3 { color: #5a6675; } .globe[hidden] + .villes .ville > h3 { color: var(--nuit); }
 .faits { margin: 0; color: var(--nuit); font-size: 16px; } .faits > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid #dde2e8; } .faits > div:last-child { border-bottom: 1px solid #dde2e8; }
@@ -180,8 +181,11 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .etat { align-self: start; padding: 20px 22px 8px; border: 1px solid #c3ccd6; border-radius: 16px; } .etat[hidden] { display: none; } .crise .etat-titre { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 15px; font-variant-numeric: tabular-nums; } .etat-titre strong { color: var(--nuit); }
 .etat dl > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-top: 1px solid #dde2e8; } .etat dt { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--nuit); }
 .etat dd { margin: 0; padding: 5px 11px; border-radius: 8px; background: #e9edf1; color: var(--nuit); font-size: 15px; font-weight: 600; line-height: 1.35; text-align: right; } .etat .mal { background: #f7e3e4; color: #8f2f37; } .etat .doute { background: #f6ecd9; color: #744c0a; } .etat .secours { background: #dfe8f1; color: #2f4a66; } .etat .isole { background: var(--jaune); color: #fff; } .etat .sain { background: #dfeee6; color: #225540; }
+/* Les deux études de cas, côte à côte */
+.duo { padding-top: 56px; } .paire { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; } .paire article { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 34px); border-radius: 24px; background: #fff; } .paire h3 { margin: 4px 0 10px; font-size: 25px; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; } .paire .faits { margin-top: auto; padding-top: 20px; } .paire .rapport { align-self: flex-start; }
+@media (max-width: 900px) { .duo { padding-top: 40px; } .paire { grid-template-columns: minmax(0, 1fr); } }
 /* L'étude de cas HÉLIADE */
-.mission.suivante { margin-top: 16px; } .projets > .etude-cas { margin-top: 16px; padding: 0; } .etude-cas .calcul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: center; } .etude-liens { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; } .etude-liens .rapport { margin: 0; } .etude-cas .outils { margin-top: 28px; }
+.projets > .etude-cas { margin-top: 16px; padding: 0; } .etude-cas .calcul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: center; } .etude-liens { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; } .etude-liens .rapport { margin: 0; } .etude-cas .outils { margin-top: 28px; }
 
 @media (max-width: 900px) {
   .etude-cas .calcul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
