@@ -155,9 +155,8 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 .faits { margin: 0; color: var(--nuit); font-size: 16px; } .faits > div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-top: 1px solid #dde2e8; } .faits > div:last-child { border-bottom: 1px solid #dde2e8; }
 .faits dt, .etude-cas .faits dt { margin: 0; color: #4a5563; font-size: 16px; font-weight: 400; letter-spacing: 0; line-height: 1.5; } .faits dt { min-width: 0; } .faits dd { flex: none; max-width: 60%; margin: 0; font-weight: 600; text-align: right; line-height: 1.5; }
 .fiche > div:last-child { flex: 1; display: flex; flex-direction: column; } .fiche .rapport { align-self: flex-start; }
-.fiche .faits { margin-top: auto; } .large-fiche { grid-column: 1 / -1; } .large-fiche .outils { margin-top: 18px; }
-@media (min-width: 901px) { .large-fiche { display: grid; grid-template-columns: 1fr 1fr; } .large-fiche .schema svg { max-width: 480px; margin-inline: auto; } .large-fiche > div:last-child { padding: 36px; } }
-.reprise text { fill: var(--nuit); font-size: 14px; } .reprise .leg { font-size: 12px; font-weight: 400; } .reprise .b1 { fill: #a9b5c1; } .reprise .b2 { fill: #6d8197; } .reprise .b3 { fill: var(--jaune); } .reprise .seuil { fill: none; stroke: #b5484f; stroke-width: 2; stroke-dasharray: 5 4; } .reprise .rate, .reprise .seuil-nom { fill: #9c3b44; } .reprise .tenu { fill: #2c6549; }
+.fiche .faits { margin-top: auto; }
+.reprise text { fill: var(--nuit); font-size: 15px; } .reprise .titre { font-size: 16px; } .reprise .leg { font-size: 13px; font-weight: 400; } .reprise .duree { font-size: 14px; } .reprise .b1 { fill: #c3ccd6; } .reprise .b2 { fill: #2c6549; } .reprise .tenu { fill: #2c6549; font-size: 14px; }
  .fiche p:has(+ .faits) { margin-bottom: 18px; }
 .ville .lien-etape { margin-bottom: 10px; color: var(--nuit); font-weight: 600; }
 
@@ -169,7 +168,21 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
 
 .invitation { max-width: 46ch; margin-top: 18px; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.45; }
 
+/* La cellule de crise */
+.titre-crise { margin-top: 88px; } #moments { display: grid; gap: 28px; } .crise h3 { font-size: 23px; line-height: 1.25; letter-spacing: -.02em; } .crise h3:focus, .crise .verdict:focus { outline: 0; } .crise p { font-size: 17px; } .crise .note { font-size: 14px; margin-top: 20px; }
+.crise .heure, .crise .rang { font-size: 15px; color: #5a6675; font-variant-numeric: tabular-nums; } .crise .situation, .crise .plan p, .crise .verdict { margin-top: 10px; } .crise .plan strong, .crise .verdict { color: var(--nuit); }
+.jeu .recit { display: flex; flex-direction: column; min-height: 470px; } .jeu .recit .note { margin-top: auto; padding-top: 20px; } .jeu .rang { margin-bottom: 14px; font-weight: 600; color: var(--nuit); } .jeu .heure { display: none; } .jeu li:not(.decide) .plan { display: none; }
+.crise .question { margin-top: 18px; color: var(--nuit); font-weight: 600; } .reponses { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; }
+.reponses button { min-height: 48px; padding: 8px 18px; border: 2px solid var(--jaune); border-radius: 10px; background: none; color: var(--jaune); font: inherit; font-size: 16px; font-weight: 600; cursor: pointer; } .reponses button:hover, .reponses .plein { background: var(--jaune); color: #fff; } .reponses .plein:hover { background: #3a4a5b; } .reponses a { padding: 12px 0; font-weight: 600; }
+.bilan p { margin: 12px 0 16px; }
+.etat { align-self: start; padding: 20px 22px 8px; border: 1px solid #c3ccd6; border-radius: 16px; } .etat[hidden] { display: none; } .crise .etat-titre { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; font-size: 15px; font-variant-numeric: tabular-nums; } .etat-titre strong { color: var(--nuit); }
+.etat dl > div { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 56px; border-top: 1px solid #dde2e8; } .etat dt { margin: 0; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--nuit); }
+.etat dd { margin: 0; padding: 5px 11px; border-radius: 8px; background: #e9edf1; color: var(--nuit); font-size: 15px; font-weight: 600; line-height: 1.35; text-align: right; } .etat .mal { background: #f7e3e4; color: #8f2f37; } .etat .doute { background: #f6ecd9; color: #744c0a; } .etat .secours { background: #dfe8f1; color: #2f4a66; } .etat .isole { background: var(--jaune); color: #fff; } .etat .sain { background: #dfeee6; color: #225540; }
+/* L'étude de cas HÉLIADE */
+.mission.suivante { margin-top: 16px; } .projets > .etude-cas { margin-top: 16px; padding: 0; } .etude-cas .calcul { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; align-items: center; } .calcul svg { font: 600 13px Lexend, sans-serif; display: block; width: 100%; max-width: 480px; } .etude-liens { display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 28px; } .etude-liens .rapport { margin: 0; } .etude-cas .outils { margin-top: 28px; }
+
 @media (max-width: 900px) {
+  .etude-cas .calcul { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .alerte, .piliers, .etude-cas > .large > dl { grid-template-columns: minmax(0, 1fr); } .alerte { gap: 24px; margin-top: 24px; padding: 20px; } .etude-cas > .large > dl { gap: 24px; }
   .vivante #etapes { min-height: 400px; } .vivante #etapes > li:not(.ici) { display: none; } .vivante #etapes > li.ici::before { content: attr(data-rang); font-size: 15px; }
   .fiche:nth-child(-n+2) { grid-column: 1 / -1; } .fiche { grid-column: 1 / -1; } .apports, .demos { padding-top: 56px; } .aussi summary span { display: block; margin: 0; } .aussi .autres { gap: 20px; }
@@ -178,6 +191,7 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
   .mur { grid-template-columns: 1fr; gap: 8px; } .mur li { min-height: 0; padding: 14px 18px; } .mur li:not(.oui) { display: none; }
   .ville, .ville article { scroll-margin-top: calc(max(24vh, 170px) + 12px); } .ville + .ville { margin-top: 64px; } .ville article { padding: 22px 20px; }
 }
+@media (max-width: 900px) { .titre-crise { margin-top: 56px; } .jeu .recit { min-height: 0; } .reponses button { width: 100%; } }
 @media (max-width: 1150px) { .entete nav .grand { display: none; } }
 @media (max-width: 560px) { .actions-cas ol { grid-template-columns: 1fr; gap: 14px; } .actions-cas li { min-height: 36px; padding: 6px 0 0 50px; } .actions-cas li::after { left: 17px; top: 18px; width: 2px; height: calc(100% + 14px); } #etapes dl > div { grid-template-columns: 1fr; gap: 0; } .commandes button { flex: 1; padding: 0 4px; font-size: 15px; } #pause { min-width: 0; } }
 @media (max-width: 720px) {
@@ -187,4 +201,5 @@ a:not(.bouton):focus-visible { text-decoration-thickness: 3px; }
   .entete nav { gap: 0; } .entete nav a { padding: 10px 6px; font-size: 14px; }
 }
 @media (max-height: 560px) { .globe { position: relative; top: 0; height: 320px; } }
+@media print { .jeu-suite, .etat, .rang { display: none !important; } .crise li[hidden] { display: block !important; } .jeu .plan { display: block !important; } }
 @media print { .vivante #etapes > li > * { display: block !important; } .commandes, .tri, .globe, .preuves { display: none !important; } .liste[hidden] { display: grid !important; } }

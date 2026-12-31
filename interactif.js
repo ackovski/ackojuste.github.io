@@ -134,6 +134,70 @@ commandes();
 peindre();
 }
 
+/* ---------- La cellule de crise ----------
+   CHOIX : [réponse du plan, autre réponse, ce que l'autre réponse provoque, place de la bonne réponse].
+   ETATS : pour chaque moment, ce qui change avant puis après la décision. { service : [texte, genre] } */
+{
+const CHOIX = [
+  ['Déclarer un incident majeur', 'Attendre un diagnostic complet', 'Pendant ce temps, l\'attaquant garde son accès et progresse.', 1],
+  ['Passer aux dossiers papier', 'Demander aux soignants de patienter', 'Les soins s\'arrêtent, sans heure de retour connue.', 0],
+  ['Couper le prestataire et isoler l\'annuaire', 'Éteindre tous les serveurs', 'Tout s\'arrête, même ce qui marchait, et une partie des traces disparaît.', 1],
+  ['La copie de 23 h 00', 'La copie la plus récente', 'L\'attaquant revient avec les données restaurées.', 1],
+  ['L\'annuaire et le stockage', 'Le dossier patient, le plus urgent', 'Il redémarre, mais personne ne peut s\'y connecter.', 0],
+  ['Suspendre la reprise', 'Continuer, la fin est proche', 'Le travail déjà fait pousse à continuer. C\'est justement le piège.', 1],
+];
+const SERVICES = ['Accès du prestataire', 'Annuaire des comptes', 'Dossier patient', 'Imagerie médicale', 'Tiers payant', 'Sauvegardes'];
+const ETATS = [
+  [{ 0: ['Suspect', 'doute'], 1: ['Échecs de connexion', 'doute'], 2: ['Inaccessible', 'mal'], 3: ['Perturbée', 'doute'], 4: ['Perturbé', 'doute'], 5: ['À vérifier', 'doute'] }, {}],
+  [{}, { 2: ['Dossiers papier', 'secours'], 3: ['Consultation locale', 'secours'], 4: ['Traitement différé', 'secours'] }],
+  [{ 0: ['Utilisé par l\'attaquant', 'mal'], 1: ['Compromis', 'mal'] }, { 0: ['Coupé', 'isole'], 1: ['Isolé', 'isole'] }],
+  [{ 5: ['Copies récentes piégées', 'mal'] }, { 5: ['Copie de 23 h 00 retenue', 'sain'] }],
+  [{}, { 1: ['En restauration', 'secours'] }],
+  [{ 1: ['Compte inconnu actif', 'mal'] }, { 1: ['Reprise suspendue', 'isole'] }],
+];
+const liste = $('#moments'), moments = $$('#moments > li'), etat = $('#etat');
+let m = 0, justes = 0;
+$('#cellule').classList.add('jeu'); etat.hidden = false;
+etat.innerHTML = `<p class="etat-titre"><strong>État des services</strong><span></span></p><dl>${SERVICES.map(s => `<div><dt>${s}</dt><dd></dd></div>`).join('')}</dl>`;
+const lignes = $$('dd', etat), heure = $('.etat-titre span', etat);
+const rang = document.createElement('p'); rang.className = 'rang'; liste.before(rang);
+const jeu = document.createElement('div'); jeu.className = 'jeu-suite'; jeu.setAttribute('aria-live', 'polite'); liste.after(jeu);
+const bilan = document.createElement('div'); bilan.className = 'bilan'; bilan.hidden = true; liste.before(bilan);
+const poser = o => Object.entries(o).forEach(([i, [t, g]]) => {
+  lignes[i].textContent = t.replace(/(\d) h (\d)/, '$1\u00a0h\u00a0$2'); lignes[i].className = g;
+  if (!calme) lignes[i].animate([{ opacity: .2 }, { opacity: 1 }], { duration: 300, easing: 'ease-out' });
+});
+const vers = el => { el.tabIndex = -1; el.focus({ preventScroll: true }); if (el.getBoundingClientRect().top < 110) el.scrollIntoView({ block: 'center', behavior: calme ? 'auto' : 'smooth' }); };
+function montrer(bouge) {
+  moments.forEach((li, i) => { li.hidden = i !== m; li.classList.remove('decide'); $('.verdict', li)?.remove(); });
+  rang.textContent = `Décision ${m + 1} sur ${moments.length}`; rang.hidden = false; bilan.hidden = true;
+  poser(ETATS[m][0]); heure.textContent = $('.heure', moments[m]).textContent;
+  const [bon, autre, , place] = CHOIX[m], l = [[bon, 1], [autre, 0]]; if (place) l.reverse();
+  jeu.innerHTML = `<p class="question">Que décidez-vous ?</p><div class="reponses">${l.map(([t, v]) => `<button type="button" data-v="${v}">${t.replace(/(\d) h (\d)/, '$1&nbsp;h&nbsp;$2')}</button>`).join('')}</div>`;
+  if (bouge) vers($('h3', moments[m]));
+}
+function finir() {
+  moments.forEach(li => { li.hidden = true; }); rang.hidden = true; heure.textContent = 'Fin de l\'exercice';
+  bilan.hidden = false;
+  bilan.innerHTML = `<h3>${justes} décision${justes > 1 ? 's' : ''} sur ${moments.length} comme dans le plan</h3><p>Mon exercice complet compte dix événements et quatorze critères. Dix sont atteints. Il a surtout montré ce qu'il faut corriger :</p>
+<dl class="faits"><div><dt>Réunir la cellule de crise</dt><dd>31&nbsp;min, cible 30</dd></div><div><dt>Écrire chaque décision</dt><dd>9 sur 10</dd></div><div><dt>Rétablir l'imagerie</dt><dd>3&nbsp;h&nbsp;51, cible 3&nbsp;h</dd></div></dl>`;
+  jeu.innerHTML = '<div class="reponses fin"><button type="button" data-v="encore">Rejouer</button><a href="documents/Synthese_HELIADE.pdf" target="_blank" rel="noopener">Lire la synthèse (PDF)</a></div>';
+  vers($('h3', bilan));
+}
+jeu.addEventListener('click', ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const v = b.dataset.v;
+  if (v === 'encore') { m = justes = 0; montrer(true); return; }
+  if (v === 'suite') { if (++m < moments.length) montrer(true); else finir(); return; }
+  const juste = v === '1'; justes += juste;
+  moments[m].classList.add('decide'); poser(ETATS[m][1]);
+  jeu.innerHTML = `<p class="verdict"><strong>${juste ? 'C\'est la décision du plan.' : 'Le plan prévoit autre chose.'}</strong>${juste ? '' : ` ${CHOIX[m][2]}`}</p><div class="reponses"><button type="button" class="plein" data-v="suite">${m < moments.length - 1 ? 'Continuer' : 'Voir le bilan'}</button></div>`;
+  $('.situation', moments[m]).after($('.verdict', jeu)); // le verdict se lit avant l'explication
+  vers($('.verdict', moments[m]));
+});
+montrer(false);
+}
+
 /* ---------- 2. La carte du parcours ---------- */
 {
 const VILLES = { bangui: ['Bangui', 359.5, 545.3], brest: ['Brest', 150.3, 82], paris: ['Paris', 212.4, 75.6] };
@@ -226,7 +290,7 @@ const PREUVES = [
   ['Réseau programmable', 'Projet, 2025', { 5: 'Contrôle d\'accès avec Ryu et OpenFlow', 9: 'Contrôleur central qui pilote le réseau' }],
   ['Médecins Sans Frontières', '2021 à 2022', { 11: 'Contrôle des données et tableaux de bord' }],
 ];
-$('#mur').innerHTML = PREUVES.map(([t, d, , id]) => `<li><strong>${t}</strong><span>${d}</span><p hidden></p>${id ? `<a href="#${id}" hidden>${id === 'etude-edr' ? 'Lire l\'étude de cas' : 'Voir le projet'}</a>` : ''}</li>`).join('');
+$('#mur').innerHTML = PREUVES.map(([t, d, , id]) => `<li><strong>${t}</strong><span>${d}</span><p hidden></p>${id ? `<a href="#${id}" hidden>${id === 'etude-edr' || id === 'p-heliade' ? 'Lire l\'étude de cas' : 'Voir le projet'}</a>` : ''}</li>`).join('');
 $('#puces').innerHTML = COMPETENCES.map(([t]) => `<button type="button">${t}</button>`).join('');
 const puces = $$('#puces button'), cartes = $$('#mur li');
 function choisir(k) {
