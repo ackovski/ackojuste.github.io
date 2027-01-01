@@ -64,6 +64,49 @@ if (!calme.matches && 'IntersectionObserver' in window) {
   blocs.forEach(b => { b.classList.add('attend'); arrivee.observe(b); });
 }
 
+/* ---------- Menu en verre liquide ----------
+   Le verre dépoli vient de la feuille de style ; ce script ajoute la courbure du bord. */
+// Adapté de « Liquid Glass Button » d'Aakash Mehra (21st.dev), sans dépendance.
+// Chromium courbe l'image derrière le bord ; Safari et Firefox affichent un verre dépoli.
+{
+const entete = $('.entete'), barre = $('.large', entete), bord = $('.verre-bord', entete);
+
+const courbe = CSS.supports('backdrop-filter', 'url(#x)') && !(/Safari/.test(navigator.userAgent) && !/Chrome|Chromium|Edg|OPR/.test(navigator.userAgent)) && !/Firefox/.test(navigator.userAgent);
+const opaque = matchMedia('(prefers-reduced-transparency: reduce)').matches;
+
+// Carte de déplacement : rouge = horizontal, vert = vertical, 128 = rien ne bouge
+function carte(l, h, r, biseau) {
+  const dist = (x, y) => { const a = Math.abs(x) - l / 2 + r, b = Math.abs(y) - h / 2 + r; return Math.min(Math.max(a, b), 0) + Math.hypot(Math.max(a, 0), Math.max(b, 0)) - r; };
+  const plier = x => { const u = 1 - x, d = (1 - u ** 4) ** .75; if (d < 1e-6) return 0; const t = Math.atan(Math.min(u ** 3 / d, 8)); return Math.sin(t - Math.asin(Math.sin(t) / 1.5)); };
+  const phi = [0]; for (let d = 1; d <= biseau; d++) phi[d] = phi[d - 1] + plier(d / biseau);
+  const lire = p => { if (p <= 0) return 0; if (p >= biseau) return phi[biseau]; const i = Math.floor(p), f = p - i; return phi[i] * (1 - f) + phi[i + 1] * f; };
+  const champ = new Float32Array(l * h);
+  for (let y = 0; y < h; y++) for (let x = 0; x < l; x++) champ[y * l + x] = lire(-dist(x - l / 2 + .5, y - h / 2 + .5));
+  const img = new ImageData(l, h), d = img.data, n = v => 128 + Math.max(-1, Math.min(1, v * 1.35)) * 127;
+  for (let y = 0; y < h; y++) for (let x = 0; x < l; x++) {
+    const i = (y * l + x) * 4, x0 = Math.max(0, x - 1), x1 = Math.min(l - 1, x + 1), y0 = Math.max(0, y - 1), y1 = Math.min(h - 1, y + 1);
+    d[i] = n((champ[y * l + x1] - champ[y * l + x0]) / (x1 - x0)); d[i + 1] = n((champ[y1 * l + x] - champ[y0 * l + x]) / (y1 - y0)); d[i + 2] = 128; d[i + 3] = 255;
+  }
+  const c = document.createElement('canvas'); c.width = l; c.height = h; c.getContext('2d').putImageData(img, 0, 0);
+  return c.toDataURL();
+}
+let cle = '', rang = 0, defs;
+async function poser() {
+  const l = barre.offsetWidth, h = barre.offsetHeight, k = l + 'x' + h;
+  if (!courbe || opaque || k === cle) return;
+  cle = k;
+  const url = carte(l, h, parseFloat(getComputedStyle(barre).borderRadius), Math.min(22, h >> 1)), id = 'verre-' + ++rang, m = 60;
+  const im = new Image(); im.src = url; await im.decode().catch(() => {});
+  if (k !== cle) return;
+  const canal = (s, v, n) => `<feDisplacementMap in="SourceGraphic" in2="c" scale="${s}" xChannelSelector="R" yChannelSelector="G" result="d${n}"/><feColorMatrix in="d${n}" values="${v}" result="${n}"/>`;
+  const boite = document.createElement('div');
+  boite.innerHTML = `<svg class="verre-filtre" width="0" height="0" aria-hidden="true"><filter id="${id}" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="${-m}" y="${-m}" width="${l + 2 * m}" height="${h + 2 * m}"><feImage href="${url}" x="0" y="0" width="${l}" height="${h}" preserveAspectRatio="none" result="c"/>${canal(48, '1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0', 'r')}${canal(46, '0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0', 'v')}${canal(44, '0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0', 'b')}<feBlend in="r" in2="v" mode="screen" result="rv"/><feBlend in="rv" in2="b" mode="screen"/></filter></svg>`;
+  const neuf = boite.firstElementChild;
+  entete.append(neuf); bord.style.backdropFilter = `url(#${id}) saturate(1.5)`; defs?.remove(); defs = neuf;
+}
+new ResizeObserver(poser).observe(barre);
+}
+
 /* ---------- Pied de page : l'année en cours, à l'heure de Paris ---------- */
 $('#annee').textContent = new Date().toLocaleDateString('en-US', { timeZone: 'Europe/Paris', year: 'numeric' });
 
@@ -76,7 +119,7 @@ pile.classList.add('pile');
 cartes.forEach((c, k) => c.style.setProperty('--k', k));
 function mesurer() { // une carte plus haute que l'écran ne doit jamais rester coincée
   pile.classList.remove('colle');
-  base = $('.entete').offsetHeight + 14; pile.style.setProperty('--base', base + 'px');
+  base = $('.entete').offsetHeight + 26; pile.style.setProperty('--base', base + 'px');
   empile = !calme.matches && Math.max(...cartes.map(c => c.offsetHeight)) + haut(cartes.length - 1) + 12 <= innerHeight;
   pile.classList.toggle('colle', empile);
   empiler();
